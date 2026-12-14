@@ -302,6 +302,37 @@
       border-color: var(--primary);
       color: #FFFFFF;
     }
+    .win-select-wrap { margin-top: 8px; }
+    .win-select {
+      width: 100%;
+      max-width: 100%;
+      min-height: 44px;
+      padding: 9px 12px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 600;
+      font-family: inherit;
+    }
+    .party-hint-banner {
+      margin-bottom: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--primary-soft);
+      border: 1px solid #BDD6DC;
+      color: var(--primary-dark);
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+    .window-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .choice-wrap.is-filtered-out { display: none; }
 
     /* Budget Card */
     .budget-top {
@@ -1014,7 +1045,7 @@
       .summary-votes.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .btn-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .cta-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .nick-input, .code-textarea { font-size: 13.5px; }
+      .nick-input, .code-textarea, .win-select { font-size: 13.5px; }
     }
     @media (min-width: 960px) {
       .breakdown-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -1066,10 +1097,16 @@
           <h2 class="section-title">先選一個想像組合：人數、梯次與預算一眼看懂</h2>
           <p class="section-desc">切換下方條件，下方的 3 日行程與每人預算會立刻跟著變動（也與「我要投票」連動）。</p>
           <div class="quick-group js-only">
-            <span class="quick-label">出發梯次（避開 2/4–2/10 春節連假，除夕為 2/5 週五）</span>
+            <span class="quick-label">出發梯次（避開 2/4–2/10 春節連假，除夕為 2/5 週五｜含 1/21–2/3 全部梯次）</span>
             <div class="pill-row">
-              <button type="button" class="pill-btn is-active" data-quick-window="window_b">👑 2/1(一)–2/3(三) 主推</button>
-              <button type="button" class="pill-btn" data-quick-window="window_a">🟢 1/26(二)–1/28(四) 備案</button>
+              <button type="button" class="pill-btn is-active" data-quick-window="window_b">👑 2/1–2/3 主推</button>
+              <button type="button" class="pill-btn" data-quick-window="window_a">🟢 1/26–1/28 備案</button>
+              <button type="button" class="pill-btn" data-quick-window="win_0125">🐠 1/25–1/27 隧道20</button>
+              <button type="button" class="pill-btn" data-quick-window="win_0128">🗓️ 1/28–1/30 少請假</button>
+              <button type="button" class="pill-btn" data-quick-window="win_0127">💑 1/27–1/29 2人隧道</button>
+            </div>
+            <div class="win-select-wrap">
+              <select id="ov-window-select" class="win-select" aria-label="依目前人數選擇全部 1/21–2/3 出發梯次"><option value="window_b" selected>Window B（2/1–2/3）｜2人可｜海7・隧13・鯨6</option><option value="window_a">Window A（1/26–1/28）｜2人可｜海35・隧4・鯨9</option><option value="win_0125">1/25–1/27（一～三）｜2人可｜海40・隧20・鯨1</option><option value="win_0127">1/27–1/29（三～五）｜★ 2人可訂隧道(餘2)/白鯨(餘5)・4人不可</option><option value="win_0128">1/28–1/30（四～六）｜2人可｜海40・隧23・鯨6</option><option value="win_0131">1/31–2/2（日～二）｜★ 2人可訂隧道(餘2)/白鯨(餘8)・4人不可</option><option value="win_0121">1/21–1/23（四～六）｜2人可｜海33・隧17・鯨0</option><option value="win_0122">1/22–1/24（五～日）｜★ 2人可訂隧道(餘2)/白鯨(餘3)・4人不可</option><option value="win_0124">1/24–1/26（日～二）｜2人可｜海38・隧5・鯨1</option><option value="win_0129">1/29–1/31（五～日）｜2人可｜海35・隧20・鯨10</option><option value="win_0130">1/30–2/1（六～一）｜2人可｜海31・隧0・鯨0</option><option value="window_other">彈性自選日｜彈性區間</option></select>
             </div>
           </div>
           <div class="quick-group js-only">
@@ -1242,7 +1279,7 @@
         <div class="section-card">
           <h2 class="section-title">🐠 海生館 Night 1 就寢展區比一比</h2>
           <p class="section-desc">目前依 <strong id="cmp-window-label">Window B（2/1–2/3）</strong> 顯示 12/14 查詢餘額，可直接點選帶入你的投票。</p>
-          <div class="cmp-grid-3" id="cmp-zone-grid"><article class="cmp-card rec-primary" data-cmp-zone-card="kelp_forest"><div class="cmp-head"><span class="badge badge-teal">低疲勞首選</span><span class="badge badge-danger" data-cmp-zone-stock="kelp_forest">12/14 快照：2/1 餘 7 🔴搶訂</span></div><h3 class="cmp-title">海藻森林 · NT$2,680/人</h3><p class="cmp-sub">夜宿標準行程｜16:00 前報到｜約 24–26°C・分層較安靜</p><p class="cmp-body">10 公尺巨藻缸、夜間完全無人工光源（22:30 熄燈），睡眠干擾最低。<br>虎尾 07:45 / 嘉義 08:40 從容出發，沿途可吃枋山熱食午餐＋龜山散步，單人開車疲勞度最低！</p><div class="cmp-actions js-only"><button type="button" class="cmp-pick-btn" data-cmp-pick="zone" data-cmp-val="kelp_forest">選擇此展區</button></div></article><article class="cmp-card" data-cmp-zone-card="undersea_tunnel"><div class="cmp-head"><span class="badge badge-amber">經典夢幻打卡</span><span class="badge badge-sage" data-cmp-zone-stock="undersea_tunnel">12/14 快照：2/1 餘 13 🟢充裕</span></div><h3 class="cmp-title">海底隧道 · NT$3,380/人</h3><p class="cmp-sub">踏水巡田套裝（1–2月強制綁定）｜12:30 前雙櫃台報到｜約 24–26°C・親子客較熱鬧</p><p class="cmp-body">三段式透明隧道仰望魟魚與珊瑚，拍照最夢幻；清晨人聲稍多。<br>⚠️ 須 06:00–06:30 早發（東山服務區買超商餐當午餐，無時間吃熱食），遲到視同放棄且不含午餐；需多帶 1 套踏水換洗衣。</p><div class="cmp-actions js-only"><button type="button" class="cmp-pick-btn" data-cmp-pick="zone" data-cmp-val="undersea_tunnel">選擇此展區</button></div></article><article class="cmp-card" data-cmp-zone-card="beluga"><div class="cmp-head"><span class="badge badge-stone">極地靜謐涼爽</span><span class="badge badge-amber" data-cmp-zone-stock="beluga">12/14 快照：2/1 餘 6 🟡偏緊</span></div><h3 class="cmp-title">白鯨區 · NT$3,380/人</h3><p class="cmp-sub">踏水巡田套裝（1–2月強制綁定）｜12:30 前雙櫃台報到｜約 18–22°C 偏涼（需厚衣）</p><p class="cmp-body">人流比海底隧道少，清晨有機會聽到白鯨輕鳴；室溫較低需備保暖衣物。<br>同綁定 12:30 踏水巡田（不含午餐、需早發）；預算同海底隧道 NT$3,380/人。</p><div class="cmp-actions js-only"><button type="button" class="cmp-pick-btn" data-cmp-pick="zone" data-cmp-val="beluga">選擇此展區</button></div></article></div>
+          <div class="cmp-grid-3" id="cmp-zone-grid"><article class="cmp-card rec-primary" data-cmp-zone-card="kelp_forest"><div class="cmp-head"><span class="badge badge-teal">低疲勞首選</span><span class="badge badge-amber" data-cmp-zone-stock="kelp_forest">🔥 02/01 僅餘 7（已成行）</span></div><h3 class="cmp-title">海藻森林 · NT$2,680/人</h3><p class="cmp-sub">夜宿標準行程｜16:00 前報到｜約 24–26°C・分層較安靜</p><p class="cmp-body">10 公尺巨藻缸、夜間完全無人工光源（22:30 熄燈），睡眠干擾最低。<br>虎尾 07:45 / 嘉義 08:40 從容出發，沿途可吃枋山熱食午餐＋龜山散步，單人開車疲勞度最低！</p><div class="cmp-actions js-only"><button type="button" class="cmp-pick-btn" data-cmp-pick="zone" data-cmp-val="kelp_forest">選擇此展區</button></div></article><article class="cmp-card" data-cmp-zone-card="undersea_tunnel"><div class="cmp-head"><span class="badge badge-amber">經典夢幻打卡</span><span class="badge badge-sage" data-cmp-zone-stock="undersea_tunnel">✅ 02/01 餘 13 名（已成行）</span></div><h3 class="cmp-title">海底隧道 · NT$3,380/人</h3><p class="cmp-sub">踏水巡田套裝（1–2月強制綁定）｜12:30 前雙櫃台報到｜約 24–26°C・親子客較熱鬧</p><p class="cmp-body">三段式透明隧道仰望魟魚與珊瑚，拍照最夢幻；清晨人聲稍多。<br>⚠️ 須 06:00–06:30 早發（東山服務區買超商餐當午餐，無時間吃熱食），遲到視同放棄且不含午餐；需多帶 1 套踏水換洗衣。</p><div class="cmp-actions js-only"><button type="button" class="cmp-pick-btn" data-cmp-pick="zone" data-cmp-val="undersea_tunnel">選擇此展區</button></div></article><article class="cmp-card" data-cmp-zone-card="beluga"><div class="cmp-head"><span class="badge badge-stone">極地靜謐涼爽</span><span class="badge badge-amber" data-cmp-zone-stock="beluga">🔥 02/01 僅餘 6（已成行）</span></div><h3 class="cmp-title">白鯨區 · NT$3,380/人</h3><p class="cmp-sub">踏水巡田套裝（1–2月強制綁定）｜12:30 前雙櫃台報到｜約 18–22°C 偏涼（需厚衣）</p><p class="cmp-body">人流比海底隧道少，清晨有機會聽到白鯨輕鳴；室溫較低需備保暖衣物。<br>同綁定 12:30 踏水巡田（不含午餐、需早發）；預算同海底隧道 NT$3,380/人。</p><div class="cmp-actions js-only"><button type="button" class="cmp-pick-btn" data-cmp-pick="zone" data-cmp-val="beluga">選擇此展區</button></div></article></div>
           <details class="clean-details">
             <summary><span>📋 備案展區：台灣水域館全區（餘 80 名）＆ 1–2 月踏水巡田重要提醒</span><span>展開 ▾</span></summary>
             <div style="font-size:13px;color:var(--text-muted);margin-top:8px;">
@@ -1352,12 +1389,30 @@
           <div class="section-head">
             <div>
               <h2 class="section-title">② 出發日期梯次</h2>
-              <p class="section-desc">選定梯次後，下方展區餘額、Day 2 晚餐與 Day 3 午餐的營業燈號會自動同步。</p>
+              <p class="section-desc">選定梯次後，下方展區餘額、Day 2 晚餐與 Day 3 北返的營業燈號會自動同步。</p>
             </div>
             <div id="status-window"><span class="badge badge-stone">待投票</span></div>
           </div>
-          <div class="cards-grid-1" id="window-options"><div class="choice-wrap" data-choice-wrap="window:window_b"><input type="radio" class="choice-radio" id="opt-window-window_b" name="window" value="window_b" data-vote-group="window" /><label class="choice-card rec-primary" for="opt-window-window_b" data-window-option="window_b" data-choice-group="window" data-choice-val="window_b"><span class="card-top-row"><span class="badge-row" data-dynamic-badges="window:window_b"><span class="badge badge-teal">主推梯次・餐廳全開</span></span><span class="vote-marks" data-vote-marks="window:window_b"></span></span><span class="card-title">Window B｜2027/02/01（週一）– 02/03（週三）</span><span class="card-meta">避開 2/4(四)–2/10(三) 春節 7 天連假（除夕為 2/5 週五）｜週二恆春餐廳全開（迷路小章魚營業）</span><span class="card-note" data-dynamic-note="window:window_b">⚠️ 12/14 查詢快照：2/1(一) 海藻森林僅餘 7 名（已成行），12/18 前務必搶訂；另 2/2–2/3 屬春節前請假空檔（請 2 休 11 熱區），建議及早訂房鎖價。</span></label></div><div class="choice-wrap" data-choice-wrap="window:window_a"><input type="radio" class="choice-radio" id="opt-window-window_a" name="window" value="window_a" data-vote-group="window" /><label class="choice-card" for="opt-window-window_a" data-window-option="window_a" data-choice-group="window" data-choice-val="window_a"><span class="card-top-row"><span class="badge-row" data-dynamic-badges="window:window_a"><span class="badge badge-sage">名額充裕備案</span></span><span class="vote-marks" data-vote-marks="window:window_a"></span></span><span class="card-title">Window A｜2027/01/26（週二）– 01/28（週四）</span><span class="card-meta">寒假週二海生館照常營業｜海藻森林餘 35 名最充裕｜Day 2 週三迷路小章魚公休（改選虎炊稻或波波廚房）</span><span class="card-note" data-dynamic-note="window:window_a">⚠️ 12/14 查詢快照：1/26(二) 海底隧道僅餘 4 名（4 人剛好可訂但零容錯）；Day 1 週二珈琲朗／看海美術館室內館公休，改停枋寮椰們。</span></label></div><div class="choice-wrap" data-choice-wrap="window:window_other"><input type="radio" class="choice-radio" id="opt-window-window_other" name="window" value="window_other" data-vote-group="window" /><label class="choice-card" for="opt-window-window_other" data-window-option="window_other" data-choice-group="window" data-choice-val="window_other"><span class="card-top-row"><span class="badge-row" data-dynamic-badges="window:window_other"><span class="badge badge-stone">彈性區間</span></span><span class="vote-marks" data-vote-marks="window:window_other"></span></span><span class="card-title">其他日期｜2027/01/21（週四）– 01/31（週日）自選 3 天 2 夜</span><span class="card-meta">避開 2/4(四)–2/10(三) 春節人潮與漲價｜下訂前可再確認週三／週四／週五公休店選</span><span class="card-note" data-dynamic-note="window:window_other">若週五返程，虎尾「野餐，日。」週五公休改外帶「樂包子」；若遇週六日入住，虎炊稻 2.0 需先預付訂金。</span></label></div></div>
-          <div id="window-snapshot-board"><div class="matrix-scroll"><table class="data-table"><thead><tr><th>就寢展區（12/14 查詢快照）</th><th>套裝與每人價</th><th>02/01（週一） 夜宿餘額</th><th>02/02（週二） 參考餘額</th><th>狀態提醒</th></tr></thead><tbody><tr class="active-row"><td><strong>海藻森林</strong></td><td>標準 16:00 · NT$2,680</td><td>已成行 餘 7</td><td>即將成行 餘 40</td><td>🔴 餘 7 搶訂</td></tr><tr class=""><td><strong>海底隧道</strong></td><td>踏水 12:30 · NT$3,380</td><td>已成行 餘 13</td><td>已成行 餘 17</td><td>🟢 餘 13 充裕</td></tr><tr class=""><td><strong>白鯨區</strong></td><td>踏水 12:30 · NT$3,380</td><td>已成行 餘 6</td><td>已成行 餘 1</td><td>🟡 餘 6 偏緊</td></tr><tr class=""><td><strong>台灣水域館全區</strong></td><td>標準 16:00 · NT$2,680</td><td>已成行 餘 80</td><td>即將成行 餘 80</td><td>🟢 餘 80 大備案</td></tr></tbody></table></div></div>
+          <div class="party-hint-banner js-only" id="window-party-hint">👥 目前以「2 人 1 車」試算：1/22(五)、1/27(三)、1/31(日) 剛好有 2–3 名海底隧道／白鯨「2 人專屬檔」可搶；點下方按鈕可看全部 12 選項。</div>
+          <div class="window-filter-bar js-only" role="group" aria-label="依人數與平假日篩選梯次">
+            <button type="button" class="pill-btn is-active" data-window-filter="recommended">⭐ 依目前人數推薦</button>
+            <button type="button" class="pill-btn" data-window-filter="all">📋 全部 12 選項</button>
+            <button type="button" class="pill-btn" data-window-filter="weekday">🗓️ 純平日（一～五）</button>
+            <button type="button" class="pill-btn" data-window-filter="weekend">🌞 含週六日／少請假</button>
+          </div>
+          <div class="cards-grid-1" id="window-options"><div class="choice-wrap" data-choice-wrap="window:window_b"><input type="radio" class="choice-radio" id="opt-window-window_b" name="window" value="window_b" data-vote-group="window" /><label class="choice-card rec-primary" for="opt-window-window_b" data-window-option="window_b" data-choice-group="window" data-choice-val="window_b"><span class="card-top-row"><span class="badge-row" data-dynamic-badges="window:window_b"><span class="badge badge-teal">主推梯次・餐廳全開</span><span class="badge badge-sage">✅ 2人全區可訂（海7／隧13／鯨6）</span></span><span class="vote-marks" data-vote-marks="window:window_b"></span></span><span class="card-title">Window B｜2027/02/01（週一）– 02/03（週三）</span><span class="card-meta">避開 2/4(四)–2/10(三) 春節 7 天連假（除夕為 2/5 週五）｜週二恆春餐廳全開（迷路小章魚營業）</span><span class="card-note" data-dynamic-note="window:window_b">⚠️ 12/14 查詢快照：2/1(一) 海藻森林僅餘 7 名（已成行），12/18 前務必搶訂；另 2/2–2/3 屬春節前請假空檔（請 2 休 11 熱區），建議及早訂房鎖價。</span></label></div><div class="choice-wrap" data-choice-wrap="window:window_a"><input type="radio" class="choice-radio" id="opt-window-window_a" name="window" value="window_a" data-vote-group="window" /><label class="choice-card" for="opt-window-window_a" data-window-option="window_a" data-choice-group="window" data-choice-val="window_a"><span class="card-top-row"><span class="badge-row" data-dynamic-badges="window:window_a"><span class="badge badge-sage">名額充裕備案</span><span class="badge badge-sage">✅ 2人全區可訂（海35／隧4／鯨9）</span></span><span class="vote-marks" data-vote-marks="window:window_a"></span></span><span class="card-title">Window A｜2027/01/26（週二）– 01/28（週四）</span><span class="card-meta">寒假週二海生館照常營業｜海藻森林餘 35 名最充裕｜Day 2 週三迷路小章魚公休（改選虎炊稻或波波廚房）</span><span class="card-note" data-dynamic-note="window:window_a">⚠️ 12/14 查詢快照：1/26(二) 海底隧道僅餘 4 名（4 人剛好可訂但零容錯）；Day 1 週二珈琲朗／看海美術館室內館公休，改停枋寮椰們。</span></label></div><div class="choice-wrap" data-choice-wrap="window:win_0125"><input type="radio" class="choice-radio" id="opt-window-win_0125" name="window" value="win_0125" data-vote-group="window" /><label class="choice-card" for="opt-window-win_0125" data-window-option="win_0125" data-choice-group="window" data-choice-val="win_0125"><span class="card-top-row"><span class="badge-row" data-dynamic-badges="window:win_0125"><span class="badge badge-teal">隧道首選・純平日</span><span class="badge badge-sage">✅ 2人可海藻(餘40)・台灣(餘80)</span></span><span class="vote-marks" data-vote-marks="window:win_0125"></span></span><span class="card-title">01/25（週一）– 01/27（週三）｜海底隧道餘 20 名</span><span class="card-meta">純平日＋週二餐廳全開（迷路小章魚營業）｜比 1/26 更適合想睡海底隧道的 2 人／4 人組合</span><span class="card-note" data-dynamic-note="window:win_0125">12/14 查詢快照：海底隧道餘 20（已成行）、海藻森林餘 40（待成行）、白鯨僅餘 1（不可訂）。Day 1 珈琲朗開，Day 3 嘉義起風／西瓜珈琲開。</span></label></div><div class="choice-wrap" data-choice-wrap="window:win_0127"><input type="radio" class="choice-radio" id="opt-window-win_0127" name="window" value="win_0127" data-vote-group="window" /><label class="choice-card" for="opt-window-win_0127" data-window-option="win_0127" data-choice-group="window" data-choice-val="win_0127"><span class="card-top-row"><span class="badge-row" data-dynamic-badges="window:win_0127"><span class="badge badge-sage">2人專屬隧道檔</span><span class="badge badge-teal">✨ 2人可訂隧道(餘2)・4人不可</span></span><span class="vote-marks" data-vote-marks="window:win_0127"></span></span><span class="card-title">01/27（週三）– 01/29（週五）｜純平日中後段</span><span class="card-meta">2 人可訂海底隧道（餘 2）或白鯨（餘 5）｜4 人請選白鯨（餘 5）或台灣水域（餘 80 已成行）</span><span class="card-note" data-dynamic-note="window:win_0127">Day 2 週四波波廚房／森食堂／友時愛碧珠／敍々茶空間公休（迷路小章魚＆虎炊稻營業）；Day 3 週五虎尾「野餐，日。」休改買樂包子。</span></label></div><div class="choice-wrap" data-choice-wrap="window:win_0128"><input type="radio" class="choice-radio" id="opt-window-win_0128" name="window" value="win_0128" data-vote-group="window" /><label class="choice-card" for="opt-window-win_0128" data-window-option="win_0128" data-choice-group="window" data-choice-val="win_0128"><span class="card-top-row"><span class="badge-row" data-dynamic-badges="window:win_0128"><span class="badge badge-amber">少請假・隧道最多</span><span class="badge badge-sage">✅ 2人全區可訂（海40／隧23／鯨6）</span></span><span class="vote-marks" data-vote-marks="window:win_0128"></span></span><span class="card-title">01/28（週四）– 01/30（週六）｜跨週六少請 1 天</span><span class="card-meta">海底隧道餘 23 名全區間最多！白鯨餘 6、海藻餘 40（待成行）｜週六返程免請星期六假</span><span class="card-note" data-dynamic-note="window:win_0128">Day 2 週五晚間民宿較搶手且友時愛碧珠週五休；Day 3 週六所有餐廳與咖啡店幾乎全開，關廟與國道北返留意午後車潮。</span></label></div><div class="choice-wrap" data-choice-wrap="window:win_0131"><input type="radio" class="choice-radio" id="opt-window-win_0131" name="window" value="win_0131" data-vote-group="window" /><label class="choice-card" for="opt-window-win_0131" data-window-option="win_0131" data-choice-group="window" data-choice-val="win_0131"><span class="card-top-row"><span class="badge-row" data-dynamic-badges="window:win_0131"><span class="badge badge-sage">2人省假避週六房價</span><span class="badge badge-teal">✨ 2人可訂隧道(餘2)・4人不可</span></span><span class="vote-marks" data-vote-marks="window:win_0131"></span></span><span class="card-title">01/31（週日）– 02/02（週二）｜週日出發・避週六高房價</span><span class="card-meta">週日出發少請 1 天假，且 Day 2 週一住宿享平日價！2 人可訂隧道（餘 2）或白鯨（餘 8）</span><span class="card-note" data-dynamic-note="window:win_0131">⚠️ Day 2 為週一：恆春文化中心誠品＆屏東屏菸 1936 週一休館；恆春晚餐 6 強週一全開（行前確認 IG）。Day 3 週二嘉義起風／霜空／八八鹿休。</span></label></div><div class="choice-wrap" data-choice-wrap="window:win_0121"><input type="radio" class="choice-radio" id="opt-window-win_0121" name="window" value="win_0121" data-vote-group="window" /><label class="choice-card" for="opt-window-win_0121" data-window-option="win_0121" data-choice-group="window" data-choice-val="win_0121"><span class="card-top-row"><span class="badge-row" data-dynamic-badges="window:win_0121"><span class="badge badge-stone">寒假首發・少請假</span><span class="badge badge-sage">✅ 2人可海藻(餘33)・台灣(餘0)</span></span><span class="vote-marks" data-vote-marks="window:win_0121"></span></span><span class="card-title">01/21（週四）– 01/23（週六）｜寒假開跑第一檔</span><span class="card-meta">海底隧道餘 17（已成行）、海藻森林餘 33（待成行）｜白鯨與台灣水域已滿（餘 0）</span><span class="card-note" data-dynamic-note="window:win_0121">Day 2 週五晚民宿屬小週末；友時愛碧珠週五休；Day 3 週六返程避開週日收假尖峰。</span></label></div><div class="choice-wrap" data-choice-wrap="window:win_0122"><input type="radio" class="choice-radio" id="opt-window-win_0122" name="window" value="win_0122" data-vote-group="window" /><label class="choice-card" for="opt-window-win_0122" data-window-option="win_0122" data-choice-group="window" data-choice-val="win_0122"><span class="card-top-row"><span class="badge-row" data-dynamic-badges="window:win_0122"><span class="badge badge-stone">2人專屬五六日</span><span class="badge badge-teal">✨ 2人可訂隧道(餘2)・4人不可</span></span><span class="vote-marks" data-vote-marks="window:win_0122"></span></span><span class="card-title">01/22（週五）– 01/24（週日）｜只請週五 1 天</span><span class="card-meta">2 人可搶海底隧道（餘 2）或白鯨（餘 3）｜4 人僅台灣水域（餘 72 已成行）或海藻（待成行）</span><span class="card-note" data-dynamic-note="window:win_0122">Day 2 週六為一週最高房價與車潮；虎炊稻 2.0 假日需先付訂金；Day 3 週日全數名店皆開。</span></label></div><div class="choice-wrap" data-choice-wrap="window:win_0124"><input type="radio" class="choice-radio" id="opt-window-win_0124" name="window" value="win_0124" data-vote-group="window" /><label class="choice-card" for="opt-window-win_0124" data-window-option="win_0124" data-choice-group="window" data-choice-val="win_0124"><span class="card-top-row"><span class="badge-row" data-dynamic-badges="window:win_0124"><span class="badge badge-stone">日一二・避週六房價</span><span class="badge badge-sage">✅ 2人可海藻(餘38)・台灣(餘78)</span></span><span class="vote-marks" data-vote-marks="window:win_0124"></span></span><span class="card-title">01/24（週日）– 01/26（週二）｜避開週六住宿費</span><span class="card-meta">海底隧道餘 5（已成行，4 人偏緊）、海藻餘 38（待成行）｜白鯨僅餘 1 不可訂</span><span class="card-note" data-dynamic-note="window:win_0124">Day 2 週一誠品休館、晚餐 6 強週一全開；Day 3 週二嘉義起風／霜空／八八鹿休，改吃民主／穀谷／西瓜珈琲。</span></label></div><div class="choice-wrap" data-choice-wrap="window:win_0129"><input type="radio" class="choice-radio" id="opt-window-win_0129" name="window" value="win_0129" data-vote-group="window" /><label class="choice-card" for="opt-window-win_0129" data-window-option="win_0129" data-choice-group="window" data-choice-val="win_0129"><span class="card-top-row"><span class="badge-row" data-dynamic-badges="window:win_0129"><span class="badge badge-amber">最少請假・全區充裕</span><span class="badge badge-sage">✅ 2人全區可訂（海35／隧20／鯨10）</span></span><span class="vote-marks" data-vote-marks="window:win_0129"></span></span><span class="card-title">01/29（週五）– 01/31（週日）｜只請週五 1 天</span><span class="card-meta">海底隧道餘 20、白鯨餘 10、台灣水域餘 68 全數已成行！4 人想週末出發首選這檔</span><span class="card-note" data-dynamic-note="window:win_0129">⚠️ Day 2 週六房價最高且 4 人需搶同館 2 間海景房；國 3 北返建議上午早退房避開週日下午車潮。</span></label></div><div class="choice-wrap" data-choice-wrap="window:win_0130"><input type="radio" class="choice-radio" id="opt-window-win_0130" name="window" value="win_0130" data-vote-group="window" /><label class="choice-card" for="opt-window-win_0130" data-window-option="win_0130" data-choice-group="window" data-choice-val="win_0130"><span class="card-top-row"><span class="badge-row" data-dynamic-badges="window:win_0130"><span class="badge badge-stone">週六出發・海藻已成行</span><span class="badge badge-sage">✅ 2人可海藻(餘31)・台灣(餘76)</span></span><span class="vote-marks" data-vote-marks="window:win_0130"></span></span><span class="card-title">01/30（週六）– 02/01（週一）｜只請週一 1 天</span><span class="card-meta">海藻森林餘 31（已成行）＆ 台灣水域餘 76（已成行）｜海底隧道與白鯨均已額滿（餘 0）</span><span class="card-note" data-dynamic-note="window:win_0130">Day 2 週日恆春全開（可加碼恆春週日夜市）；Day 3 週一屏東屏菸 1936 休館，推薦方案 B 回嘉義吃民主／穀谷／八八鹿／霜空！</span></label></div><div class="choice-wrap" data-choice-wrap="window:window_other"><input type="radio" class="choice-radio" id="opt-window-window_other" name="window" value="window_other" data-vote-group="window" /><label class="choice-card" for="opt-window-window_other" data-window-option="window_other" data-choice-group="window" data-choice-val="window_other"><span class="card-top-row"><span class="badge-row" data-dynamic-badges="window:window_other"><span class="badge badge-stone">彈性區間</span><span class="badge badge-stone">官網自查</span></span><span class="vote-marks" data-vote-marks="window:window_other"></span></span><span class="card-title">其他日期｜2027/01/21 – 02/03 之外或自由搭配 3 天 2 夜</span><span class="card-meta">避開 2/4(四)–2/10(三) 春節連假人潮與漲價｜下訂前查官網即時餘額與各店週休</span><span class="card-note" data-dynamic-note="window:window_other">若週五返程，虎尾「野餐，日。」週五公休改外帶「樂包子」；若遇週六日入住，虎炊稻 2.0 需先預付訂金。</span></label></div></div>
+          <div id="window-snapshot-board"><div class="matrix-scroll"><table class="data-table"><thead><tr><th>就寢展區（12/14 查詢快照）</th><th>套裝與每人價</th><th>02/01（週一）夜宿餘額</th><th>02/02（週二）參考餘額</th><th>狀態提醒（2 人基準）</th></tr></thead><tbody><tr class="active-row"><td><strong>海藻森林</strong></td><td>夜宿標準 4人成行 · NT$2,680</td><td>餘 7（已成行）</td><td>餘 40（待成行）</td><td>2/1 已成行（僅餘 7）；需於 12/18 前鎖定</td></tr><tr class=""><td><strong>海底隧道</strong></td><td>踏水巡田 2人成行 · NT$3,380</td><td>餘 13（已成行）</td><td>餘 17（已成行）</td><td>餘 13（已成行）；須 12:30 報到、06:00 早發</td></tr><tr class=""><td><strong>白鯨區</strong></td><td>踏水巡田 2人成行 · NT$3,380</td><td>餘 6（已成行）</td><td>餘 1（已成行）</td><td>餘 6（已成行）；室溫 18–22°C 需備厚衣</td></tr><tr class=""><td><strong>台灣水域館</strong></td><td>夜宿標準 15人成行 · NT$2,680</td><td>餘 80（已成行）</td><td>餘 80（待成行）</td><td>2/1 餘 80（已成行，親子人潮較多可作備援）</td></tr></tbody></table></div></div>
+          <details class="clean-details" id="all-12-dates-details" style="margin-top:12px;">
+            <summary><span>📅 1/21–2/01 全數 12 個出發日餘額一覽（12/14 快照）</span><span class="badge badge-stone">展開看 12 檔</span></summary>
+            <div class="details-body">
+              <div class="matrix-scroll">
+                <table class="data-table">
+                  <thead><tr><th>梯次（3天2夜）</th><th>海藻森林</th><th>海底隧道</th><th>白鯨區</th><th>台灣水域館</th><th>人數適配建議</th></tr></thead>
+                  <tbody><tr class=""><td><strong>01/21(四)–01/23(六)</strong></td><td>餘 33（待）</td><td>餘 17（成）</td><td>餘 0（成）</td><td>餘 0（成）</td><td>2/4人可（海藻待成行或擇隧道）</td></tr><tr class=""><td><strong>01/22(五)–01/24(日)</strong></td><td>餘 38（待）</td><td>餘 2（成）</td><td>餘 3（成）</td><td>餘 72（成）</td><td>★ 2人可訂隧道/白鯨（4人不足）</td></tr><tr class=""><td><strong>01/23(六)–01/25(一)</strong></td><td>餘 11（待）</td><td>餘 0（成）</td><td>餘 1（成）</td><td>餘 73（待）</td><td>僅海藻待成行（隧道/白鯨滿）</td></tr><tr class=""><td><strong>01/24(日)–01/26(二)</strong></td><td>餘 38（待）</td><td>餘 5（成）</td><td>餘 1（成）</td><td>餘 78（待）</td><td>2/4人可（海藻待成行或擇隧道）</td></tr><tr class="active-row"><td><strong>01/25(一)–01/27(三)</strong></td><td>餘 40（待）</td><td>餘 20（成）</td><td>餘 1（成）</td><td>餘 80（待）</td><td>2/4人可（海藻待成行或擇隧道）</td></tr><tr class="active-row"><td><strong>01/26(二)–01/28(四)</strong></td><td>餘 35（成）</td><td>餘 4（成）</td><td>餘 9（成）</td><td>餘 80（成）</td><td>✅ 2/4人三大區全已成行</td></tr><tr class=""><td><strong>01/27(三)–01/29(五)</strong></td><td>餘 40（待）</td><td>餘 2（成）</td><td>餘 5（成）</td><td>餘 80（成）</td><td>★ 2人可訂隧道/白鯨（4人不足）</td></tr><tr class=""><td><strong>01/28(四)–01/30(六)</strong></td><td>餘 40（待）</td><td>餘 23（成）</td><td>餘 6（成）</td><td>餘 80（待）</td><td>2/4人可（海藻待成行或擇隧道）</td></tr><tr class=""><td><strong>01/29(五)–01/31(日)</strong></td><td>餘 35（待）</td><td>餘 20（成）</td><td>餘 10（成）</td><td>餘 68（成）</td><td>2/4人可（海藻待成行或擇隧道）</td></tr><tr class=""><td><strong>01/30(六)–02/01(一)</strong></td><td>餘 31（成）</td><td>餘 0（成）</td><td>餘 0（成）</td><td>餘 76（成）</td><td>✅ 2/4人三大區全已成行</td></tr><tr class=""><td><strong>01/31(日)–02/02(二)</strong></td><td>餘 36（待）</td><td>餘 2（成）</td><td>餘 8（成）</td><td>餘 80（待）</td><td>★ 2人可訂隧道/白鯨（4人不足）</td></tr><tr class="active-row"><td><strong>02/01(一)–02/03(三)</strong></td><td>餘 7（成）</td><td>餘 13（成）</td><td>餘 6（成）</td><td>餘 80（成）</td><td>✅ 2/4人三大區全已成行</td></tr></tbody>
+                </table>
+              </div>
+            </div>
+          </details>
         </div>
 
         <div class="section-card" id="sec-zone">
@@ -1368,7 +1423,7 @@
             </div>
             <div id="status-zone"><span class="badge badge-stone">待投票</span></div>
           </div>
-          <div class="cards-grid-3" id="zone-options"><div class="choice-wrap" data-choice-wrap="zone:kelp_forest"><input type="radio" class="choice-radio" id="opt-zone-kelp_forest" name="zone" value="kelp_forest" data-vote-group="zone" /><label class="choice-card rec-primary" for="opt-zone-kelp_forest" data-zone-option="kelp_forest" data-choice-group="zone" data-choice-val="kelp_forest"><span class="card-top-row"><span class="badge-row" data-dynamic-badges="zone:kelp_forest"><span class="badge badge-teal">低疲勞首選</span><span class="badge badge-danger">12/14 快照：2/1 餘 7 🔴搶訂</span></span><span class="vote-marks" data-vote-marks="zone:kelp_forest"></span></span><span class="card-title">海藻森林（NT$2,680/人）</span><span class="card-meta"><strong>夜宿標準行程</strong>｜16:00 前報到｜約 24–26°C・分層較安靜｜2人共 NT$5,360</span><span class="card-note" data-dynamic-note="zone:kelp_forest">10 公尺巨藻缸、夜間完全無人工光源（22:30 熄燈），睡眠干擾最低。 虎尾 07:45 / 嘉義 08:40 從容出發，沿途可吃枋山熱食午餐＋龜山散步，單人開車疲勞度最低！</span></label></div><div class="choice-wrap" data-choice-wrap="zone:undersea_tunnel"><input type="radio" class="choice-radio" id="opt-zone-undersea_tunnel" name="zone" value="undersea_tunnel" data-vote-group="zone" /><label class="choice-card" for="opt-zone-undersea_tunnel" data-zone-option="undersea_tunnel" data-choice-group="zone" data-choice-val="undersea_tunnel"><span class="card-top-row"><span class="badge-row" data-dynamic-badges="zone:undersea_tunnel"><span class="badge badge-amber">經典夢幻打卡</span><span class="badge badge-sage">12/14 快照：2/1 餘 13 🟢充裕</span></span><span class="vote-marks" data-vote-marks="zone:undersea_tunnel"></span></span><span class="card-title">海底隧道（NT$3,380/人）</span><span class="card-meta"><strong>踏水巡田套裝（1–2月強制綁定）</strong>｜12:30 前雙櫃台報到｜約 24–26°C・親子客較熱鬧｜2人共 NT$6,760</span><span class="card-note" data-dynamic-note="zone:undersea_tunnel">三段式透明隧道仰望魟魚與珊瑚，拍照最夢幻；清晨人聲稍多。 ⚠️ 須 06:00–06:30 早發（東山服務區買超商餐當午餐，無時間吃熱食），遲到視同放棄且不含午餐；需多帶 1 套踏水換洗衣。</span></label></div><div class="choice-wrap" data-choice-wrap="zone:beluga"><input type="radio" class="choice-radio" id="opt-zone-beluga" name="zone" value="beluga" data-vote-group="zone" /><label class="choice-card" for="opt-zone-beluga" data-zone-option="beluga" data-choice-group="zone" data-choice-val="beluga"><span class="card-top-row"><span class="badge-row" data-dynamic-badges="zone:beluga"><span class="badge badge-stone">極地靜謐涼爽</span><span class="badge badge-amber">12/14 快照：2/1 餘 6 🟡偏緊</span></span><span class="vote-marks" data-vote-marks="zone:beluga"></span></span><span class="card-title">白鯨區（NT$3,380/人）</span><span class="card-meta"><strong>踏水巡田套裝（1–2月強制綁定）</strong>｜12:30 前雙櫃台報到｜約 18–22°C 偏涼（需厚衣）｜2人共 NT$6,760</span><span class="card-note" data-dynamic-note="zone:beluga">人流比海底隧道少，清晨有機會聽到白鯨輕鳴；室溫較低需備保暖衣物。 同綁定 12:30 踏水巡田（不含午餐、需早發）；預算同海底隧道 NT$3,380/人。</span></label></div></div>
+          <div class="cards-grid-3" id="zone-options"><div class="choice-wrap" data-choice-wrap="zone:kelp_forest"><input type="radio" class="choice-radio" id="opt-zone-kelp_forest" name="zone" value="kelp_forest" data-vote-group="zone" /><label class="choice-card rec-primary" for="opt-zone-kelp_forest" data-zone-option="kelp_forest" data-choice-group="zone" data-choice-val="kelp_forest"><span class="card-top-row"><span class="badge-row" data-dynamic-badges="zone:kelp_forest"><span class="badge badge-teal">低疲勞首選</span><span class="badge badge-amber">🔥 02/01 僅餘 7（已成行）</span></span><span class="vote-marks" data-vote-marks="zone:kelp_forest"></span></span><span class="card-title">海藻森林（NT$2,680/人）</span><span class="card-meta"><strong>夜宿標準行程</strong>｜16:00 前報到｜約 24–26°C・分層較安靜｜2人共 NT$5,360</span><span class="card-note" data-dynamic-note="zone:kelp_forest">10 公尺巨藻缸、夜間完全無人工光源（22:30 熄燈），睡眠干擾最低。 虎尾 07:45 / 嘉義 08:40 從容出發，沿途可吃枋山熱食午餐＋龜山散步，單人開車疲勞度最低！</span></label></div><div class="choice-wrap" data-choice-wrap="zone:undersea_tunnel"><input type="radio" class="choice-radio" id="opt-zone-undersea_tunnel" name="zone" value="undersea_tunnel" data-vote-group="zone" /><label class="choice-card" for="opt-zone-undersea_tunnel" data-zone-option="undersea_tunnel" data-choice-group="zone" data-choice-val="undersea_tunnel"><span class="card-top-row"><span class="badge-row" data-dynamic-badges="zone:undersea_tunnel"><span class="badge badge-amber">經典夢幻打卡</span><span class="badge badge-sage">✅ 02/01 餘 13 名（已成行）</span></span><span class="vote-marks" data-vote-marks="zone:undersea_tunnel"></span></span><span class="card-title">海底隧道（NT$3,380/人）</span><span class="card-meta"><strong>踏水巡田套裝（1–2月強制綁定）</strong>｜12:30 前雙櫃台報到｜約 24–26°C・親子客較熱鬧｜2人共 NT$6,760</span><span class="card-note" data-dynamic-note="zone:undersea_tunnel">三段式透明隧道仰望魟魚與珊瑚，拍照最夢幻；清晨人聲稍多。 ⚠️ 須 06:00–06:30 早發（東山服務區買超商餐當午餐，無時間吃熱食），遲到視同放棄且不含午餐；需多帶 1 套踏水換洗衣。</span></label></div><div class="choice-wrap" data-choice-wrap="zone:beluga"><input type="radio" class="choice-radio" id="opt-zone-beluga" name="zone" value="beluga" data-vote-group="zone" /><label class="choice-card" for="opt-zone-beluga" data-zone-option="beluga" data-choice-group="zone" data-choice-val="beluga"><span class="card-top-row"><span class="badge-row" data-dynamic-badges="zone:beluga"><span class="badge badge-stone">極地靜謐涼爽</span><span class="badge badge-amber">🔥 02/01 僅餘 6（已成行）</span></span><span class="vote-marks" data-vote-marks="zone:beluga"></span></span><span class="card-title">白鯨區（NT$3,380/人）</span><span class="card-meta"><strong>踏水巡田套裝（1–2月強制綁定）</strong>｜12:30 前雙櫃台報到｜約 18–22°C 偏涼（需厚衣）｜2人共 NT$6,760</span><span class="card-note" data-dynamic-note="zone:beluga">人流比海底隧道少，清晨有機會聽到白鯨輕鳴；室溫較低需備保暖衣物。 同綁定 12:30 踏水巡田（不含午餐、需早發）；預算同海底隧道 NT$3,380/人。</span></label></div></div>
         </div>
 
         <div class="section-card" id="sec-stay">
@@ -1512,8 +1567,8 @@
       };
 
       var TRANSPORT_CONFIGS = {"2p-1car": {"id": "2p-1car", "shortTitle": "2 人 1 車（基準甜蜜點）", "label": "2 人 1 車（雙人輕鬆自駕）", "badge": "雙人基準", "badgeClass": "badge-teal", "party_size": 2, "cars": 1, "fuel_twd": [1070, 1330], "etag_twd": [300, 320], "parking_twd": [110, 230], "total_twd": [1480, 1880], "per_person_twd": [740, 940], "note": "總里程約 490–530 km，行李箱寬裕、行程步調最自由（共識採計前 2 位成員）。"}, "4p-1car": {"id": "4p-1car", "shortTitle": "4 人 1 車（交通最省）", "label": "4 人 1 車（車資最省・須用軟袋）", "badge": "每人最省", "badgeClass": "badge-sage", "party_size": 4, "cars": 1, "fuel_twd": [1150, 1390], "etag_twd": [300, 320], "parking_twd": [110, 230], "total_twd": [1560, 1940], "per_person_twd": [390, 485], "note": "每人交通費僅 NT$390–485！但全員須改用 30–40L 軟式旅行袋，不可帶 4 個硬殼大行李箱。"}, "4p-2car": {"id": "4p-2car", "shortTitle": "4 人 2 車（空間最寬裕）", "label": "4 人 2 車（各開一台・中途會合）", "badge": "空間寬裕", "badgeClass": "badge-amber", "party_size": 4, "cars": 2, "total_twd": [2840, 3760], "per_person_twd": [710, 940], "car2_by_origin": {"yunchia": {"id": "yunchia", "short": "雲嘉出發", "label": "第 2 車自雲林／嘉義出發（預設基準）", "combined_total_twd": [2840, 3760], "per_person_twd": [710, 940]}, "tainan": {"id": "tainan", "short": "台南出發", "label": "第 2 車自台南出發", "combined_total_twd": [2460, 3190], "per_person_twd": [615, 798]}, "kaohsiung": {"id": "kaohsiung", "short": "高雄出發", "label": "第 2 車自高雄出發", "combined_total_twd": [2030, 2700], "per_person_twd": [508, 675]}}, "note": "每車 2 人座艙與後廂最舒服；約東山服務區或海生館會合不跟車，訂第 2 晚民宿記得確認 2 格車位。"}};
-      var WINDOWS_DATA = [{"id": "window_b", "badge": "主推梯次・餐廳全開", "badgeClass": "badge-teal", "short": "Window B（2/1–2/3）", "title": "Window B｜2027/02/01（週一）– 02/03（週三）", "meta": "避開 2/4(四)–2/10(三) 春節 7 天連假（除夕為 2/5 週五）｜週二恆春餐廳全開（迷路小章魚營業）", "note": "⚠️ 12/14 查詢快照：2/1(一) 海藻森林僅餘 7 名（已成行），12/18 前務必搶訂；另 2/2–2/3 屬春節前請假空檔（請 2 休 11 熱區），建議及早訂房鎖價。", "snapshot": {"day1Label": "02/01（週一）", "day2Label": "02/02（週二）", "zones": [{"name": "海藻森林", "pkg": "標準 16:00", "price": 2680, "d1": "已成行 餘 7", "d2": "即將成行 餘 40", "alert": "🔴 餘 7 搶訂"}, {"name": "海底隧道", "pkg": "踏水 12:30", "price": 3380, "d1": "已成行 餘 13", "d2": "已成行 餘 17", "alert": "🟢 餘 13 充裕"}, {"name": "白鯨區", "pkg": "踏水 12:30", "price": 3380, "d1": "已成行 餘 6", "d2": "已成行 餘 1", "alert": "🟡 餘 6 偏緊"}, {"name": "台灣水域館全區", "pkg": "標準 16:00", "price": 2680, "d1": "已成行 餘 80", "d2": "即將成行 餘 80", "alert": "🟢 餘 80 大備案"}]}}, {"id": "window_a", "badge": "名額充裕備案", "badgeClass": "badge-sage", "short": "Window A（1/26–1/28）", "title": "Window A｜2027/01/26（週二）– 01/28（週四）", "meta": "寒假週二海生館照常營業｜海藻森林餘 35 名最充裕｜Day 2 週三迷路小章魚公休（改選虎炊稻或波波廚房）", "note": "⚠️ 12/14 查詢快照：1/26(二) 海底隧道僅餘 4 名（4 人剛好可訂但零容錯）；Day 1 週二珈琲朗／看海美術館室內館公休，改停枋寮椰們。", "snapshot": {"day1Label": "01/26（週二）", "day2Label": "01/27（週三）", "zones": [{"name": "海藻森林", "pkg": "標準 16:00", "price": 2680, "d1": "已成行 餘 35", "d2": "即將成行 餘 40", "alert": "🟢 餘 35 充裕"}, {"name": "海底隧道", "pkg": "踏水 12:30", "price": 3380, "d1": "已成行 餘 4", "d2": "已成行 餘 2", "alert": "🔴 餘 4 零容錯"}, {"name": "白鯨區", "pkg": "踏水 12:30", "price": 3380, "d1": "已成行 餘 9", "d2": "已成行 餘 5", "alert": "🟡 餘 9 尚可"}, {"name": "台灣水域館全區", "pkg": "標準 16:00", "price": 2680, "d1": "已成行 餘 80", "d2": "已成行 餘 80", "alert": "🟢 餘 80 大備案"}]}}, {"id": "window_other", "badge": "彈性區間", "badgeClass": "badge-stone", "short": "彈性自選日", "title": "其他日期｜2027/01/21（週四）– 01/31（週日）自選 3 天 2 夜", "meta": "避開 2/4(四)–2/10(三) 春節人潮與漲價｜下訂前可再確認週三／週四／週五公休店選", "note": "若週五返程，虎尾「野餐，日。」週五公休改外帶「樂包子」；若遇週六日入住，虎炊稻 2.0 需先預付訂金。", "snapshot": null}];
-      var ZONES_DATA = [{"id": "kelp_forest", "matrixKey": "kelp_forest", "badge": "低疲勞首選", "badgeClass": "badge-teal", "name": "海藻森林", "pkg": "夜宿標準行程", "price": 2680, "checkin": "16:00 前報到", "temp": "約 24–26°C・分層較安靜", "lightSound": "10 公尺巨藻缸、夜間完全無人工光源（22:30 熄燈），睡眠干擾最低。", "note": "虎尾 07:45 / 嘉義 08:40 從容出發，沿途可吃枋山熱食午餐＋龜山散步，單人開車疲勞度最低！", "stock": {"window_b": {"tag": "12/14 快照：2/1 餘 7 🔴搶訂", "cls": "badge-danger"}, "window_a": {"tag": "12/14 快照：1/26 餘 35 🟢充裕", "cls": "badge-sage"}, "window_other": {"tag": "標準行程 NT$2,680/人", "cls": "badge-stone"}}}, {"id": "undersea_tunnel", "matrixKey": "undersea_tunnel", "badge": "經典夢幻打卡", "badgeClass": "badge-amber", "name": "海底隧道", "pkg": "踏水巡田套裝（1–2月強制綁定）", "price": 3380, "checkin": "12:30 前雙櫃台報到", "temp": "約 24–26°C・親子客較熱鬧", "lightSound": "三段式透明隧道仰望魟魚與珊瑚，拍照最夢幻；清晨人聲稍多。", "note": "⚠️ 須 06:00–06:30 早發（東山服務區買超商餐當午餐，無時間吃熱食），遲到視同放棄且不含午餐；需多帶 1 套踏水換洗衣。", "stock": {"window_b": {"tag": "12/14 快照：2/1 餘 13 🟢充裕", "cls": "badge-sage"}, "window_a": {"tag": "12/14 快照：1/26 餘 4 🔴零容錯", "cls": "badge-danger"}, "window_other": {"tag": "踏水巡田 NT$3,380/人", "cls": "badge-amber"}}}, {"id": "beluga", "matrixKey": "undersea_tunnel", "badge": "極地靜謐涼爽", "badgeClass": "badge-stone", "name": "白鯨區", "pkg": "踏水巡田套裝（1–2月強制綁定）", "price": 3380, "checkin": "12:30 前雙櫃台報到", "temp": "約 18–22°C 偏涼（需厚衣）", "lightSound": "人流比海底隧道少，清晨有機會聽到白鯨輕鳴；室溫較低需備保暖衣物。", "note": "同綁定 12:30 踏水巡田（不含午餐、需早發）；預算同海底隧道 NT$3,380/人。", "stock": {"window_b": {"tag": "12/14 快照：2/1 餘 6 🟡偏緊", "cls": "badge-amber"}, "window_a": {"tag": "12/14 快照：1/26 餘 9 🟡尚可", "cls": "badge-amber"}, "window_other": {"tag": "踏水巡田 NT$3,380/人", "cls": "badge-amber"}}}];
+      var WINDOWS_DATA = [{"id": "window_b", "d1Iso": "2027-02-01", "d2Iso": "2027-02-02", "d3Iso": "2027-02-03", "d1Day": "mon", "d2Day": "tue", "d3Day": "wed", "d1Date": "02/01", "d2Date": "02/02", "d3Date": "02/03", "category": "weekday", "rec2p": true, "rec4p": true, "hasWeekendNight": false, "badge": "主推梯次・餐廳全開", "badgeClass": "badge-teal", "short": "Window B（2/1–2/3）", "title": "Window B｜2027/02/01（週一）– 02/03（週三）", "meta": "避開 2/4(四)–2/10(三) 春節 7 天連假（除夕為 2/5 週五）｜週二恆春餐廳全開（迷路小章魚營業）", "note": "⚠️ 12/14 查詢快照：2/1(一) 海藻森林僅餘 7 名（已成行），12/18 前務必搶訂；另 2/2–2/3 屬春節前請假空檔（請 2 休 11 熱區），建議及早訂房鎖價。", "zones": {"kelp_forest": {"rem": 7, "formed": true, "pkg": "夜宿標準行程", "price": 2680}, "undersea_tunnel": {"rem": 13, "formed": true, "pkg": "踏水巡田", "price": 3380}, "beluga": {"rem": 6, "formed": true, "pkg": "踏水巡田", "price": 3380}, "taiwan_waters": {"rem": 80, "formed": true, "pkg": "夜宿標準行程", "price": 2680}}, "d2Zones": {"kelp_forest": {"rem": 40, "formed": false, "pkg": "夜宿標準行程", "price": 2680}, "undersea_tunnel": {"rem": 17, "formed": true, "pkg": "踏水巡田", "price": 3380}, "beluga": {"rem": 1, "formed": true, "pkg": "踏水巡田", "price": 3380}, "taiwan_waters": {"rem": 80, "formed": false, "pkg": "夜宿標準行程", "price": 2680}}}, {"id": "window_a", "d1Iso": "2027-01-26", "d2Iso": "2027-01-27", "d3Iso": "2027-01-28", "d1Day": "tue", "d2Day": "wed", "d3Day": "thu", "d1Date": "01/26", "d2Date": "01/27", "d3Date": "01/28", "category": "weekday", "rec2p": true, "rec4p": true, "hasWeekendNight": false, "badge": "名額充裕備案", "badgeClass": "badge-sage", "short": "Window A（1/26–1/28）", "title": "Window A｜2027/01/26（週二）– 01/28（週四）", "meta": "寒假週二海生館照常營業｜海藻森林餘 35 名最充裕｜Day 2 週三迷路小章魚公休（改選虎炊稻或波波廚房）", "note": "⚠️ 12/14 查詢快照：1/26(二) 海底隧道僅餘 4 名（4 人剛好可訂但零容錯）；Day 1 週二珈琲朗／看海美術館室內館公休，改停枋寮椰們。", "zones": {"kelp_forest": {"rem": 35, "formed": true, "pkg": "夜宿標準行程", "price": 2680}, "undersea_tunnel": {"rem": 4, "formed": true, "pkg": "踏水巡田", "price": 3380}, "beluga": {"rem": 9, "formed": true, "pkg": "踏水巡田", "price": 3380}, "taiwan_waters": {"rem": 80, "formed": true, "pkg": "夜宿標準行程", "price": 2680}}, "d2Zones": {"kelp_forest": {"rem": 40, "formed": false, "pkg": "夜宿標準行程", "price": 2680}, "undersea_tunnel": {"rem": 2, "formed": true, "pkg": "踏水巡田", "price": 3380}, "beluga": {"rem": 5, "formed": true, "pkg": "踏水巡田", "price": 3380}, "taiwan_waters": {"rem": 80, "formed": true, "pkg": "夜宿標準行程", "price": 2680}}}, {"id": "win_0125", "d1Iso": "2027-01-25", "d2Iso": "2027-01-26", "d3Iso": "2027-01-27", "d1Day": "mon", "d2Day": "tue", "d3Day": "wed", "d1Date": "01/25", "d2Date": "01/26", "d3Date": "01/27", "category": "weekday", "rec2p": true, "rec4p": true, "hasWeekendNight": false, "badge": "隧道首選・純平日", "badgeClass": "badge-teal", "short": "1/25–1/27（一～三）", "title": "01/25（週一）– 01/27（週三）｜海底隧道餘 20 名", "meta": "純平日＋週二餐廳全開（迷路小章魚營業）｜比 1/26 更適合想睡海底隧道的 2 人／4 人組合", "note": "12/14 查詢快照：海底隧道餘 20（已成行）、海藻森林餘 40（待成行）、白鯨僅餘 1（不可訂）。Day 1 珈琲朗開，Day 3 嘉義起風／西瓜珈琲開。", "zones": {"kelp_forest": {"rem": 40, "formed": false, "pkg": "夜宿標準行程", "price": 2680}, "undersea_tunnel": {"rem": 20, "formed": true, "pkg": "踏水巡田", "price": 3380}, "beluga": {"rem": 1, "formed": true, "pkg": "踏水巡田", "price": 3380}, "taiwan_waters": {"rem": 80, "formed": false, "pkg": "夜宿標準行程", "price": 2680}}, "d2Zones": {"kelp_forest": {"rem": 35, "formed": true, "pkg": "夜宿標準行程", "price": 2680}, "undersea_tunnel": {"rem": 4, "formed": true, "pkg": "踏水巡田", "price": 3380}, "beluga": {"rem": 9, "formed": true, "pkg": "踏水巡田", "price": 3380}, "taiwan_waters": {"rem": 80, "formed": true, "pkg": "夜宿標準行程", "price": 2680}}}, {"id": "win_0127", "d1Iso": "2027-01-27", "d2Iso": "2027-01-28", "d3Iso": "2027-01-29", "d1Day": "wed", "d2Day": "thu", "d3Day": "fri", "d1Date": "01/27", "d2Date": "01/28", "d3Date": "01/29", "category": "weekday", "rec2p": true, "rec4p": false, "hasWeekendNight": false, "badge": "2人專屬隧道檔", "badgeClass": "badge-sage", "short": "1/27–1/29（三～五）", "title": "01/27（週三）– 01/29（週五）｜純平日中後段", "meta": "2 人可訂海底隧道（餘 2）或白鯨（餘 5）｜4 人請選白鯨（餘 5）或台灣水域（餘 80 已成行）", "note": "Day 2 週四波波廚房／森食堂／友時愛碧珠／敍々茶空間公休（迷路小章魚＆虎炊稻營業）；Day 3 週五虎尾「野餐，日。」休改買樂包子。", "zones": {"kelp_forest": {"rem": 40, "formed": false, "pkg": "夜宿標準行程", "price": 2680}, "undersea_tunnel": {"rem": 2, "formed": true, "pkg": "踏水巡田", "price": 3380}, "beluga": {"rem": 5, "formed": true, "pkg": "踏水巡田", "price": 3380}, "taiwan_waters": {"rem": 80, "formed": true, "pkg": "夜宿標準行程", "price": 2680}}, "d2Zones": {"kelp_forest": {"rem": 40, "formed": false, "pkg": "夜宿標準行程", "price": 2680}, "undersea_tunnel": {"rem": 23, "formed": true, "pkg": "踏水巡田", "price": 3380}, "beluga": {"rem": 6, "formed": true, "pkg": "踏水巡田", "price": 3380}, "taiwan_waters": {"rem": 80, "formed": false, "pkg": "夜宿標準行程", "price": 2680}}}, {"id": "win_0128", "d1Iso": "2027-01-28", "d2Iso": "2027-01-29", "d3Iso": "2027-01-30", "d1Day": "thu", "d2Day": "fri", "d3Day": "sat", "d1Date": "01/28", "d2Date": "01/29", "d3Date": "01/30", "category": "weekend", "rec2p": true, "rec4p": true, "hasWeekendNight": true, "badge": "少請假・隧道最多", "badgeClass": "badge-amber", "short": "1/28–1/30（四～六）", "title": "01/28（週四）– 01/30（週六）｜跨週六少請 1 天", "meta": "海底隧道餘 23 名全區間最多！白鯨餘 6、海藻餘 40（待成行）｜週六返程免請星期六假", "note": "Day 2 週五晚間民宿較搶手且友時愛碧珠週五休；Day 3 週六所有餐廳與咖啡店幾乎全開，關廟與國道北返留意午後車潮。", "zones": {"kelp_forest": {"rem": 40, "formed": false, "pkg": "夜宿標準行程", "price": 2680}, "undersea_tunnel": {"rem": 23, "formed": true, "pkg": "踏水巡田", "price": 3380}, "beluga": {"rem": 6, "formed": true, "pkg": "踏水巡田", "price": 3380}, "taiwan_waters": {"rem": 80, "formed": false, "pkg": "夜宿標準行程", "price": 2680}}, "d2Zones": {"kelp_forest": {"rem": 35, "formed": false, "pkg": "夜宿標準行程", "price": 2680}, "undersea_tunnel": {"rem": 20, "formed": true, "pkg": "踏水巡田", "price": 3380}, "beluga": {"rem": 10, "formed": true, "pkg": "踏水巡田", "price": 3380}, "taiwan_waters": {"rem": 68, "formed": true, "pkg": "夜宿標準行程", "price": 2680}}}, {"id": "win_0131", "d1Iso": "2027-01-31", "d2Iso": "2027-02-01", "d3Iso": "2027-02-02", "d1Day": "sun", "d2Day": "mon", "d3Day": "tue", "d1Date": "01/31", "d2Date": "02/01", "d3Date": "02/02", "category": "weekend", "rec2p": true, "rec4p": false, "hasWeekendNight": false, "badge": "2人省假避週六房價", "badgeClass": "badge-sage", "short": "1/31–2/2（日～二）", "title": "01/31（週日）– 02/02（週二）｜週日出發・避週六高房價", "meta": "週日出發少請 1 天假，且 Day 2 週一住宿享平日價！2 人可訂隧道（餘 2）或白鯨（餘 8）", "note": "⚠️ Day 2 為週一：恆春文化中心誠品＆屏東屏菸 1936 週一休館；恆春晚餐 6 強週一全開（行前確認 IG）。Day 3 週二嘉義起風／霜空／八八鹿休。", "zones": {"kelp_forest": {"rem": 36, "formed": false, "pkg": "夜宿標準行程", "price": 2680}, "undersea_tunnel": {"rem": 2, "formed": true, "pkg": "踏水巡田", "price": 3380}, "beluga": {"rem": 8, "formed": true, "pkg": "踏水巡田", "price": 3380}, "taiwan_waters": {"rem": 80, "formed": false, "pkg": "夜宿標準行程", "price": 2680}}, "d2Zones": {"kelp_forest": {"rem": 7, "formed": true, "pkg": "夜宿標準行程", "price": 2680}, "undersea_tunnel": {"rem": 13, "formed": true, "pkg": "踏水巡田", "price": 3380}, "beluga": {"rem": 6, "formed": true, "pkg": "踏水巡田", "price": 3380}, "taiwan_waters": {"rem": 80, "formed": true, "pkg": "夜宿標準行程", "price": 2680}}}, {"id": "win_0121", "d1Iso": "2027-01-21", "d2Iso": "2027-01-22", "d3Iso": "2027-01-23", "d1Day": "thu", "d2Day": "fri", "d3Day": "sat", "d1Date": "01/21", "d2Date": "01/22", "d3Date": "01/23", "category": "weekend", "rec2p": false, "rec4p": true, "hasWeekendNight": true, "badge": "寒假首發・少請假", "badgeClass": "badge-stone", "short": "1/21–1/23（四～六）", "title": "01/21（週四）– 01/23（週六）｜寒假開跑第一檔", "meta": "海底隧道餘 17（已成行）、海藻森林餘 33（待成行）｜白鯨與台灣水域已滿（餘 0）", "note": "Day 2 週五晚民宿屬小週末；友時愛碧珠週五休；Day 3 週六返程避開週日收假尖峰。", "zones": {"kelp_forest": {"rem": 33, "formed": false, "pkg": "夜宿標準行程", "price": 2680}, "undersea_tunnel": {"rem": 17, "formed": true, "pkg": "踏水巡田", "price": 3380}, "beluga": {"rem": 0, "formed": true, "pkg": "踏水巡田", "price": 3380}, "taiwan_waters": {"rem": 0, "formed": true, "pkg": "夜宿標準行程", "price": 2680}}, "d2Zones": {"kelp_forest": {"rem": 38, "formed": false, "pkg": "夜宿標準行程", "price": 2680}, "undersea_tunnel": {"rem": 2, "formed": true, "pkg": "踏水巡田", "price": 3380}, "beluga": {"rem": 3, "formed": true, "pkg": "踏水巡田", "price": 3380}, "taiwan_waters": {"rem": 72, "formed": true, "pkg": "夜宿標準行程", "price": 2680}}}, {"id": "win_0122", "d1Iso": "2027-01-22", "d2Iso": "2027-01-23", "d3Iso": "2027-01-24", "d1Day": "fri", "d2Day": "sat", "d3Day": "sun", "d1Date": "01/22", "d2Date": "01/23", "d3Date": "01/24", "category": "weekend", "rec2p": true, "rec4p": false, "hasWeekendNight": true, "badge": "2人專屬五六日", "badgeClass": "badge-stone", "short": "1/22–1/24（五～日）", "title": "01/22（週五）– 01/24（週日）｜只請週五 1 天", "meta": "2 人可搶海底隧道（餘 2）或白鯨（餘 3）｜4 人僅台灣水域（餘 72 已成行）或海藻（待成行）", "note": "Day 2 週六為一週最高房價與車潮；虎炊稻 2.0 假日需先付訂金；Day 3 週日全數名店皆開。", "zones": {"kelp_forest": {"rem": 38, "formed": false, "pkg": "夜宿標準行程", "price": 2680}, "undersea_tunnel": {"rem": 2, "formed": true, "pkg": "踏水巡田", "price": 3380}, "beluga": {"rem": 3, "formed": true, "pkg": "踏水巡田", "price": 3380}, "taiwan_waters": {"rem": 72, "formed": true, "pkg": "夜宿標準行程", "price": 2680}}, "d2Zones": {"kelp_forest": {"rem": 11, "formed": false, "pkg": "夜宿標準行程", "price": 2680}, "undersea_tunnel": {"rem": 0, "formed": true, "pkg": "踏水巡田", "price": 3380}, "beluga": {"rem": 1, "formed": true, "pkg": "踏水巡田", "price": 3380}, "taiwan_waters": {"rem": 73, "formed": false, "pkg": "夜宿標準行程", "price": 2680}}}, {"id": "win_0124", "d1Iso": "2027-01-24", "d2Iso": "2027-01-25", "d3Iso": "2027-01-26", "d1Day": "sun", "d2Day": "mon", "d3Day": "tue", "d1Date": "01/24", "d2Date": "01/25", "d3Date": "01/26", "category": "weekend", "rec2p": false, "rec4p": true, "hasWeekendNight": false, "badge": "日一二・避週六房價", "badgeClass": "badge-stone", "short": "1/24–1/26（日～二）", "title": "01/24（週日）– 01/26（週二）｜避開週六住宿費", "meta": "海底隧道餘 5（已成行，4 人偏緊）、海藻餘 38（待成行）｜白鯨僅餘 1 不可訂", "note": "Day 2 週一誠品休館、晚餐 6 強週一全開；Day 3 週二嘉義起風／霜空／八八鹿休，改吃民主／穀谷／西瓜珈琲。", "zones": {"kelp_forest": {"rem": 38, "formed": false, "pkg": "夜宿標準行程", "price": 2680}, "undersea_tunnel": {"rem": 5, "formed": true, "pkg": "踏水巡田", "price": 3380}, "beluga": {"rem": 1, "formed": true, "pkg": "踏水巡田", "price": 3380}, "taiwan_waters": {"rem": 78, "formed": false, "pkg": "夜宿標準行程", "price": 2680}}, "d2Zones": {"kelp_forest": {"rem": 40, "formed": false, "pkg": "夜宿標準行程", "price": 2680}, "undersea_tunnel": {"rem": 20, "formed": true, "pkg": "踏水巡田", "price": 3380}, "beluga": {"rem": 1, "formed": true, "pkg": "踏水巡田", "price": 3380}, "taiwan_waters": {"rem": 80, "formed": false, "pkg": "夜宿標準行程", "price": 2680}}}, {"id": "win_0129", "d1Iso": "2027-01-29", "d2Iso": "2027-01-30", "d3Iso": "2027-01-31", "d1Day": "fri", "d2Day": "sat", "d3Day": "sun", "d1Date": "01/29", "d2Date": "01/30", "d3Date": "01/31", "category": "weekend", "rec2p": true, "rec4p": true, "hasWeekendNight": true, "badge": "最少請假・全區充裕", "badgeClass": "badge-amber", "short": "1/29–1/31（五～日）", "title": "01/29（週五）– 01/31（週日）｜只請週五 1 天", "meta": "海底隧道餘 20、白鯨餘 10、台灣水域餘 68 全數已成行！4 人想週末出發首選這檔", "note": "⚠️ Day 2 週六房價最高且 4 人需搶同館 2 間海景房；國 3 北返建議上午早退房避開週日下午車潮。", "zones": {"kelp_forest": {"rem": 35, "formed": false, "pkg": "夜宿標準行程", "price": 2680}, "undersea_tunnel": {"rem": 20, "formed": true, "pkg": "踏水巡田", "price": 3380}, "beluga": {"rem": 10, "formed": true, "pkg": "踏水巡田", "price": 3380}, "taiwan_waters": {"rem": 68, "formed": true, "pkg": "夜宿標準行程", "price": 2680}}, "d2Zones": {"kelp_forest": {"rem": 31, "formed": true, "pkg": "夜宿標準行程", "price": 2680}, "undersea_tunnel": {"rem": 0, "formed": true, "pkg": "踏水巡田", "price": 3380}, "beluga": {"rem": 0, "formed": true, "pkg": "踏水巡田", "price": 3380}, "taiwan_waters": {"rem": 76, "formed": true, "pkg": "夜宿標準行程", "price": 2680}}}, {"id": "win_0130", "d1Iso": "2027-01-30", "d2Iso": "2027-01-31", "d3Iso": "2027-02-01", "d1Day": "sat", "d2Day": "sun", "d3Day": "mon", "d1Date": "01/30", "d2Date": "01/31", "d3Date": "02/01", "category": "weekend", "rec2p": false, "rec4p": true, "hasWeekendNight": true, "badge": "週六出發・海藻已成行", "badgeClass": "badge-stone", "short": "1/30–2/1（六～一）", "title": "01/30（週六）– 02/01（週一）｜只請週一 1 天", "meta": "海藻森林餘 31（已成行）＆ 台灣水域餘 76（已成行）｜海底隧道與白鯨均已額滿（餘 0）", "note": "Day 2 週日恆春全開（可加碼恆春週日夜市）；Day 3 週一屏東屏菸 1936 休館，推薦方案 B 回嘉義吃民主／穀谷／八八鹿／霜空！", "zones": {"kelp_forest": {"rem": 31, "formed": true, "pkg": "夜宿標準行程", "price": 2680}, "undersea_tunnel": {"rem": 0, "formed": true, "pkg": "踏水巡田", "price": 3380}, "beluga": {"rem": 0, "formed": true, "pkg": "踏水巡田", "price": 3380}, "taiwan_waters": {"rem": 76, "formed": true, "pkg": "夜宿標準行程", "price": 2680}}, "d2Zones": {"kelp_forest": {"rem": 36, "formed": false, "pkg": "夜宿標準行程", "price": 2680}, "undersea_tunnel": {"rem": 2, "formed": true, "pkg": "踏水巡田", "price": 3380}, "beluga": {"rem": 8, "formed": true, "pkg": "踏水巡田", "price": 3380}, "taiwan_waters": {"rem": 80, "formed": false, "pkg": "夜宿標準行程", "price": 2680}}}, {"id": "window_other", "d1Iso": null, "d2Iso": null, "d3Iso": null, "d1Day": null, "d2Day": null, "d3Day": null, "d1Date": "自選 Day 1", "d2Date": "自選 Day 2", "d3Date": "自選 Day 3", "category": "other", "rec2p": false, "rec4p": false, "hasWeekendNight": false, "badge": "彈性區間", "badgeClass": "badge-stone", "short": "彈性自選日", "title": "其他日期｜2027/01/21 – 02/03 之外或自由搭配 3 天 2 夜", "meta": "避開 2/4(四)–2/10(三) 春節連假人潮與漲價｜下訂前查官網即時餘額與各店週休", "note": "若週五返程，虎尾「野餐，日。」週五公休改外帶「樂包子」；若遇週六日入住，虎炊稻 2.0 需先預付訂金。", "zones": null, "d2Zones": null}];
+      var ZONES_DATA = [{"id": "kelp_forest", "matrixKey": "kelp_forest", "badge": "低疲勞首選", "badgeClass": "badge-teal", "name": "海藻森林", "pkg": "夜宿標準行程", "price": 2680, "checkin": "16:00 前報到", "temp": "約 24–26°C・分層較安靜", "lightSound": "10 公尺巨藻缸、夜間完全無人工光源（22:30 熄燈），睡眠干擾最低。", "note": "虎尾 07:45 / 嘉義 08:40 從容出發，沿途可吃枋山熱食午餐＋龜山散步，單人開車疲勞度最低！"}, {"id": "undersea_tunnel", "matrixKey": "undersea_tunnel", "badge": "經典夢幻打卡", "badgeClass": "badge-amber", "name": "海底隧道", "pkg": "踏水巡田套裝（1–2月強制綁定）", "price": 3380, "checkin": "12:30 前雙櫃台報到", "temp": "約 24–26°C・親子客較熱鬧", "lightSound": "三段式透明隧道仰望魟魚與珊瑚，拍照最夢幻；清晨人聲稍多。", "note": "⚠️ 須 06:00–06:30 早發（東山服務區買超商餐當午餐，無時間吃熱食），遲到視同放棄且不含午餐；需多帶 1 套踏水換洗衣。"}, {"id": "beluga", "matrixKey": "undersea_tunnel", "badge": "極地靜謐涼爽", "badgeClass": "badge-stone", "name": "白鯨區", "pkg": "踏水巡田套裝（1–2月強制綁定）", "price": 3380, "checkin": "12:30 前雙櫃台報到", "temp": "約 18–22°C 偏涼（需厚衣）", "lightSound": "人流比海底隧道少，清晨有機會聽到白鯨輕鳴；室溫較低需備保暖衣物。", "note": "同綁定 12:30 踏水巡田（不含午餐、需早發）；預算同海底隧道 NT$3,380/人。"}];
       var STAY_TIERS = {"budget_boutique": {"id": "budget_boutique", "title": "質感經濟", "summary": "2人1房 NT$3,500–4,600（1,750–2,300/人）｜4人2房 NT$7,200–9,200（1,800–2,300/人）"}, "mid_premium": {"id": "mid_premium", "title": "中高質感", "summary": "2人1房 NT$4,800–6,500（2,400–3,250/人）｜4人2房 NT$9,500–13,000（2,375–3,250/人）"}, "flagship_seaview": {"id": "flagship_seaview", "title": "頂規海景", "summary": "2人1房 NT$7,000–14,000（3,500–7,000/人）｜4人2房/包棟 NT$13,000–25,000（3,250–6,250/人）"}};
       var VERIFIED_STAYS = [{"id": "fahaus", "name": "後灣發宅清水模海景民宿（FaHaus）", "area": "後灣（距海生館 3–5 分／恆春 16–20 分）", "badge": "建築師清水模", "badgeClass": "badge-teal", "tiers": ["mid_premium"], "tierText": "中高質感", "elevator": "✅ 有電梯", "checkin": "15:00–18:00 入住", "checkout": "11:00 退房", "parking": "專屬免費車位（2 車先告知）", "ageRule": "2F+ 禁 12 歲以下・禁派對", "price2p": "2人：302/202 海景房（參考 NT$4,770–6,256，2027 實價待確認）", "price4p": "4人：202+302 雙房隱私約 NT$9,500–12,500（或 301 四人房參考 NT$7,300–9,500）", "honest": "1F「101」無海景且庭院易被看到，訂房務必選 202 或 302；含手作早餐 08:30–10:00。"}, {"id": "onehome", "name": "一宅（OneHome）", "area": "後灣（距海生館 3–5 分／恆春 16–20 分）", "badge": "萬元內雙房", "badgeClass": "badge-teal", "tiers": ["budget_boutique", "mid_premium"], "tierText": "質感經濟～中高質感", "elevator": "✅ 有無障礙電梯", "checkin": "15:00–17:00 入住", "checkout": "11:00 退房", "parking": "路邊白線停車（1 車佳 / 2 車尚可）", "ageRule": "6 房・禁菸禁寵・101 限親子", "price2p": "2人：301/201 全海景房（參考 NT$3,900–4,300 起）", "price4p": "4人：201+301 雙全海景房約 NT$7,800–8,600（含早餐）", "honest": "乾濕分離無浴缸、無免治馬桶、無專屬車位；101 四人房僅限親子，4 成人請訂雙房。"}, {"id": "zhuzai", "name": "住在 ZHUZAI 清水模海景民宿", "area": "後灣（距海生館 3–5 分／恆春 16–20 分）", "badge": "極致靜謐・18+", "badgeClass": "badge-sage", "tiers": ["budget_boutique", "mid_premium"], "tierText": "質感經濟～中高質感", "elevator": "✅ 3 層有電梯", "checkin": "櫃檯僅至 17:00", "checkout": "10:30–11:00 退房", "parking": "門口空位與街道免費停（1–2 車佳）", "ageRule": "全館不接 12 歲以下 / 18+ 入住・21:00 靜音", "price2p": "2人：OCEAN03/02 海景浴缸房（過往平日參考均價 NT$3,200–3,700+，2027 寒假依實價為準）", "price4p": "4人：OCEAN02+03 雙海景房推估 NT$7,600–10,400（寒假含早價待查）", "honest": "海景前方有電線略擋視線；櫃檯只到 17:00；部分平台僅現金付款，下單務必確認含早方案。"}, {"id": "hooope-inn", "name": "後面有灣（Hooope Inn）", "area": "後灣（距海生館 2–4 分／恆春 16–20 分）", "badge": "14:00 晚退房", "badgeClass": "badge-sage", "tiers": ["mid_premium", "flagship_seaview"], "tierText": "中高質感～頂規海景", "elevator": "⚠️ 無電梯（1F 泳池房免爬梯）", "checkin": "17:00 起入住（較晚進房）", "checkout": "14:00 晚退房（早餐送房）", "parking": "對面及周邊免費停車（1–2 車佳）", "ageRule": "僅 3 房・18+ 入住・20:00 靜音禁麻將", "price2p": "2人：Hooope 2 海景陽台（~NT$4,676–5,800）／Hooope 1 泳池（~NT$7,000–7,750）", "price4p": "4人：Hooope 1+2 雙房約 NT$11,000–13,550 或 3 房包棟約 NT$18,000–22,000", "honest": "17:00 才開始入住（適合先去恆春喝茶再進房）；Hooope 3 四人房為山景無海景；1F 泳池為冷水池冬季偏涼。"}, {"id": "wandering-walls", "name": "灣臥（The Wandering Walls）", "area": "恆春頭溝山海高地（距海生館 20–24 分／恆春 15–19 分）", "badge": "2026 米其林指南入選", "badgeClass": "badge-amber", "tiers": ["flagship_seaview"], "tierText": "頂規海景", "elevator": "✅ 3 層有電梯", "checkin": "15:00–18:00（務必天黑前開入）", "checkout": "11:00 退房（需押金 NT$3,000）", "parking": "園區專用平車 7+ 格（雙車佳）", "ageRule": "天晴/藍海限 2 成人（含嬰幼兒不接待）", "price2p": "2人：3F 藍海/天晴微醺含早（~NT$10,000–14,000；純住低樓層 NT$5,074 起）", "price4p": "4人：藍海+天晴/征約 NT$18,000–25,000 或 1F 丹池加床約 NT$12,500–15,000", "honest": "⚠️ 最後 1.5 km 為狹窄無路燈林間道路，務必「天黑前（日落前）」開入！純粹棲居不含早餐（加購 NT$750/人）。"}, {"id": "casa-ostia", "name": "聽著海聲迷路旅居（Casa Ostia）", "area": "萬里桐（距海生館 18–22 分／恆春 18–22 分）", "badge": "萬里桐海景浴缸", "badgeClass": "badge-stone", "tiers": ["mid_premium"], "tierText": "中高質感", "elevator": "⚠️ 無電梯（B 棟 4 房）", "checkin": "15:00–18:00 入住", "checkout": "11:30 退房（含早餐＋迎賓茶點）", "parking": "街道免費停（2 車先 LINE 詢問）", "ageRule": "帶 12 歲以下須包 4 房（散訂限成人）", "price2p": "2人：橄欖樹灣 2F/3F 海景房（參考 NT$5,280 起）", "price4p": "4人：橄欖樹灣 2F+3F 雙海景房推估 NT$9,800–11,500", "honest": "目前僅營運 B 棟；1F 南風之地在海龜咖啡後方下午易有人聲，必選 2F/3F 橄欖樹灣；尾款現金。"}, {"id": "hayata-lagom", "name": "泊思．紅柴居（HOTEL HAYATA LAGOM）", "area": "紅柴坑（距海生館 20–25 分／恆春 11–13 分）", "badge": "3 日前免費取消", "badgeClass": "badge-sage", "tiers": ["budget_boutique", "mid_premium"], "tierText": "質感經濟～中高質感", "elevator": "✅ 飯店規格有電梯", "checkin": "15:00 起入住", "checkout": "12:00 退房（3 日前免費取消）", "parking": "門口 8 格（含 1 EV）＋旁側草地", "ageRule": "32 房・21:00 靜音禁寵・7 歲+加人 NT$1,000", "price2p": "2人：3F/2F 深海區海景房（估 NT$3,200–4,800；無景促銷房 NT$1,678 起）", "price4p": "4人：訂 2 間深海區雙人房推估 NT$6,400–9,600（勿訂無景四人房）", "honest": "⚠️ 1F/G 防風林四人房與山側淺灘區無海景，必指名「2F/3F 深海區」！另曾有住客反映螞蟻問題（告知櫃檯會處理）。"}, {"id": "bay-forest", "name": "墾丁海灣森林精品民宿（Bay Forest）", "area": "白砂灣（距海生館 32–39 分／恆春 18–22 分）", "badge": "原木檜木・EV充電", "badgeClass": "badge-stone", "tiers": ["budget_boutique", "mid_premium"], "tierText": "質感經濟～中高質感", "elevator": "✅ 主棟有電梯", "checkin": "15:00 起入住", "checkout": "12:00 退房（早餐 08:00–10:00）", "parking": "大型免費樹蔭平車＋EV 充電（雙車無壓）", "ageRule": "17 房・22:00 靜音禁轟趴・寵物限獨立棟", "price2p": "2人：聽海月光/看雲經典（參考 NT$3,611 起，常態約 NT$4,200–6,500）", "price4p": "4人：2 間海灣館雙房約 NT$8,400–12,500 或星光海悅四人房約 NT$6,800–9,500", "honest": "訂房務必指定主棟「海灣館」高樓層；碎石車位可先於大廳迴車道卸行李；距海生館車程最遠。"}];
       var DINNER_OPTIONS = [{"id": "hootriptown", "name": "虎炊稻 Höo Triptown 2.0 臺菜沙龍", "style": "質感新台菜＆創意調飲｜恆春恆公路 970 巷 43 號", "hours": "12:00–15:00、18:00–21:00（六日全日）｜無固定公休", "closedWeekdays": [], "bookingPay": "1–6 人平日 inline 免訂金（假日預付 NT$120/人）｜僅收現金／轉帳｜均消 NT$500–750/人", "fitNote": "全室內冷暖空調避風，停恆春西門俥亭走 2 分；2 人精緻好點、4 人圓桌高 CP（行前確認官方 IG 無臨休）。"}, {"id": "kitchen_swell", "name": "波波廚房 Kitchen Swell", "style": "80 年老宅義式窯烤餐酒館｜恆春光明路 88 號", "hours": "11:30–15:00、17:30–21:00｜每週四公休", "closedWeekdays": ["thu"], "bookingPay": "僅限 inline 30 天內預訂（不受理電話）｜現金／刷卡｜均消 NT$600–900/人（限 90 分）", "fitNote": "停恆春農會或立體停車場走 5 分；2F 紅磚拱窗全室內避風，2 人微醺或 4 人分食披薩燉飯皆適合。"}, {"id": "sen_kitchen", "name": "森食堂（暫移 嵐翎白砂渡假莊園）", "style": "西海岸莊園現撈鮮魚新台菜｜下泉路 5-68 號", "hours": "11:30–14:30、17:30–21:00｜每週四公休", "closedWeekdays": ["thu"], "bookingPay": "電話預約 08-886-6759（鮮魚建議先訂）｜現金／刷卡／國旅卡｜均消 NT$650–1,000/人", "fitNote": "莊園大型免費停車場直入原木玻璃大廳，抗強風 5 星；海灣森林本館仍正常營業。"}, {"id": "youshi", "name": "友時愛碧珠", "style": "老屋預約制亞洲創意私房菜｜恆春西門路 109 巷 27 號", "hours": "17:00–22:00（最晚收客 20:30）｜週四、五固定休＋每月 25 日公告不定休", "closedWeekdays": ["thu", "fri"], "irregularCheck": true, "bookingPay": "僅限 inline 預約（2 天內匯低消 NT$300/人訂金）｜現場僅收現金｜均消 NT$550–850/人", "fitNote": "⚠️ 無素食餐點；停西門俥亭走 3–5 分；Window A 於 12/25、Window B 於 1/25 確認官方月曆無加休。"}, {"id": "piccolo_polpo", "name": "迷路小章魚餐酒館（南灣店）", "style": "南灣海景第一排義法餐酒館｜恆春南灣路 60 號", "hours": "12:00–14:15、18:00–20:00｜每週三固定公休", "closedWeekdays": ["wed"], "bookingPay": "南灣店僅電話 08-888-2822 或 FB 私訊｜現金／刷卡｜均消 NT$700–1,100/人", "fitNote": "停南灣或香格場走 1 分；訂位指定「室內靠窗席」避風望海；Window B 週二(2/2) 獨享首選，Window A 週三(1/27) 公休勿選！"}, {"id": "haizhenzhu_fatcat", "name": "海珍珠海鮮恆春旗艦店（備選：肥貓南洋餐室）", "style": "鎮內現撈生魚片合菜 ／ 南洋料理小館", "hours": "海珍珠 10:30–14:00、17:00–21:00（無固定休）｜肥貓（週四公休）", "closedWeekdays": [], "bookingPay": "海珍珠 08-888-3562（現金為主、活體先問價，NT$450–850/人）｜肥貓 0983-365-586（僅現金，NT$300–450/人）", "fitNote": "兩家皆室內寬敞好停車；4 人點海珍珠清蒸鮮魚圓桌合菜最具海味，零公休風險最穩備援。"}];
@@ -1543,6 +1598,7 @@
       var state = {
         activeTab: 'overview',
         activeVoter: 'voter1',
+        windowFilter: 'recommended',
         stayFilterMode: 'all',
         compareStayFilter: 'all',
         nicknames: Object.assign({}, DEFAULT_NAMES),
@@ -1561,6 +1617,123 @@
           voter4: {}
         }
       };
+
+      var WEEKDAY_ZH = {
+        mon: '週一',
+        tue: '週二',
+        wed: '週三',
+        thu: '週四',
+        fri: '週五',
+        sat: '週六',
+        sun: '週日'
+      };
+
+      function getZoneStockInfo(winObj, zoneId, partySize) {
+        var zm = winObj && winObj.zones;
+        if (!zm || !zm[zoneId]) {
+          return { cls: 'badge-stone', tag: '依官網即時查詢', rem: null, formed: true, insufficient: false };
+        }
+        var z = zm[zoneId];
+        var rem = z.rem;
+        if (rem < partySize) {
+          return {
+            cls: 'badge-danger',
+            tag: rem > 0 ? ('⛔ 餘 ' + rem + ' 名（不足 ' + partySize + ' 人）') : '⛔ 餘 0 名（已額滿）',
+            rem: rem,
+            formed: z.formed,
+            insufficient: true
+          };
+        }
+        if (!z.formed) {
+          return {
+            cls: 'badge-amber',
+            tag: '⏳ ' + winObj.d1Date + ' 餘 ' + rem + ' 名（待成行）',
+            rem: rem,
+            formed: false,
+            insufficient: false
+          };
+        }
+        if (rem <= 7) {
+          return {
+            cls: 'badge-amber',
+            tag: '🔥 ' + winObj.d1Date + ' 僅餘 ' + rem + '（已成行）',
+            rem: rem,
+            formed: true,
+            insufficient: false
+          };
+        }
+        return {
+          cls: 'badge-sage',
+          tag: '✅ ' + winObj.d1Date + ' 餘 ' + rem + ' 名（已成行）',
+          rem: rem,
+          formed: true,
+          insufficient: false
+        };
+      }
+
+      function getWindowHeadcountBadgeHtml(w, partySize) {
+        var baseBadge = '<span class="badge ' + w.badgeClass + '">' + escapeHtml(w.badge) + '</span>';
+        var zm = w && w.zones;
+        if (!zm) return baseBadge + '<span class="badge badge-stone">官網自查</span>';
+        var k = zm.kelp_forest;
+        var u = zm.undersea_tunnel;
+        var b = zm.beluga;
+        var t = zm.taiwan_waters;
+        if (partySize === 2) {
+          if ((u.rem >= 2 && u.rem < 4) || (b.rem >= 2 && b.rem < 4)) {
+            return baseBadge + '<span class="badge badge-teal">✨ 2人可訂隧道(餘' + u.rem + ')・白鯨(餘' + b.rem + ')・4人不可</span>';
+          }
+          if (u.rem >= 2 && b.rem >= 2) {
+            return baseBadge + '<span class="badge badge-sage">✅ 2人全區可訂（海' + k.rem + '／隧' + u.rem + '／鯨' + b.rem + '）</span>';
+          }
+          if (u.rem >= 2) {
+            return baseBadge + '<span class="badge badge-sage">✅ 2人可海藻(餘' + k.rem + ')／隧道(餘' + u.rem + ')</span>';
+          }
+          return baseBadge + '<span class="badge badge-sage">✅ 2人可海藻(餘' + k.rem + (k.formed ? '已成' : '待成') + ')・台灣(餘' + t.rem + ')</span>';
+        }
+        if (u.rem < 4 && b.rem < 4) {
+          var dCls = (u.rem === 0 && b.rem === 0) ? 'badge-danger' : 'badge-amber';
+          return baseBadge + '<span class="badge ' + dCls + '">⚠️ 4人隧道(' + u.rem + ')＆白鯨(' + b.rem + ')不足｜僅海藻/台灣</span>';
+        }
+        if (u.rem < 4) {
+          return baseBadge + '<span class="badge badge-amber">⚠️ 4人隧道不足(餘' + u.rem + ')｜可海藻(' + k.rem + ')/白鯨(' + b.rem + ')</span>';
+        }
+        if (b.rem < 4) {
+          return baseBadge + '<span class="badge badge-amber">⚠️ 4人白鯨不足(餘' + b.rem + ')｜可海藻(' + k.rem + ')/隧道(' + u.rem + ')</span>';
+        }
+        if (k.formed) {
+          return baseBadge + '<span class="badge badge-teal">👑 4人全區充裕（海' + k.rem + '／隧' + u.rem + '／鯨' + b.rem + '）</span>';
+        }
+        return baseBadge + '<span class="badge badge-sage">✅ 4人可隧道(餘' + u.rem + ')／白鯨(餘' + b.rem + ')・海藻待成行</span>';
+      }
+
+      function syncOverviewWindowSelect(partySize, activeWinId) {
+        var sel = document.getElementById('ov-window-select');
+        if (!sel) return;
+        for (var i = 0; i < sel.options.length; i++) {
+          var opt = sel.options[i];
+          var w = WINDOWS_DATA.find(function (x) { return x.id === opt.value; });
+          if (!w) continue;
+          if (!w.zones) {
+            opt.textContent = w.short + '｜' + w.badge;
+          } else {
+            var k = w.zones.kelp_forest.rem;
+            var u = w.zones.undersea_tunnel.rem;
+            var b = w.zones.beluga.rem;
+            var tag = partySize === 2
+              ? (((u >= 2 && u < 4) || (b >= 2 && b < 4))
+                ? ('★ 2人可訂隧道(餘' + u + ')/白鯨(餘' + b + ')・4人不可')
+                : ('2人可｜海' + k + '・隧' + u + '・鯨' + b))
+              : ((u < 4 && b < 4)
+                ? ('⚠️ 4人僅海藻(' + k + ')/台灣・隧白不足')
+                : ((u < 4 || b < 4)
+                  ? ('⚠️ 4人隧' + u + '/鯨' + b + '偏緊')
+                  : ('✅ 4人充裕｜海' + k + '・隧' + u + '・鯨' + b)));
+            opt.textContent = w.short + '｜' + tag;
+          }
+        }
+        sel.value = activeWinId;
+      }
 
       function fmtNTD(n) {
         var val = Number(n);
@@ -1700,6 +1873,7 @@
             if (parsed && typeof parsed === 'object') {
               if (['overview', 'compare', 'vote', 'results'].indexOf(parsed.activeTab) !== -1) state.activeTab = parsed.activeTab;
               if (VOTERS.indexOf(parsed.activeVoter) !== -1) state.activeVoter = parsed.activeVoter;
+              if (parsed.windowFilter && ['recommended', 'all', 'weekday', 'weekend'].indexOf(parsed.windowFilter) !== -1) state.windowFilter = parsed.windowFilter;
               if (parsed.stayFilterMode === 'tier' || parsed.stayFilterMode === 'all') state.stayFilterMode = parsed.stayFilterMode;
               if (parsed.nicknames && typeof parsed.nicknames === 'object') {
                 VOTERS.forEach(function (v) {
@@ -1871,10 +2045,11 @@
         var heroChipBudget = document.getElementById('hero-budget-chip');
         if (heroChipBudget) heroChipBudget.textContent = fmtRange(b.finalPerPerson);
 
-        // Quick buttons in Overview
+        // Quick buttons & select in Overview
         document.querySelectorAll('[data-quick-window]').forEach(function (btn) {
           btn.classList.toggle('is-active', btn.getAttribute('data-quick-window') === cfg.window);
         });
+        syncOverviewWindowSelect(b.partySize, cfg.window);
         document.querySelectorAll('[data-quick-party]').forEach(function (btn) {
           btn.classList.toggle('is-active', btn.getAttribute('data-quick-party') === cfg.partyCar);
         });
@@ -1934,21 +2109,75 @@
         renderTimeline();
       }
 
+      function getDay3ChiayiText(d3Day) {
+        var openCafes = [];
+        var closedList = [];
+        if (d3Day === 'tue') {
+          closedList.push('起風、霜空珈琲、八八鹿週二公休');
+          openCafes.push('西瓜珈琲外帶');
+        } else if (d3Day === 'wed') {
+          closedList.push('霜空珈琲、八八鹿週三公休');
+          openCafes.push('起風', '西瓜珈琲外帶');
+        } else if (d3Day === 'thu' || d3Day === 'fri') {
+          closedList.push('西瓜珈琲' + WEEKDAY_ZH[d3Day] + '公休');
+          openCafes.push('霜空珈琲', '起風');
+        } else {
+          openCafes.push('霜空珈琲', '起風', '西瓜珈琲外帶');
+        }
+        var bblNote = (d3Day === 'tue' || d3Day === 'wed') ? '' : '｜若要吃「八八鹿」（11:30–14:30）須改 10:00 前退房或略過關廟小憩';
+        return '約 14:15–14:55 抵嘉義停西市場大樓 → <strong>民主火雞肉飯</strong>／<strong>穀谷</strong>＋<strong>' +
+          openCafes.join('／') + '</strong>' +
+          (closedList.length ? '（⚠️ ' + closedList.join('、') + '）' : '（嘉義咖啡名店全開）') + bblNote;
+      }
+
+      function getDay3HuweiTail(d3Day) {
+        if (d3Day === 'fri') return '返抵虎尾⚠️ 週五「野餐，日。」公休，改買「樂包子」，天黑前到家';
+        return '返虎尾順取「野餐，日。」或「樂包子」，天黑前到家';
+      }
+
+      function getDay3PingtungText(d3Day) {
+        if (d3Day === 'mon') {
+          return '恆春午餐（虎炊稻／波波／恆。好蔬食／藍色海遇全開）或上午過水底寮進屏東《勝利星村》（⚠️ 週一台電南部展示館＆「屏菸 1936」休館！）';
+        }
+        if (d3Day === 'tue') {
+          return '恆春午餐（虎炊稻／波波／恆。好蔬食，❌ 週二藍色海遇休）或進屏東《屏菸 1936（開）＋勝利星村（部分小店休）》';
+        }
+        if (d3Day === 'wed') {
+          return '恆春午餐（虎炊稻／波波／藍色海遇，❌ 週三恆。好蔬食休）或進屏東《屏菸 1936＋勝利星村》（週三皆開！）';
+        }
+        if (d3Day === 'thu') {
+          return '恆春午餐（虎炊稻／恆。好蔬食／藍色海遇，❌ 週四波波廚房休）或進屏東《屏菸 1936＋勝利星村》（週四皆開！）';
+        }
+        return '恆春午餐（虎炊稻／波波／恆好／藍色海遇全開）或進屏東《屏菸 1936＋勝利星村》（' + WEEKDAY_ZH[d3Day] + '全開！）' +
+          (d3Day === 'sun' ? ' ⚠️ 週日建議 14:00 前過水底寮北返避塞' : '');
+      }
+
       function renderTimeline() {
         var cfg = state.calcConfig;
-        var winId = cfg.window;
+        var winObj = WINDOWS_DATA.find(function (w) { return w.id === cfg.window; }) || WINDOWS_DATA[0];
         var isEarly = cfg.zone === 'undersea_tunnel' || cfg.zone === 'beluga';
         var zoneName = (ZONES_DATA.find(function (z) { return z.id === cfg.zone; }) || ZONES_DATA[0]).name;
         var activeRet = state.votes[state.activeVoter].d3_return || state.votes.voter1.d3_return || 'route_b_chiayi';
         var retLabel = activeRet === 'route_a_pingtung' ? '方案 A 恆春／屏東看展' : '方案 B 嘉義錯峰午餐';
-        var winLabel = winId === 'window_a' ? 'Window A（1/26–1/28）' : (winId === 'window_b' ? 'Window B（2/1–2/3）' : '彈性區間');
+        var winLabel = winObj.short;
 
         document.getElementById('ov-timeline-desc').textContent =
           '目前顯示：' + winLabel + ' × ' + zoneName + '（' + (isEarly ? '12:30 踏水巡田' : '16:00 標準報到') + '）× ' + retLabel;
 
-        var d1Date = winId === 'window_a' ? 'Day 1｜01/26（週二）' : (winId === 'window_b' ? 'Day 1｜02/01（週一）' : 'Day 1｜出發日');
-        var d2Date = winId === 'window_a' ? 'Day 2｜01/27（週三）' : (winId === 'window_b' ? 'Day 2｜02/02（週二）' : 'Day 2｜看海放空日');
-        var d3Date = winId === 'window_a' ? 'Day 3｜01/28（週四）' : (winId === 'window_b' ? 'Day 3｜02/03（週三）' : 'Day 3｜悠閒北返');
+        var d1Day = winObj.d1Day;
+        var d2Day = winObj.d2Day;
+        var d3Day = winObj.d3Day;
+
+        var d1Date = d1Day ? ('Day 1｜' + winObj.d1Date + '（' + WEEKDAY_ZH[d1Day] + '）') : 'Day 1｜出發日';
+        var d2Date = d2Day ? ('Day 2｜' + winObj.d2Date + '（' + WEEKDAY_ZH[d2Day] + '）') : 'Day 2｜看海放空日';
+        var d3Date = d3Day ? ('Day 3｜' + winObj.d3Date + '（' + WEEKDAY_ZH[d3Day] + '）') : 'Day 3｜悠閒北返';
+
+        var d1LunchText = (d1Day === 'tue' || d1Day === 'wed')
+          ? ('東山服務區小憩 → 過水底寮 → <strong>枋寮椰們海景餐廳</strong>午餐（' + WEEKDAY_ZH[d1Day] + '珈琲朗公休）')
+          : '東山服務區小憩 → 過水底寮 → <strong>枋山珈琲朗</strong>看海熱食午餐（備選：枋寮椰們）';
+        var d1StopText = (d1Day === 'tue')
+          ? '車城龜山步道散步（週二看海美術館休；若強風 ≥8 級提前進海生館吹暖）'
+          : '車城龜山步道散步（若強風 ≥8 級改進室內《看海美術館》）';
 
         var d1Steps = isEarly ? [
           ['06:00–07:00', '配合 12:30 報到早發：虎尾出發 → 嘉義「西市場／文化公園停6」接女友 → 東山服務區買超商餐（無時間吃熱食）'],
@@ -1957,20 +2186,52 @@
           ['16:30–23:00', '館內導覽＆晚餐 → <strong>21:45 靜音看魚時段</strong> → 22:30 熄燈就寢（' + escapeHtml(zoneName) + '）']
         ] : [
           ['07:45–08:40', '雲林虎尾出發 → 嘉義「西市場大樓」或「文化公園停6」接女友（不在文化路門前臨停）'],
-          ['09:30–13:15', winId === 'window_a' ? '東山服務區小憩 → 過水底寮 → <strong>枋寮椰們海景餐廳</strong>午餐（週二珈琲朗休）' : '東山服務區小憩 → 過水底寮 → <strong>枋山珈琲朗</strong>看海熱食午餐（備選：枋寮椰們）'],
-          ['13:50–15:35', winId === 'window_a' ? '車城龜山步道散步（週二看海美術館休；若強風 ≥8 級提前進海生館吹暖）' : '車城龜山步道散步（若強風 ≥8 級改進室內《看海美術館》）'],
+          ['09:30–13:15', d1LunchText],
+          ['13:50–15:35', d1StopText],
           ['16:00–23:00', '海藻森林報到 → 後場導覽＆晚餐 → <strong>21:45 巨藻缸前 20 分鐘零拍照純陪伴</strong> → 22:30 熄燈']
         ];
 
-        var d2Lunch = winId === 'window_a'
-          ? '恆春午餐：<strong>虎炊稻 2.0</strong>、<strong>波波廚房</strong>或<strong>藍色海遇</strong>（週三恆。好蔬食公休）'
-          : '恆春午餐：<strong>恆。好蔬食＆畫廊</strong>、<strong>虎炊稻 2.0</strong>或<strong>波波廚房</strong>（週二皆開）';
-        var d2Tea = winId === 'window_a'
-          ? '午後茶屋：<strong>敍々茶空間</strong>／<strong>蒔嶼 Café</strong>＋誠品，或<strong>海龜咖啡</strong>／<strong>山男玻璃屋</strong>（週三 Oct.Sun 休）'
-          : '午後茶屋：<strong>敍々茶空間</strong>／<strong>蒔嶼 Café</strong>＋誠品，或萬里桐雙店／山男玻璃屋';
-        var d2Dinner = winId === 'window_a'
-          ? '入住後灣／西海岸海景民宿（灣臥務必<strong>天黑前</strong>進窄路）→ <strong>週三晚餐避開迷路小章魚</strong>（改虎炊稻／波波／森食堂等）'
-          : '入住後灣／西海岸海景民宿（灣臥務必<strong>天黑前</strong>進窄路）→ <strong>週二晚餐 6 強全開（含迷路小章魚）</strong>';
+        var d2Lunch, d2Tea, d2Dinner;
+        if (!d2Day) {
+          d2Lunch = '恆春午餐：<strong>虎炊稻 2.0</strong>／<strong>恆。好蔬食</strong>／<strong>波波廚房</strong>／<strong>藍色海遇</strong>（依週二～週四公休表錯開）';
+          d2Tea = '午後茶屋：<strong>敍々茶空間</strong>（週四休）／<strong>蒔嶼 Café</strong>＋誠品（週一休）／萬里桐海景／<strong>山男玻璃屋</strong>';
+          d2Dinner = '入住後灣／西海岸海景民宿（灣臥務必<strong>天黑前</strong>進窄路）→ 恆春晚餐 6 強（避開迷路小章魚週三休、波波/森食堂週四休）';
+        } else {
+          var wd2 = WEEKDAY_ZH[d2Day];
+          if (d2Day === 'wed') {
+            d2Lunch = '恆春午餐：<strong>虎炊稻 2.0</strong>、<strong>波波廚房</strong>或<strong>藍色海遇</strong>（❌ 週三恆。好蔬食公休）';
+          } else if (d2Day === 'thu') {
+            d2Lunch = '恆春午餐：<strong>虎炊稻 2.0</strong>、<strong>恆。好蔬食＆畫廊</strong>或<strong>藍色海遇</strong>（❌ 週四波波廚房公休）';
+          } else if (d2Day === 'tue') {
+            d2Lunch = '恆春午餐：<strong>恆。好蔬食＆畫廊</strong>、<strong>虎炊稻 2.0</strong>或<strong>波波廚房</strong>（週二藍色海遇休，三強皆開）';
+          } else if (d2Day === 'sat' || d2Day === 'sun') {
+            d2Lunch = '恆春午餐：<strong>恆。好蔬食＆畫廊</strong>、<strong>虎炊稻 2.0（假日先訂）</strong>或<strong>波波廚房</strong>（' + wd2 + '全開）';
+          } else {
+            d2Lunch = '恆春午餐：<strong>恆。好蔬食＆畫廊</strong>、<strong>虎炊稻 2.0</strong>或<strong>波波廚房</strong>（' + wd2 + '三強全開）';
+          }
+
+          if (d2Day === 'mon') {
+            d2Tea = '午後茶屋：<strong>敍々茶空間</strong>／<strong>蒔嶼 Café</strong>，或萬里桐雙店／<strong>山男玻璃屋</strong>（⚠️ 週一恆春文化中心誠品休館）';
+          } else if (d2Day === 'wed') {
+            d2Tea = '午後茶屋：<strong>敍々茶空間</strong>／<strong>蒔嶼 Café</strong>＋誠品，或<strong>海龜咖啡</strong>／<strong>山男玻璃屋</strong>（⚠️ 週三 Oct.Sun 休）';
+          } else if (d2Day === 'thu') {
+            d2Tea = '午後茶屋：<strong>蒔嶼 Café</strong>＋誠品，或萬里桐雙店／<strong>山男玻璃屋</strong>（❌ 週四敍々茶空間公休）';
+          } else {
+            d2Tea = '午後茶屋：<strong>敍々茶空間</strong>／<strong>蒔嶼 Café</strong>＋誠品，或萬里桐雙店／<strong>山男玻璃屋</strong>（' + wd2 + '皆開）';
+          }
+
+          if (d2Day === 'wed') {
+            d2Dinner = '入住後灣／西海岸海景民宿（灣臥務必<strong>天黑前</strong>進窄路）→ <strong>週三晚餐避開迷路小章魚</strong>（改虎炊稻／波波廚房／森食堂／友時／海珍珠）';
+          } else if (d2Day === 'thu') {
+            d2Dinner = '入住後灣／西海岸海景民宿（灣臥務必<strong>天黑前</strong>進窄路）→ <strong>週四推薦迷路小章魚／虎炊稻／海珍珠</strong>（❌ 波波／森食堂／友時／肥貓週四休）';
+          } else if (d2Day === 'fri') {
+            d2Dinner = '入住後灣／西海岸海景民宿（灣臥務必<strong>天黑前</strong>進窄路）→ <strong>週五晚餐 5 強營業</strong>（❌ 友時愛碧珠週五休；小週末房價較高）';
+          } else if (d2Day === 'sat' || d2Day === 'sun') {
+            d2Dinner = '入住後灣／西海岸海景民宿（灣臥務必<strong>天黑前</strong>進窄路）→ <strong>' + wd2 + '恆春 6 強全開</strong>（⚠️ 虎炊稻假日需先預付訂金）';
+          } else {
+            d2Dinner = '入住後灣／西海岸海景民宿（灣臥務必<strong>天黑前</strong>進窄路）→ <strong>' + wd2 + '晚餐 6 強全開（含迷路小章魚）</strong>';
+          }
+        }
 
         var d2Steps = [
           ['07:00–11:15', '海洋早餐 → 晨間留白看魚 → 生態體驗後約 11:00 繳停車費離館'],
@@ -1981,16 +2242,14 @@
 
         var d3Steps = activeRet === 'route_a_pingtung' ? [
           ['08:30–11:00', '海景早餐 → 10:30–11:00 退房 → 恆春農會禾滿糧廚／洋蔥田買常溫伴手禮'],
-          ['11:15–14:30', winId === 'window_a' ? '恆春午餐（虎炊稻／恆好／藍色海遇，週四波波休）或上午過水底寮進屏東《屏菸 1936＋勝利星村》' : '恆春午餐（虎炊稻／波波／藍色海遇，週三恆好休）或上午過水底寮進屏東《屏菸 1936＋勝利星村》'],
+          ['11:15–14:30', d3Day ? getDay3PingtungText(d3Day) : '恆春午餐或上午過水底寮進屏東《屏菸 1936（週一休）＋勝利星村》'],
           ['14:30–16:30', '關廟服務區小憩 20 分 → 16:30 嘉義西市場／文化公園(停6)送下車道別'],
-          ['16:30–17:30', '單人返抵虎尾，順取「野餐，日。」或「樂包子」輕鬆收尾']
+          ['16:30–17:30', d3Day === 'fri' ? '單人返抵虎尾，⚠️ 週五「野餐，日。」公休改買「樂包子」收尾' : '單人返抵虎尾，順取「野餐，日。」或「樂包子」輕鬆收尾']
         ] : [
           ['08:30–11:00', '海景早餐 → 10:30–11:00 退房（後面有灣可睡至 14:00）→ 恆春農會禾滿糧廚／洋蔥田買伴手禮'],
           ['11:00–14:30', '上午過水底寮 → 關廟服務區北站免費淋浴與小憩 25–30 分'],
-          ['14:15–16:00', winId === 'window_a'
-            ? '約 14:15–14:55 抵嘉義停西市場大樓 → <strong>民主火雞肉飯</strong>／<strong>穀谷</strong>＋<strong>霜空／起風</strong>（若要吃「八八鹿」須 10:00 前出發）'
-            : '約 14:15–14:55 抵嘉義停西市場大樓 → <strong>民主火雞肉飯</strong>／<strong>穀谷</strong>＋<strong>起風／西瓜珈琲</strong>（週三八八鹿與霜空休）'],
-          ['16:00–17:00', '國華街停車場下客道別 → 返虎尾順取「野餐，日。」（週五休）或「樂包子」，天黑前到家']
+          ['14:15–16:00', d3Day ? getDay3ChiayiText(d3Day) : '約 14:15–14:55 抵嘉義停西市場大樓 → 民主火雞肉飯／穀谷＋霜空／起風（週二三依店休切換）'],
+          ['16:00–17:00', '國華街停車場下客道別 → ' + (d3Day ? getDay3HuweiTail(d3Day) : '返虎尾順取「野餐，日。」（週五休）或「樂包子」，天黑前到家')]
         ];
 
         function buildDay(title, steps) {
@@ -2002,24 +2261,27 @@
           '<div class="timeline-grid">' +
             buildDay(d1Date + '｜南下海生館夜宿', d1Steps) +
             buildDay(d2Date + '｜恆春慢食・海景好眠', d2Steps) +
-            buildDay(d3Date + '｜' + (winId === 'window_b' ? '避春節前錯峰北返' : '悠閒北返嘉義虎尾'), d3Steps) +
+            buildDay(d3Date + '｜' + (winObj.id === 'window_b' ? '避春節前錯峰北返' : '悠閒北返嘉義虎尾'), d3Steps) +
           '</div>';
       }
 
       function syncCompareTab() {
         var winId = state.calcConfig.window;
         var winObj = WINDOWS_DATA.find(function (w) { return w.id === winId; }) || WINDOWS_DATA[0];
+        var partySize = TRANSPORT_CONFIGS[state.calcConfig.partyCar].party_size;
         var lbl = document.getElementById('cmp-window-label');
         if (lbl) lbl.textContent = winObj.title;
 
-        // Zone stock badges on compare cards
+        // Zone stock badges on compare cards (headcount-aware)
         ZONES_DATA.forEach(function (z) {
-          var st = z.stock[winId] || z.stock.window_b;
+          var st = getZoneStockInfo(winObj, z.id, partySize);
           var badge = document.querySelector('[data-cmp-zone-stock="' + z.id + '"]');
           if (badge) {
             badge.className = 'badge ' + st.cls;
             badge.textContent = st.tag;
           }
+          var cCard = document.querySelector('[data-cmp-zone-card="' + z.id + '"]');
+          if (cCard) cCard.classList.toggle('closed-warn', st.insufficient);
         });
 
         // Stay filter on Compare tab
@@ -2038,13 +2300,17 @@
         // Dinner dynamic open/close badges on Compare tab
         DINNER_OPTIONS.forEach(function (d) {
           var wrap = document.querySelector('[data-cmp-dinner-status="' + d.id + '"]');
-          if (wrap) wrap.innerHTML = getDinnerBadgeHtml(d, winId);
+          if (wrap) wrap.innerHTML = getDinnerBadgeHtml(d, winObj);
+          var dCard = document.querySelector('[data-cmp-dinner-card="' + d.id + '"]');
+          if (dCard) dCard.classList.toggle('closed-warn', Boolean(winObj.d2Day && d.closedWeekdays.indexOf(winObj.d2Day) !== -1));
         });
 
         // Tea dynamic open/close badges on Compare tab
         TEA_OPTIONS.forEach(function (t) {
           var wrap = document.querySelector('[data-cmp-tea-status="' + t.id + '"]');
-          if (wrap) wrap.innerHTML = getTeaBadgesHtml(t, winId);
+          if (wrap) wrap.innerHTML = getTeaBadgesHtml(t, winObj);
+          var tCard = document.querySelector('[data-cmp-tea-card="' + t.id + '"]');
+          if (tCard) tCard.classList.toggle('closed-warn', Boolean(winObj.d2Day && t.closedWeekdays.indexOf(winObj.d2Day) !== -1));
         });
 
         // Highlight active voter's picked state on Compare pick buttons
@@ -2060,32 +2326,68 @@
         });
       }
 
-      function getDinnerBadgeHtml(d, winId) {
-        if (winId === 'window_a') {
-          if (d.closedWeekdays.indexOf('wed') !== -1) return '<span class="badge badge-danger">❌ 週三公休勿選（01/27 不營業）</span>';
-          if (d.irregularCheck) return '<span class="badge badge-amber">⚠️ 12/25 查不定休（週四五固定休）</span>';
-          return '<span class="badge badge-sage">✅ 01/27(週三) 營業</span>';
+      function getDinnerBadgeHtml(d, winObj) {
+        if (!winObj || !winObj.d2Day) {
+          if (d.closedWeekdays.length) {
+            var wMap = { wed: '週三休', thu: '週四休', fri: '週五休' };
+            return '<span class="badge badge-amber">公休：' + d.closedWeekdays.map(function (x) { return wMap[x]; }).join('、') + '</span>';
+          }
+          return '<span class="badge badge-sage">✅ 正常營業</span>';
         }
-        if (winId === 'window_b') {
-          if (d.id === 'piccolo_polpo') return '<span class="badge badge-teal">👑 02/02(週二) 營業（Window B 獨享）</span>';
-          if (d.irregularCheck) return '<span class="badge badge-amber">⚠️ 1/25 查不定休（週四五固定休）</span>';
-          return '<span class="badge badge-sage">✅ 02/02(週二) 營業</span>';
+        var wd = WEEKDAY_ZH[winObj.d2Day];
+        var dt = winObj.d2Date;
+        if (d.closedWeekdays.indexOf(winObj.d2Day) !== -1) {
+          return '<span class="badge badge-danger">❌ ' + wd + '公休勿選（' + dt + ' 不營業）</span>';
         }
-        if (d.closedWeekdays.length) {
-          var wMap = { wed: '週三休', thu: '週四休', fri: '週五休' };
-          return '<span class="badge badge-amber">公休：' + d.closedWeekdays.map(function (x) { return wMap[x]; }).join('、') + '</span>';
+        if (d.irregularCheck) {
+          var chkDate = (winObj.d2Iso && winObj.d2Iso.indexOf('2027-02') === 0) ? '1/25' : '12/25';
+          return '<span class="badge badge-amber">⚠️ ' + chkDate + ' 查不定休（週四五固定休）</span>';
         }
-        return '<span class="badge badge-sage">✅ 正常營業</span>';
+        if (d.id === 'piccolo_polpo') {
+          return '<span class="badge badge-teal">👑 ' + dt + '(' + wd + ') 營業（推薦首選）</span>';
+        }
+        if (d.id === 'hootriptown' && (winObj.d2Day === 'sat' || winObj.d2Day === 'sun')) {
+          return '<span class="badge badge-amber">⚠️ ' + dt + '(' + wd + ') 營業（假日需預付訂金）</span>';
+        }
+        if (d.id === 'haizhenzhu_fatcat' && winObj.d2Day === 'thu') {
+          return '<span class="badge badge-sage">✅ ' + dt + '(週四) 海珍珠營業（備選肥貓週四休）</span>';
+        }
+        return '<span class="badge badge-sage">✅ ' + dt + '(' + wd + ') 營業</span>';
       }
 
-      function getTeaBadgesHtml(t, winId) {
+      function getTeaBadgesHtml(t, winObj) {
         var out = '<span class="badge ' + t.badgeClass + '">' + escapeHtml(t.badge) + '</span>';
-        if (winId === 'window_a' && t.closedWeekdays.indexOf('wed_partial') !== -1) {
-          out += '<span class="badge badge-danger">⚠️ Oct.Sun 週三公休勿選（僅海龜開）</span>';
-        } else if (winId === 'window_b' && t.closedWeekdays.indexOf('wed_partial') !== -1) {
-          out += '<span class="badge badge-sage">✅ 02/02(週二) 兩店皆開</span>';
+        if (winObj && winObj.d2Day) {
+          var wd = WEEKDAY_ZH[winObj.d2Day];
+          var dt = winObj.d2Date;
+          if (t.closedWeekdays.indexOf(winObj.d2Day) !== -1) {
+            out += '<span class="badge badge-danger">❌ ' + wd + '公休勿選（' + dt + ' 不營業）</span>';
+          } else if (t.closedWeekdays.indexOf('wed_partial') !== -1) {
+            if (winObj.d2Day === 'wed') {
+              out += '<span class="badge badge-danger">⚠️ Oct.Sun 週三公休勿選（僅海龜開）</span>';
+            } else {
+              out += '<span class="badge badge-sage">✅ ' + dt + '(' + wd + ') 兩店皆開</span>';
+            }
+          } else if (t.id === 'shannan_fatchun_eslite' && winObj.d2Day === 'mon') {
+            out += '<span class="badge badge-amber">⚠️ 週一誠品休館（山男／肥春號照常）</span>';
+          } else {
+            out += '<span class="badge badge-sage">✅ ' + dt + '(' + wd + ') 營業</span>';
+          }
         }
         return out;
+      }
+
+      function getReturnNoteHtml(r, winObj) {
+        if (!winObj || !winObj.d3Day) {
+          return escapeHtml(r.noteA) + '<br>' + escapeHtml(r.noteB) + '<br>📍 ' + escapeHtml(r.tail);
+        }
+        var d3Day = winObj.d3Day;
+        var wd3 = WEEKDAY_ZH[d3Day];
+        var dt3 = winObj.d3Date;
+        if (r.id === 'route_b_chiayi') {
+          return '<strong>' + escapeHtml(winObj.short) + '（' + dt3 + ' ' + wd3 + '）店選：</strong>' + getDay3ChiayiText(d3Day) + '<br>📍 ' + getDay3HuweiTail(d3Day) + '（國華街文化公園停6或西市場下客，不在文化路門前臨停）';
+        }
+        return '<strong>' + escapeHtml(winObj.short) + '（' + dt3 + ' ' + wd3 + '）店選：</strong>' + getDay3PingtungText(d3Day) + '<br>📍 ' + (d3Day === 'fri' ? '⚠️ 週五返虎尾「野餐，日。」公休，改買「樂包子」｜' : '') + escapeHtml(r.tail);
       }
 
       function syncVoteTabInPlace() {
@@ -2093,6 +2395,8 @@
         var activeList = getActiveVotersList();
         var winId = state.calcConfig.window;
         var partySize = TRANSPORT_CONFIGS[state.calcConfig.partyCar].party_size;
+        var activeWin = WINDOWS_DATA.find(function (w) { return w.id === winId; }) || WINDOWS_DATA[0];
+        var activeVotes = state.votes[state.activeVoter];
 
         // Voter bar
         VOTERS.forEach(function (v) {
@@ -2128,20 +2432,68 @@
         var car2Panel = document.getElementById('car2-origin-panel');
         if (car2Panel) car2Panel.classList.toggle('is-hidden', state.calcConfig.partyCar !== '4p-2car');
 
+        // Window filter pills & 12-window headcount filtering
+        document.querySelectorAll('[data-window-filter]').forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-window-filter') === state.windowFilter);
+        });
+        var visibleWinCount = 0;
+        WINDOWS_DATA.forEach(function (w) {
+          var showWin = true;
+          if (state.windowFilter === 'recommended') showWin = partySize === 2 ? Boolean(w.rec2p) : Boolean(w.rec4p);
+          else if (state.windowFilter === 'weekday') showWin = w.category === 'weekday';
+          else if (state.windowFilter === 'weekend') showWin = w.category === 'weekend';
+          if (w.id === winId || w.id === activeVotes.window) showWin = true;
+          if (showWin) visibleWinCount++;
+
+          var wrap = document.querySelector('[data-choice-wrap="window:' + w.id + '"]');
+          if (wrap) wrap.classList.toggle('is-filtered-out', !showWin);
+          var bWrap = document.querySelector('[data-dynamic-badges="window:' + w.id + '"]');
+          if (bWrap) bWrap.innerHTML = getWindowHeadcountBadgeHtml(w, partySize);
+          var wLbl = document.querySelector('[data-window-option="' + w.id + '"]');
+          if (wLbl) {
+            var wSt = getZoneStockInfo(w, state.calcConfig.zone, partySize);
+            wLbl.classList.toggle('closed-warn', wSt.insufficient);
+          }
+        });
+        var winHintEl = document.getElementById('window-party-hint');
+        if (winHintEl) {
+          var tcShort = TRANSPORT_CONFIGS[state.calcConfig.partyCar].shortTitle;
+          if (partySize === 2) {
+            winHintEl.textContent = '👥 目前以「' + tcShort + '」試算（顯示 ' + visibleWinCount + ' / 12 檔）：1/22(五)、1/27(三)、1/31(日) 剛好有 2–3 名海底隧道／白鯨「2 人專屬檔」可搶；切換「全部 12 選項」可瀏覽所有梯次。';
+          } else {
+            winHintEl.textContent = '👥 目前以「' + tcShort + '」試算（顯示 ' + visibleWinCount + ' / 12 檔）：已自動隱藏 1/22、1/27、1/31 等 2 人專屬隧道檔，建議優先看 1/25、1/26、1/28、1/29、2/1 等 4 人充裕梯次；切換「全部 12 選項」可查看全部。';
+          }
+        }
+
         // Snapshot board under Window
-        var activeWin = WINDOWS_DATA.find(function (w) { return w.id === winId; }) || WINDOWS_DATA[0];
         var boardEl = document.getElementById('window-snapshot-board');
         if (boardEl) {
-          if (!activeWin.snapshot) {
+          if (!activeWin.zones) {
             boardEl.innerHTML = '<div class="alert-box is-amber" style="margin-top:10px;">ℹ️ 已選「彈性區間」：週五 12/18 拍板前請再查海生館官網即時名額，並確認 Day 2／Day 3 是否落在週三或週四公休。</div>';
           } else {
-            var s = activeWin.snapshot;
+            var snapRowsMeta = [
+              { id: 'kelp_forest', name: '海藻森林', pkg: '夜宿標準 4人成行 · NT$2,680', note: '16:00 報到免早起・夜間全暗' },
+              { id: 'undersea_tunnel', name: '海底隧道', pkg: '踏水巡田 2人成行 · NT$3,380', note: '須 12:30 報到・06:00 早發' },
+              { id: 'beluga', name: '白鯨區', pkg: '踏水巡田 2人成行 · NT$3,380', note: '須 12:30 報到・18–22°C 偏涼' },
+              { id: 'taiwan_waters', name: '台灣水域館', pkg: '夜宿標準 15人成行 · NT$2,680', note: '親子人潮較多・大空間備援' }
+            ];
+            var d1Hdr = escapeHtml(activeWin.d1Date) + '（' + (WEEKDAY_ZH[activeWin.d1Day] || '') + '）夜宿餘額';
+            var d2Hdr = escapeHtml(activeWin.d2Date) + '（' + (WEEKDAY_ZH[activeWin.d2Day] || '') + '）參考餘額';
             boardEl.innerHTML =
               '<div class="matrix-scroll"><table class="data-table"><thead><tr>' +
-              '<th>就寢展區（12/14 查詢快照）</th><th>套裝與每人價</th><th>' + escapeHtml(s.day1Label) + ' 夜宿餘額</th><th>' + escapeHtml(s.day2Label) + ' 參考餘額</th><th>狀態提醒</th>' +
+              '<th>就寢展區（12/14 查詢快照）</th><th>套裝與每人價</th>' +
+              '<th>' + d1Hdr + '</th><th>' + d2Hdr + '</th><th>狀態提醒（' + partySize + ' 人基準）</th>' +
               '</tr></thead><tbody>' +
-              s.zones.map(function (z) {
-                return '<tr class="' + (z.name === '海藻森林' ? 'active-row' : '') + '"><td><strong>' + escapeHtml(z.name) + '</strong></td><td>' + escapeHtml(z.pkg) + ' · ' + fmtNTD(z.price) + '</td><td>' + escapeHtml(z.d1) + '</td><td>' + escapeHtml(z.d2) + '</td><td>' + escapeHtml(z.alert) + '</td></tr>';
+              snapRowsMeta.map(function (zr) {
+                var z1 = activeWin.zones[zr.id];
+                var z2 = activeWin.d2Zones && activeWin.d2Zones[zr.id];
+                var d1Str = z1 ? ('餘 ' + z1.rem + '（' + (z1.formed ? '已成行' : '待成行') + '）') : '—';
+                var d2Str = z2 ? ('餘 ' + z2.rem + '（' + (z2.formed ? '已成行' : '待成行') + '）') : '—';
+                var st = getZoneStockInfo(activeWin, zr.id, partySize);
+                var statusMsg = st.insufficient
+                  ? ('⛔ 不足 ' + partySize + ' 人（' + (z1 && z1.rem > 0 ? ('僅餘 ' + z1.rem + ' 名') : '已額滿') + '）')
+                  : (st.tag + '｜' + zr.note);
+                return '<tr class="' + (zr.id === state.calcConfig.zone ? 'active-row' : '') + '"><td><strong>' + escapeHtml(zr.name) + '</strong></td><td>' + escapeHtml(zr.pkg) + '</td><td>' + escapeHtml(d1Str) + '</td><td>' + escapeHtml(d2Str) + '</td><td>' + escapeHtml(statusMsg) + '</td></tr>';
               }).join('') +
               '</tbody></table></div>';
           }
@@ -2149,13 +2501,14 @@
 
         // Dynamic badges/meta for zones
         ZONES_DATA.forEach(function (z) {
-          var st = z.stock[winId] || z.stock.window_b;
+          var st = getZoneStockInfo(activeWin, z.id, partySize);
           var bWrap = document.querySelector('[data-dynamic-badges="zone:' + z.id + '"]');
           if (bWrap) {
             bWrap.innerHTML = '<span class="badge ' + z.badgeClass + '">' + escapeHtml(z.badge) + '</span><span class="badge ' + st.cls + '">' + escapeHtml(st.tag) + '</span>';
           }
           var card = document.querySelector('[data-zone-option="' + z.id + '"]');
           if (card) {
+            card.classList.toggle('closed-warn', st.insufficient);
             var m = card.querySelector('.card-meta');
             if (m) m.innerHTML = '<strong>' + escapeHtml(z.pkg) + '</strong>｜' + escapeHtml(z.checkin) + '｜' + escapeHtml(z.temp) + '｜' + partySize + ' 人共 ' + fmtNTD(z.price * partySize);
           }
@@ -2189,35 +2542,31 @@
         // Dinner dynamic closure badges & warning border
         DINNER_OPTIONS.forEach(function (d) {
           var bWrap = document.querySelector('[data-dynamic-badges="d2_dinner:' + d.id + '"]');
-          if (bWrap) bWrap.innerHTML = getDinnerBadgeHtml(d, winId);
+          if (bWrap) bWrap.innerHTML = getDinnerBadgeHtml(d, activeWin);
           var lbl = document.querySelector('[data-dinner-id="' + d.id + '"]');
           if (lbl) {
-            lbl.classList.toggle('closed-warn', winId === 'window_a' && d.closedWeekdays.indexOf('wed') !== -1);
-            lbl.classList.toggle('rec-primary', winId === 'window_b' && d.id === 'piccolo_polpo');
+            lbl.classList.toggle('closed-warn', Boolean(activeWin.d2Day && d.closedWeekdays.indexOf(activeWin.d2Day) !== -1));
+            lbl.classList.toggle('rec-primary', Boolean(d.id === 'piccolo_polpo' && activeWin.d2Day && activeWin.d2Day !== 'wed'));
           }
         });
 
         // Tea dynamic badges
         TEA_OPTIONS.forEach(function (t) {
           var bWrap = document.querySelector('[data-dynamic-badges="d2_tea:' + t.id + '"]');
-          if (bWrap) bWrap.innerHTML = getTeaBadgesHtml(t, winId);
+          if (bWrap) bWrap.innerHTML = getTeaBadgesHtml(t, activeWin);
+          var tLbl = document.querySelector('[data-tea-id="' + t.id + '"]');
+          if (tLbl) {
+            tLbl.classList.toggle('closed-warn', Boolean(activeWin.d2Day && t.closedWeekdays.indexOf(activeWin.d2Day) !== -1));
+          }
         });
 
         // Return dynamic notes
         RETURN_OPTIONS.forEach(function (r) {
           var nEl = document.querySelector('[data-dynamic-note="d3_return:' + r.id + '"]');
-          if (nEl) {
-            var hint = winId === 'window_a'
-              ? ('<strong>Window A（01/28 週四）店選：</strong>' + escapeHtml(r.noteA))
-              : (winId === 'window_b'
-                ? ('<strong>Window B（02/03 週三）店選：</strong>' + escapeHtml(r.noteB))
-                : (escapeHtml(r.noteA) + '<br>' + escapeHtml(r.noteB)));
-            nEl.innerHTML = hint + '<br>📍 ' + escapeHtml(r.tail);
-          }
+          if (nEl) nEl.innerHTML = getReturnNoteHtml(r, activeWin);
         });
 
         // Sync ALL input.choice-radio.checked & .choice-card picked-v* & .vote-marks IN PLACE!
-        var activeVotes = state.votes[state.activeVoter];
         document.querySelectorAll('input.choice-radio').forEach(function (inp) {
           var grp = inp.getAttribute('data-vote-group');
           var val = inp.value;
@@ -2279,22 +2628,56 @@
         var warns = [];
         var activeList = getActiveVotersList();
         var winId = state.calcConfig.window;
+        var activeWin = WINDOWS_DATA.find(function (w) { return w.id === winId; }) || WINDOWS_DATA[0];
+        var partySize = TRANSPORT_CONFIGS[state.calcConfig.partyCar].party_size;
+        var activeZoneObj = ZONES_DATA.find(function (z) { return z.id === state.calcConfig.zone; }) || ZONES_DATA[0];
+        var zStock = getZoneStockInfo(activeWin, state.calcConfig.zone, partySize);
 
-        if (winId === 'window_b' && state.calcConfig.zone === 'kelp_forest') {
-          warns.push('🔴 低庫存緊急搶訂（12/14 快照）：2027/02/01（週一）海藻森林僅餘 7 名，12/18 拍板後務必優先搶訂並再查官網即時餘額！');
-        }
-        if (winId === 'window_a' && state.calcConfig.zone === 'undersea_tunnel') {
-          warns.push('🔴 低庫存極限警戒（12/14 快照）：2027/01/26（週二）海底隧道僅餘 4 名，4 人剛好可訂但零容錯！');
+        if (zStock.insufficient) {
+          warns.push('⛔ 名額不足（12/14 快照）：' + activeWin.short + '「' + activeZoneObj.name + '」僅餘 ' + zStock.rem + ' 名，不足目前 ' + partySize + ' 人同行，請改選其他梯次或展區（台灣水域館餘額充足）。');
+        } else {
+          if (!zStock.formed) {
+            warns.push('⏳ 尚未成行提醒（12/14 快照）：' + activeWin.short + '「' + activeZoneObj.name + '」目前餘 ' + zStock.rem + ' 名（待成行），下訂前請於官網確認最新成行狀態並留意候補備案。');
+          }
+          if (zStock.rem !== null && zStock.rem <= 7) {
+            warns.push('🔴 低庫存緊急搶訂（12/14 快照）：' + activeWin.d1Date + '「' + activeZoneObj.name + '」僅餘 ' + zStock.rem + ' 名，12/18 拍板後務必優先搶訂並再查官網即時餘額！');
+          }
         }
         if (state.calcConfig.zone === 'undersea_tunnel' || state.calcConfig.zone === 'beluga') {
           warns.push('⏰ 12:30 踏水巡田提醒：1–2 月珊瑚王國館綁定 12:30 前雙櫃台報到（遲到視同放棄且無午餐），請 06:00–06:30 早發並帶 1 套換洗衣。');
         }
         var dinnerVotes = activeList.map(function (v) { return state.votes[v].d2_dinner; }).filter(Boolean);
-        if (winId === 'window_a' && dinnerVotes.indexOf('piccolo_polpo') !== -1) {
-          warns.push('❌ 公休衝突：Window A Day 2 為 01/27（週三），「迷路小章魚餐酒館」週三公休勿選，請改投虎炊稻 2.0／波波廚房／森食堂！');
+        if (activeWin.d2Day) {
+          var wd2 = WEEKDAY_ZH[activeWin.d2Day];
+          DINNER_OPTIONS.forEach(function (d) {
+            if (dinnerVotes.indexOf(d.id) !== -1 && d.closedWeekdays.indexOf(activeWin.d2Day) !== -1) {
+              warns.push('❌ 公休衝突：' + activeWin.short + ' Day 2 為 ' + activeWin.d2Date + '（' + wd2 + '），「' + d.name + '」' + wd2 + '公休勿選，請改投該日營業之備選餐廳！');
+            }
+          });
+          if (dinnerVotes.indexOf('hootriptown') !== -1 && (activeWin.d2Day === 'sat' || activeWin.d2Day === 'sun')) {
+            warns.push('💳 假日訂金提醒：' + activeWin.d2Date + '（' + wd2 + '）屬假日，「虎炊稻 2.0」須透過 inline 預付 NT$120/人訂金。');
+          }
         }
         if (dinnerVotes.indexOf('youshi') !== -1) {
           warns.push('📅 不定休提醒：「友時愛碧珠」除週四五固定休外，每月 25 日 00:00 於 inline 公告不定休，且不提供素食。');
+        }
+        var teaVotes = activeList.map(function (v) { return state.votes[v].d2_tea; }).filter(Boolean);
+        if (activeWin.d2Day) {
+          if (teaVotes.indexOf('jyojyo') !== -1 && activeWin.d2Day === 'thu') {
+            warns.push('❌ 茶屋公休衝突：' + activeWin.short + ' Day 2 為 ' + activeWin.d2Date + '（週四），「敍々茶空間」週四公休勿選，請改投蒔嶼／海龜＋Oct.Sun／山男！');
+          }
+          if (teaVotes.indexOf('seaturtle_octsun') !== -1 && activeWin.d2Day === 'wed') {
+            warns.push('⚠️ 週三提醒：' + activeWin.d2Date + '（週三）「Oct.Sun Coffee」週三公休勿選，僅可前往「海龜咖啡」（現場候位）。');
+          }
+          if (teaVotes.indexOf('shannan_fatchun_eslite') !== -1 && activeWin.d2Day === 'mon') {
+            warns.push('⚠️ 週一提醒：' + activeWin.d2Date + '（週一）「恆春文化中心誠品」週一休館，強風備案請改去「山男咖啡」玻璃屋或「肥春號」。');
+          }
+        }
+        if (activeWin.hasWeekendNight) {
+          warns.push('🏨 週末房價提醒：' + activeWin.short + ' 包含週五／週六夜宿或民宿晚間，房價為週中最高區間且海景雙房易客滿，建議 12/18 拍板後立即訂房並確認取消規定。');
+        }
+        if (activeWin.id === 'window_b') {
+          warns.push('🗓️ 春節前空檔提醒：2/2–2/3 屬於 2027 春節連假（2/4–2/10，除夕為 2/5）前「請 2 休 11」連假空檔，建議及早鎖定民宿與餐廳訂位。');
         }
         var stayVotes = activeList.map(function (v) { return state.votes[v].stay; }).filter(Boolean);
         if (stayVotes.indexOf('wandering-walls') !== -1) {
@@ -2498,6 +2881,14 @@
       // Delegated Event Listeners (0 inline handlers!)
       document.addEventListener('change', function (ev) {
         var t = ev.target;
+        if (t && t.id === 'ov-window-select') {
+          if (WINDOWS_DATA.some(function (w) { return w.id === t.value; })) {
+            state.calcConfig.window = t.value;
+            saveState();
+            renderAll();
+          }
+          return;
+        }
         if (t && t.matches('input.choice-radio')) {
           var grp = t.getAttribute('data-vote-group');
           if (grp) applyChoice(grp, t.value);
@@ -2597,6 +2988,17 @@
             state.activeVoter = who;
             saveState();
             renderAll();
+          }
+          return;
+        }
+
+        var winFilter = target.closest('[data-window-filter]');
+        if (winFilter) {
+          var wf = winFilter.getAttribute('data-window-filter');
+          if (['recommended', 'all', 'weekday', 'weekend'].indexOf(wf) !== -1) {
+            state.windowFilter = wf;
+            saveState();
+            syncVoteTabInPlace();
           }
           return;
         }
