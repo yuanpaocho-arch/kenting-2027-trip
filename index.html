@@ -4,7 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>2027 寒假｜屏東海生館 3天2夜慢旅企劃＆共同投票台</title>
-  <meta name="description" content="2027 寒假雲林虎尾至屏東海生館 3天2夜雙軌自駕慢旅：含行程總覽、海景民宿與餐廳比一比、7題互動投票與跨手機接力分享連結。" />
+  <meta name="description" content="雲林虎尾→嘉義會合→屏東海生館→後灣海景民宿 3天2夜自駕慢旅：含行程總覽、8家海景民宿與餐廳比一比、7題互動投票與跨手機雲端自動同步。" />
+  <meta name="theme-color" content="#0F4C5C" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F4C5C'/%3E%3Cpath d='M8 41c8-6 16-6 24 0s16 6 24 0v15H8z' fill='%233A9BA8'/%3E%3Ccircle cx='22' cy='23' r='7' fill='%23C86D51'/%3E%3Cpath d='M36 27c5-6 12-6 17-1-5 5-12 5-17 1z' fill='%23EAF3F5'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="2027 屏東海生館 3天2夜慢旅" />
+  <meta property="og:title" content="2027 寒假｜屏東海生館 3天2夜慢旅企劃＆共同投票台" />
+  <meta property="og:description" content="雲林虎尾→嘉義會合→屏東海生館→後灣海景民宿 3天2夜自駕慢旅：含行程總覽、8家海景民宿與餐廳比一比、7題互動投票與跨手機雲端自動同步。" />
+  <meta property="og:url" content="https://yuanpaocho-arch.github.io/kenting-2027-trip/" />
+  <meta property="og:image" content="https://yuanpaocho-arch.github.io/kenting-2027-trip/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
   <script>document.documentElement.classList.add('js-ready');</script>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -1664,8 +1676,9 @@
           </div>
           <div class="tools-drawer" id="voter-tools-drawer">
             <div class="tools-btn-row">
+              <button type="button" class="mini-btn" id="reset-active-voter-btn" data-action="reset-active-voter">↺ 清空目前身分</button>
               <button type="button" class="mini-btn" id="apply-preset-btn" data-action="apply-preset">✨ 帶入推薦試算</button>
-              <button type="button" class="mini-btn" id="reset-votes-btn" data-action="reset-votes">↺ 全部重選</button>
+              <button type="button" class="mini-btn" id="reset-votes-btn" data-action="reset-votes">🗑️ 清空所有人</button>
             </div>
             <div class="nick-grid">
               <div class="nick-field"><label for="nick-voter1">成員 1 暱稱</label><input id="nick-voter1" class="nick-input" type="text" maxlength="16" value="🚗 主駕虎尾" data-nick-voter="voter1" /></div>
@@ -1864,37 +1877,42 @@
         <div class="section-card js-only" id="cloud-sync-card">
           <div class="section-head">
             <div>
-              <h2 class="section-title">☁️ 多人免手動・即時雲端自動同步（選填）</h2>
-              <p class="section-desc">只要貼入免費 Google Apps Script Web App 網址，雙方手機修改選項後會自動同步，不用再互傳網址！</p>
+              <h2 class="section-title">☁️ 多人即時雲端自動同步</h2>
+              <p class="section-desc">已內建自動同步（預設房間 kenting2027），雙方在各自手機勾選後會自動同步，不用再手動互傳網址。</p>
             </div>
-            <span id="sync-status-badge" class="badge badge-stone">⚪ 單機離線模式</span>
-          </div>
-          <div class="sync-field-grid">
-            <div>
-              <label for="sync-endpoint-input" class="quick-label">Apps Script Web App 網址（https://script.google.com/macros/s/.../exec）</label>
-              <input id="sync-endpoint-input" class="sync-input" type="url" placeholder="貼上你的 Apps Script /exec 網址" />
-            </div>
-            <div>
-              <label for="sync-room-input" class="quick-label">房間代碼（2–40 碼英數）</label>
-              <input id="sync-room-input" class="sync-input" type="text" maxlength="40" value="kenting2027" placeholder="kenting2027" />
-            </div>
+            <span id="sync-status-badge" class="badge badge-teal">🔄 雲端連線同步中…</span>
           </div>
           <div class="btn-stack">
-            <button type="button" class="primary-btn" data-action="connect-sync">☁️ 連線並開啟自動同步</button>
-            <button type="button" class="secondary-btn" data-action="sync-now">🔄 立即同步</button>
+            <button type="button" class="primary-btn" data-action="sync-now">🔄 立即同步最新投票</button>
           </div>
-          <div style="margin-top:9px;">
-            <button type="button" class="secondary-btn" data-action="disconnect-sync">🔌 中斷雲端連線（切回離線）</button>
-          </div>
-          <details id="gas-setup-details" class="clean-details">
-            <summary><span>🛠️ 3 步驟自建免費 Google Sheets / Apps Script 雲端同步後端</span><span>展開教學 ▾</span></summary>
-            <div>
-              <ol class="gas-steps-ol">
-                <li>打開 <strong>script.google.com</strong> 建立新專案（或於 Google 試算表「擴充功能 → Apps Script」開啟）。</li>
-                <li>點下方按鈕複製完整後端程式碼貼入 <code>Code.gs</code> 並儲存。</li>
-                <li>點右上角「部署 → 新增部署作業 → 網頁應用程式（誰可以存取：所有人）」，複製 <code>/exec</code> 網址貼回上方即可！</li>
-              </ol>
-              <button type="button" class="secondary-btn" data-action="copy-gas-code">📋 一鍵複製 Apps Script 後端程式碼</button>
+          <details id="sync-advanced-details" class="clean-details">
+            <summary><span>⚙️ 進階同步設定（切換房間／自訂後端）</span><span>展開 ▾</span></summary>
+            <div style="margin-top:10px;">
+              <div class="sync-field-grid">
+                <div>
+                  <label for="sync-endpoint-input" class="quick-label">Apps Script Web App 網址（https://script.google.com/macros/s/.../exec）</label>
+                  <input id="sync-endpoint-input" class="sync-input" type="url" placeholder="貼上你的 Apps Script /exec 網址" />
+                </div>
+                <div>
+                  <label for="sync-room-input" class="quick-label">房間代碼（2–40 碼英數）</label>
+                  <input id="sync-room-input" class="sync-input" type="text" maxlength="40" value="kenting2027" placeholder="kenting2027" />
+                </div>
+              </div>
+              <div class="btn-stack">
+                <button type="button" class="primary-btn" data-action="connect-sync">☁️ 連線並開啟自動同步</button>
+                <button type="button" class="secondary-btn" data-action="disconnect-sync">🔌 中斷雲端連線（切回離線）</button>
+              </div>
+              <details id="gas-setup-details" class="clean-details">
+                <summary><span>🛠️ 3 步驟自建免費 Google Sheets / Apps Script 雲端同步後端</span><span>展開教學 ▾</span></summary>
+                <div>
+                  <ol class="gas-steps-ol">
+                    <li>打開 <strong>script.google.com</strong> 建立新專案（或於 Google 試算表「擴充功能 → Apps Script」開啟）。</li>
+                    <li>點下方按鈕複製完整後端程式碼貼入 <code>Code.gs</code> 並儲存。</li>
+                    <li>點右上角「部署 → 新增部署作業 → 網頁應用程式（誰可以存取：所有人）」，複製 <code>/exec</code> 網址貼回上方即可！</li>
+                  </ol>
+                  <button type="button" class="secondary-btn" data-action="copy-gas-code">📋 一鍵複製 Apps Script 後端程式碼</button>
+                </div>
+              </details>
             </div>
           </details>
         </div>
@@ -6395,7 +6413,23 @@
             saveState();
             renderAll();
             window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else if (act === 'reset-active-voter') {
+            var activeId = state.activeVoter;
+            var activeName = state.nicknames[activeId] || DEFAULT_NAMES[activeId] || activeId;
+            if (typeof window.confirm === 'function' && !window.confirm('確定要清空「' + activeName + '」目前的全部投票選項嗎？（不會影響其他成員）')) {
+              return;
+            }
+            state.votes[activeId] = {};
+            state.multiPicks[activeId] = {};
+            bumpVoterUpdatedAt(activeId);
+            saveState();
+            renderAll();
+            pushVoterSync(activeId);
+            showToast('已清空「' + activeName + '」的投票紀錄');
           } else if (act === 'apply-preset') {
+            if (typeof window.confirm === 'function' && !window.confirm('確定要帶入「4 人 2 車推薦試算」嗎？這會覆蓋目前所有成員的投票並同步至雲端。')) {
+              return;
+            }
             var base = {
               party_car: '4p-2car',
               car2_origin: 'yunchia',
@@ -6427,6 +6461,9 @@
             VOTERS.forEach(function (v) { pushVoterSync(v); });
             showToast('已帶入 4 人 2 車推薦試算（含示範分歧）');
           } else if (act === 'reset-votes') {
+            if (typeof window.confirm === 'function' && !window.confirm('確定要清空「全部成員」的投票紀錄並同步至雲端嗎？（若只想重選自己，請改按「清空目前身分」）')) {
+              return;
+            }
             state.votes = { voter1: {}, voter2: {}, voter3: {}, voter4: {} };
             state.multiPicks = { voter1: {}, voter2: {}, voter3: {}, voter4: {} };
             VOTERS.forEach(bumpVoterUpdatedAt);
