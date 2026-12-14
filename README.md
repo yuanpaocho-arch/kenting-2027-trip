@@ -42,4 +42,14 @@
 - **GitHub Pages**：將 `index.html`、`og-cover.jpg`、`apple-touch-icon.png` 與 `.nojekyll` 推送至 `main` 分支，於 Repository **Settings → Pages** 選擇 `Deploy from a branch`（`main` / `/ (root)`）。
 - **Netlify Drop / Vercel**：將專案資料夾拖進 [Netlify Drop](https://app.netlify.com/drop) 或匯入 [Vercel](https://vercel.com/new)（Framework Preset 選 `Other`）即可上線。
 
+### 3. 一鍵驗證、發布與同步 Google Drive（維護用）
+修改 `index.html` 或資源檔後，可直接執行 [scripts/publish.py](scripts/publish.py) 一次完成「Node 語法／同步檢查 → Git commit & push → GitHub Pages 上線確認 → 重新打包 5 檔 zip → 以預設帳號 `yuanpaocho@gmail.com` 同步回 Drive 並驗收零漂移」：
+```bash
+# 先預覽檢查（不實際寫入 Git 與 Drive）
+python scripts/publish.py --summary "更新內容摘要" --dry-run
+
+# 正式一鍵發布並同步 Google Drive
+python scripts/publish.py --summary "更新內容摘要" --message "Commit message"
+```
+
 > 💡 小提醒：在電腦或網站上線後用 **iPhone Safari** 開啟可發揮完整互動與雲端同步功能；若僅在 iPhone「檔案」App 或 Google 雲端硬碟 App 內預覽本機 `.html`，因 iOS 安全機制會停用 JavaScript，該情況下頁面仍可正常閱讀全部行程與純 CSS 標記選擇，並會於頂部顯示切換 Safari 的提示。
