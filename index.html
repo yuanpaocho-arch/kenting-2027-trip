@@ -3200,6 +3200,9 @@
     var onMergeRemote = typeof opts.onMergeRemote === 'function' ? opts.onMergeRemote : function () {};
     var onStatusChange = typeof opts.onStatusChange === 'function' ? opts.onStatusChange : function () {};
     var basePollMs = clampPollMs(opts.defaultPollMs, DEFAULT_POLL_MS);
+    var defaultEndpoint = (typeof opts.defaultEndpoint === 'string' && isValidEndpoint(opts.defaultEndpoint))
+      ? opts.defaultEndpoint.trim()
+      : '';
 
     var instanceId = 'sync_' + Math.random().toString(36).slice(2) + '_' + Date.now();
     var destroyed = false;
@@ -3285,6 +3288,7 @@
         if (!raw) return null;
         var parsed = JSON.parse(raw);
         if (!parsed || typeof parsed !== 'object') return null;
+        if (parsed.disabled === true) return { disabled: true };
         if (!isValidEndpoint(parsed.endpoint)) return null;
         var rRes = validateRoom(parsed.room);
         return {
@@ -3791,13 +3795,20 @@
       lastSeenUpdatedAt = {};
       lastSeenChecklist = {};
       lastSeenCalcJson = '';
-      store.remove(storageKey);
+      if (defaultEndpoint) {
+        try {
+          store.set(storageKey, JSON.stringify({ disabled: true }));
+        } catch (e) {}
+      } else {
+        store.remove(storageKey);
+      }
       emitStatus({ mode: 'offline' });
       return { ok: true, mode: 'offline' };
     }
 
     function buildSyncParams() {
       if (!state.endpoint) return '';
+      if (defaultEndpoint && state.endpoint === defaultEndpoint && state.room === DEFAULT_ROOM) return '';
       return 'sync=' + encodeURIComponent(state.endpoint) + '&room=' + encodeURIComponent(state.room);
     }
 
@@ -3875,10 +3886,12 @@
     var saved = loadPersistedConfig();
     var urlParams = readUrlSyncParams();
 
-    if (saved) {
+    if (saved && !saved.disabled) {
       state.endpoint = saved.endpoint;
       state.room = saved.room;
       state.pollMs = saved.pollMs;
+    } else if (!saved && defaultEndpoint) {
+      state.endpoint = defaultEndpoint;
     }
 
     var shouldPersistFromUrl = false;
@@ -6113,6 +6126,7 @@
         syncManager = window.KentingSync.createSyncManager({
           storage: safeStorage,
           storageKey: 'kenting_2027_sync_cfg_v2',
+          defaultEndpoint: 'https://script.google.com/macros/s/AKfycbxbRybRTV-CIWjUmzzKdItq3iZ3lJe8YeQYEAVH4HhqocDA-mpplr6eztToocuz3qzO/exec',
           defaultPollMs: 10000,
           onMergeRemote: function (remoteData, changedVoters) {
             var changedSomething = false;
