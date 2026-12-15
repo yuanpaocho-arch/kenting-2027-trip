@@ -60,10 +60,11 @@
       font-size: 15px;
       line-height: 1.6;
       color: var(--text);
-      background: var(--bg);
+      background: linear-gradient(180deg, #F6F3EC 0%, #F7F5F0 34%, #F3F6F7 100%);
       font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
     }
-    button, input, textarea { font-family: inherit; }
+    button, input, textarea, select { font-family: inherit; }
     button {
       cursor: pointer;
       border: none;
@@ -111,7 +112,7 @@
       position: relative;
       border-radius: 22px;
       overflow: hidden;
-      min-height: 240px;
+      min-height: 235px;
       display: flex;
       align-items: flex-end;
       box-shadow: var(--shadow-md);
@@ -128,7 +129,7 @@
     .hero-scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(10, 28, 38, 0.58) 0%, rgba(10, 34, 44, 0.74) 48%, rgba(8, 26, 34, 0.92) 100%);
+      background: linear-gradient(180deg, rgba(9, 28, 38, 0.44) 0%, rgba(10, 34, 44, 0.70) 48%, rgba(7, 25, 34, 0.92) 100%);
     }
     .hero-content {
       position: relative;
@@ -150,7 +151,7 @@
       font-size: 24px;
       font-weight: 800;
       line-height: 1.25;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
       margin: 0 0 6px;
     }
     .hero-sub {
@@ -183,10 +184,10 @@
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(247, 245, 240, 0.94);
-      -webkit-backdrop-filter: blur(10px);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
+      background: rgba(247, 245, 240, 0.92);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(23, 38, 46, 0.1);
       margin-top: 12px;
       padding-top: env(safe-area-inset-top);
     }
@@ -196,7 +197,7 @@
       padding: 8px 8px;
       display: flex;
       align-items: center;
-      gap: 3px;
+      gap: 4px;
       overflow-x: auto;
       scrollbar-width: none;
     }
@@ -208,18 +209,18 @@
       justify-content: center;
       gap: 4px;
       min-height: 44px;
-      padding: 8px 6px;
+      padding: 8px 8px;
       border-radius: 12px;
       font-size: 12.5px;
       font-weight: 700;
       color: var(--text-muted);
       white-space: nowrap;
-      transition: none;
+      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
     }
     .tab-btn.is-active {
       background: var(--primary);
       color: #FFFFFF;
-      box-shadow: 0 3px 10px rgba(15, 76, 92, 0.22);
+      box-shadow: 0 4px 12px rgba(15, 76, 92, 0.24);
     }
     .tab-badge {
       font-size: 10.5px;
@@ -228,7 +229,7 @@
       border-radius: 999px;
       background: rgba(23, 38, 46, 0.1);
       color: inherit;
-      transition: none;
+      transition: background-color 0.16s ease;
     }
     .tab-btn.is-active .tab-badge {
       background: rgba(255, 255, 255, 0.22);
@@ -251,11 +252,11 @@
 
     .section-card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(23, 38, 46, 0.09);
       border-radius: var(--radius-lg);
-      padding: 13px 12px;
+      padding: 14px 13px;
       margin-top: 12px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: 0 2px 12px rgba(15, 76, 92, 0.045);
       scroll-margin-top: 76px;
       min-width: 0;
     }
@@ -264,7 +265,7 @@
       font-weight: 800;
       color: var(--text);
       margin: 0 0 3px;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.015em;
     }
     .section-desc {
       font-size: 13px;
@@ -308,12 +309,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: none;
+      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
     }
     .pill-btn.is-active {
       background: var(--primary);
       border-color: var(--primary);
       color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(15, 76, 92, 0.2);
     }
     .win-select-wrap { margin-top: 8px; }
     .win-select {
@@ -346,6 +348,251 @@
       margin-bottom: 10px;
     }
     .choice-wrap.is-filtered-out { display: none; }
+
+    /* Scenario Preview Selects, KPI Strip & Quick-Jump Bar */
+    .preview-divider {
+      margin: 14px 0 10px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-strong);
+    }
+    .preview-select-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+    @media (min-width: 460px) {
+      .preview-select-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .preview-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+    .preview-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .preview-select {
+      width: 100%;
+      max-width: 100%;
+      min-height: 44px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 16px;
+      font-weight: 600;
+      font-family: inherit;
+    }
+    .preview-hint {
+      margin: 6px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .kpi-card {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      min-height: 44px;
+      transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .kpi-card.is-primary {
+      background: linear-gradient(135deg, var(--primary) 0%, #156276 100%);
+      border-color: var(--primary);
+      color: #FFFFFF;
+    }
+    .kpi-card.is-sage { background: var(--sage-soft); border-color: #B4D7CA; }
+    .kpi-card.is-amber { background: var(--amber-soft); border-color: #E8CFA0; }
+    .kpi-card.is-danger { background: var(--danger-soft); border-color: #EBBBBB; }
+    .kpi-label { font-size: 11.5px; font-weight: 700; opacity: 0.85; }
+    .kpi-val { font-size: 17px; font-weight: 800; line-height: 1.25; }
+    .kpi-sub { font-size: 11.5px; opacity: 0.85; }
+    .quick-jump-bar {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      margin-top: 10px;
+      padding-bottom: 2px;
+    }
+    .quick-jump-bar::-webkit-scrollbar { display: none; }
+    .jump-chip {
+      flex: 0 0 auto;
+      min-height: 44px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--primary);
+      font-size: 12.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    /* Interactive Dual-View Route Map */
+    .route-map-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .route-segmented {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .seg-btn {
+      min-height: 44px;
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .seg-btn.is-active {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(15, 76, 92, 0.2);
+    }
+    .route-day-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .route-day-pills .pill-btn {
+      min-height: 44px;
+      padding: 6px 11px;
+      font-size: 12.5px;
+    }
+    .route-svg-stage {
+      position: relative;
+      border-radius: 16px;
+      border: 1px solid #C8DDE2;
+      background: linear-gradient(180deg, #E8F3F6 0%, #F7F4EC 100%);
+      overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+    .route-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      touch-action: manipulation;
+    }
+    .map-node {
+      cursor: pointer;
+      outline: none;
+    }
+    .map-node:focus-visible .node-ring-focus {
+      stroke: var(--accent);
+      stroke-width: 3;
+      opacity: 1;
+    }
+    .map-verdict-banner {
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      line-height: 1.5;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .map-verdict-banner.is-sage { background: var(--sage-soft); border-color: #B4D7CA; color: #194A3D; }
+    .map-verdict-banner.is-amber { background: var(--amber-soft); border-color: #E8CFA0; color: #674306; }
+    .map-verdict-banner.is-danger { background: var(--danger-soft); border-color: #EBBBBB; color: #742222; }
+    .map-inspector {
+      margin-top: 10px;
+      padding: 13px 14px;
+      border-radius: var(--radius-md);
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .map-inspector-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .map-inspector-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0;
+    }
+    .map-inspector-meta {
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.5;
+      margin: 0;
+    }
+    .map-inspector-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .gmaps-day-bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .gmaps-day-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 44px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid #B7D4DB;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+    .gmaps-day-chip small {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
 
     /* Budget Card */
     .budget-top {
@@ -419,16 +666,24 @@
     .principle-card strong { display: block; font-size: 14px; color: var(--primary); margin-bottom: 3px; }
     .principle-card span { font-size: 13px; color: var(--text-muted); }
 
-    /* Timeline */
+    /* Visual Journey Timeline (Spacious Vertical Rail) */
+    .tl-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
     .timeline-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
-      gap: 12px;
+      gap: 16px;
     }
     .day-card {
       background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
       padding: 14px;
       min-width: 0;
     }
@@ -436,19 +691,246 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
-      margin-bottom: 10px;
-      font-size: 15px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 15.5px;
       color: var(--text);
+    }
+    .day-head-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .day-head-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
     }
     .day-pill {
       font-size: 12px;
-      font-weight: 700;
-      padding: 3px 10px;
+      font-weight: 800;
+      padding: 4px 11px;
       border-radius: 999px;
       background: var(--primary);
       color: #FFFFFF;
+      white-space: nowrap;
     }
+    .day-drive-chip {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--primary);
+      white-space: nowrap;
+    }
+    .day-map-btn {
+      min-height: 36px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 1px solid #9CC0C9;
+      color: var(--primary-dark);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .journey-rail {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .tl-stop {
+      position: relative;
+      display: flex;
+      gap: 11px;
+      align-items: stretch;
+    }
+    .tl-rail-col {
+      width: 18px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .tl-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      margin-top: 14px;
+      background: var(--primary);
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 0 0 2px var(--primary);
+      flex-shrink: 0;
+      z-index: 2;
+    }
+    .tl-dot.kind-food { background: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+    .tl-dot.kind-stay { background: var(--sage); box-shadow: 0 0 0 2px var(--sage); }
+    .tl-dot.kind-sunset { background: var(--amber); box-shadow: 0 0 0 2px var(--amber); }
+    .tl-dot.kind-aquarium { background: #0A3844; box-shadow: 0 0 0 2px #0A3844; }
+    .tl-stem {
+      width: 2px;
+      flex: 1 1 auto;
+      background: #CBD9DE;
+      margin-top: 4px;
+    }
+    .tl-stop-card {
+      flex: 1 1 auto;
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 13px;
+      box-shadow: 0 1px 4px rgba(23, 38, 46, 0.03);
+    }
+    .tl-stop-card.is-warn {
+      border-color: #EBBBBB;
+      background: #FFF9F9;
+    }
+    .tl-stop-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+    .tl-stop-top-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+    .tl-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.35;
+    }
+    .tl-map-link {
+      min-height: 30px;
+      padding: 3px 9px;
+      border-radius: 8px;
+      border: 1px solid #C5DCE1;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tl-summary {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .tl-subgrid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .tl-subchip {
+      padding: 6px 8px;
+      border-radius: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      line-height: 1.35;
+      color: var(--text);
+    }
+    .tl-subchip.is-highlight {
+      background: var(--primary-soft);
+      border-color: #9CC0C9;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+    .tl-subchip strong {
+      display: inline-block;
+      color: var(--primary);
+      margin-right: 4px;
+    }
+    .tl-more {
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border);
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .tl-more summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--primary);
+      list-style: none;
+    }
+    .tl-more summary::-webkit-details-marker { display: none; }
+    .tl-more-body {
+      margin-top: 5px;
+      line-height: 1.55;
+    }
+    .tl-drive-leg {
+      display: flex;
+      gap: 11px;
+      align-items: center;
+      min-height: 36px;
+    }
+    .tl-leg-rail {
+      width: 18px;
+      flex-shrink: 0;
+      align-self: stretch;
+      display: flex;
+      justify-content: center;
+    }
+    .tl-leg-stem {
+      width: 2px;
+      height: 100%;
+      background: repeating-linear-gradient(180deg, #B9CDD3 0 5px, transparent 5px 9px);
+    }
+    .tl-leg-pill {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin: 5px 0;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .tl-leg-pill.is-warn {
+      background: var(--amber-soft);
+      border-color: #E8CFA0;
+      color: #674306;
+    }
+    .tl-leg-pill.is-danger {
+      background: var(--danger-soft);
+      border-color: #EBBBBB;
+      color: #742222;
+    }
+
+    /* Classic Compact Timeline List (used in Aquarium Experiences card) */
     .timeline-list {
       list-style: none;
       margin: 0;
@@ -474,7 +956,8 @@
       background: var(--primary-soft);
       padding: 2px 7px;
       border-radius: 6px;
-      margin-top: 2px;
+      margin-top: 1px;
+      white-space: nowrap;
     }
 
     /* Details / Tables */
@@ -1293,22 +1776,38 @@
     }
     .quick-group, .win-select-wrap { min-width: 0; max-width: 100%; }
 
-    /* Tactile active feedback */
-    .pill-btn:active, .mini-btn:active, .choice-card:active, .origin-btn:active, .tier-btn:active, .cmp-pick-btn:active, .primary-btn:active, .secondary-btn:active, .accent-btn:active, .voter-btn:active, .multi-toggle-btn:active, .link-chip:active {
+    /* Tactile active feedback & micro-transitions */
+    .cmp-card, .cmp-pick-btn, .link-chip, .primary-btn, .secondary-btn, .accent-btn, .voter-btn, .multi-toggle-btn {
+      transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease, transform 0.12s ease;
+    }
+    .pill-btn:active, .mini-btn:active, .choice-card:active, .origin-btn:active, .tier-btn:active, .cmp-pick-btn:active, .primary-btn:active, .secondary-btn:active, .accent-btn:active, .voter-btn:active, .multi-toggle-btn:active, .link-chip:active, .jump-chip:active, .seg-btn:active, .kpi-card:active, .gmaps-day-chip:active {
       transform: scale(0.985);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
     }
 
     @media (hover: hover) and (pointer: fine) {
       .tab-btn:not(.is-active):hover { background: var(--surface-alt); color: var(--text); }
       .pill-btn:not(.is-active):hover { border-color: var(--primary); background: var(--primary-soft); }
+      .seg-btn:not(.is-active):hover { color: var(--text); background: rgba(255, 255, 255, 0.7); }
+      .jump-chip:hover { border-color: var(--primary); background: var(--primary-soft); }
+      .kpi-card:not(.is-primary):hover { border-color: var(--primary); box-shadow: var(--shadow-sm); }
+      .gmaps-day-chip:hover, .day-map-btn:hover, .tl-map-link:hover { border-color: var(--primary); background: #DCECEF; }
       .mini-btn:hover { background: var(--surface-alt); }
-      .choice-card:hover { border-color: #7FAAB5; }
+      .choice-card:hover { border-color: #7FAAB5; box-shadow: 0 3px 10px rgba(15, 76, 92, 0.07); }
+      .cmp-card:hover { border-color: #9CC0C9; box-shadow: 0 4px 14px rgba(15, 76, 92, 0.07); }
       .multi-toggle-btn:hover { border-color: var(--primary); background: var(--primary-soft); }
       .link-chip:hover { border-color: var(--primary); background: var(--primary-soft); }
       .checklist-item:hover { border-color: var(--primary); }
       .cmp-pick-btn:not(.is-picked):hover { background: var(--primary-soft); }
       .primary-btn:hover { background: var(--primary-dark); }
       .secondary-btn:hover { background: var(--primary-soft); }
+      .map-node:hover .node-halo { opacity: 0.35; }
     }
 
     @media (min-width: 680px) {
@@ -1321,13 +1820,16 @@
       .tab-nav { padding: 8px 10px; gap: 6px; }
       .tab-btn { font-size: 14px; padding: 8px 14px; gap: 5px; }
       .tab-badge { font-size: 11px; padding: 1px 6px; }
+      .preview-select-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+      .kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+      .gmaps-day-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .tl-subgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .budget-top { grid-template-columns: 1.15fr 1fr; }
       .breakdown-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .alerts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .principles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .timeline-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-      .section-card { padding: 18px 16px; margin-top: 16px; }
-      .section-title { font-size: 18px; }
+      .section-card { padding: 20px 18px; margin-top: 16px; }
+      .section-title { font-size: 18.5px; }
       .section-desc { font-size: 13.5px; margin: 0 0 14px; }
       .cmp-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
       .cmp-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -1347,7 +1849,7 @@
       .summary-votes.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .btn-stack { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .cta-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .nick-input, .code-textarea, .win-select, .sync-input { font-size: 13.5px; }
+      .nick-input, .code-textarea, .win-select, .sync-input, .preview-select { font-size: 13.5px; }
     }
     @media (min-width: 960px) {
       .breakdown-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -1375,7 +1877,7 @@
 
     <div class="tab-nav-wrap js-only" id="sticky-tab-nav">
       <nav class="tab-nav" role="tablist" aria-label="頁面導覽">
-        <button type="button" class="tab-btn is-active" data-tab-btn="overview" role="tab" aria-selected="true">行程總覽</button>
+        <button type="button" class="tab-btn is-active" data-tab-btn="overview" role="tab" aria-selected="true">行程＆路線</button>
         <button type="button" class="tab-btn" data-tab-btn="compare" role="tab" aria-selected="false">宿食比一比</button>
         <button type="button" class="tab-btn" data-tab-btn="vote" role="tab" aria-selected="false">我要投票</button>
         <button type="button" class="tab-btn" data-tab-btn="results" role="tab" aria-selected="false">大家選了什麼 <span class="tab-badge" id="nav-consensus-badge">0/7</span></button>
@@ -1394,10 +1896,10 @@
       </div>
 
       <!-- TAB 1: OVERVIEW -->
-      <section class="tab-panel is-active" id="tab-overview" data-tab-panel="overview" aria-label="行程總覽">
-        <div class="section-card">
-          <h2 class="section-title">先選一個想像組合：人數、梯次與預算一眼看懂</h2>
-          <p class="section-desc">切換下方條件，下方的 3 日行程與每人預算會立刻跟著變動（也與「我要投票」連動）。</p>
+      <section class="tab-panel is-active" id="tab-overview" data-tab-panel="overview" aria-label="行程與路線總覽">
+        <div class="section-card" id="scenario-control-card">
+          <h2 class="section-title">先選一個想像組合：路線、行程與預算同步切換</h2>
+          <p class="section-desc">切換梯次、車隊或 Day 2–3 宿食組合，下方的<strong>互動路線圖</strong>、<strong>3 日站點時間軸</strong>與<strong>每人預算</strong>會立刻跟著連動。</p>
           <div class="quick-group js-only">
             <span class="quick-label">出發梯次（避開 2/4–2/10 春節連假，除夕為 2/5 週五｜含 1/21–2/3 全部梯次）</span>
             <div class="pill-row">
@@ -1435,9 +1937,231 @@
               <button type="button" class="pill-btn" data-quick-zone="beluga">白鯨區（12:30・NT$3,380）</button>
             </div>
           </div>
+
+          <div class="preview-divider js-only">
+            <span class="quick-label">Day 2–3 路線預覽組合（即時重繪下方路線圖與每日車程，不覆蓋隊友投票）</span>
+            <div class="preview-select-grid">
+              <div class="preview-field">
+                <label for="ov-preview-stay" class="preview-label">🏡 Day 2 海景民宿</label>
+                <select id="ov-preview-stay" class="preview-select" data-preview-select="stay">
+                  <option value="fahaus">後灣發宅 FaHaus（後灣）</option>
+                  <option value="onehome">一宅 OneHome（後灣）</option>
+                  <option value="zhuzai">住在 ZHUZAI（後灣）</option>
+                  <option value="hooope-inn">後面有灣 Hooope Inn（後灣）</option>
+                  <option value="wandering-walls">灣臥 Wandering Walls（頭溝）</option>
+                  <option value="casa-ostia">聽著海聲迷路（萬里桐）</option>
+                  <option value="hayata-lagom">泊思．紅柴居（紅柴坑）</option>
+                  <option value="bay-forest">海灣森林（白砂灣）</option>
+                </select>
+              </div>
+              <div class="preview-field">
+                <label for="ov-preview-tea" class="preview-label">🍵 Day 2 午後茶屋</label>
+                <select id="ov-preview-tea" class="preview-select" data-preview-select="d2_tea">
+                  <option value="jyojyo">敍々茶空間（恆春南門）</option>
+                  <option value="makushima">蒔嶼 Café（恆春文化路）</option>
+                  <option value="seaturtle_octsun">海龜／Oct.Sun（萬里桐）</option>
+                  <option value="shannan_fatchun_eslite">山男／肥春號／誠品（強風備案）</option>
+                </select>
+              </div>
+              <div class="preview-field">
+                <label for="ov-preview-dinner" class="preview-label">🍽️ Day 2 晚餐</label>
+                <select id="ov-preview-dinner" class="preview-select" data-preview-select="d2_dinner">
+                  <option value="piccolo_polpo">迷路小章魚（南灣海景）</option>
+                  <option value="hootriptown">虎炊稻 2.0（恆春鎮內）</option>
+                  <option value="kitchen_swell">波波廚房（恆春老街）</option>
+                  <option value="sen_kitchen">森食堂（嵐翎白砂）</option>
+                  <option value="youshi">友時愛碧珠（恆春私房菜）</option>
+                  <option value="haizhenzhu_fatcat">海珍珠／肥貓（恆春鎮內）</option>
+                </select>
+              </div>
+              <div class="preview-field">
+                <label for="ov-preview-return" class="preview-label">🧭 Day 3 北返動線</label>
+                <select id="ov-preview-return" class="preview-select" data-preview-select="d3_return">
+                  <option value="route_b_chiayi">方案 B｜早退房→嘉義錯峰午餐</option>
+                  <option value="route_a_pingtung">方案 A｜恆春／屏東看展→嘉義</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-strip js-only-grid" id="ov-kpi-strip">
+            <button type="button" class="kpi-card is-primary" id="kpi-budget-card" data-jump-to="budget-overview-card">
+              <span class="kpi-label">每人預估總額（含 +10% 預備金）</span>
+              <span class="kpi-val" id="kpi-budget-val">NT$8,435 – NT$11,460</span>
+              <span class="kpi-sub" id="kpi-budget-sub">點我看 4 大分項＆18 組對照表 ↓</span>
+            </button>
+            <button type="button" class="kpi-card" id="kpi-drive-card" data-jump-to="route-map-card">
+              <span class="kpi-label">3 天預估駕車總計</span>
+              <span class="kpi-val" id="kpi-drive-val">約 7 小時 45 分（~510 km）</span>
+              <span class="kpi-sub" id="kpi-drive-sub">D1 ~3h50m · D2 ~1h · D3 ~3h05m</span>
+            </button>
+            <button type="button" class="kpi-card is-danger" id="kpi-stock-card" data-jump-to="ov-dynamic-alert">
+              <span class="kpi-label">Night 1 展區名額燈號（12/14 快照）</span>
+              <span class="kpi-val" id="kpi-stock-val">🔴 僅餘 7 名（已成行）</span>
+              <span class="kpi-sub" id="kpi-stock-sub">海藻森林｜12/18 前務必鎖位</span>
+            </button>
+          </div>
+
+          <div class="quick-jump-bar js-only-flex" aria-label="頁面快速跳轉">
+            <button type="button" class="jump-chip" data-jump-to="route-map-card">🗺️ 路線圖</button>
+            <button type="button" class="jump-chip" data-jump-to="itinerary-timeline-card">🚗 3日站點行程</button>
+            <button type="button" class="jump-chip" data-jump-to="budget-overview-card">💰 預算拆解</button>
+            <button type="button" class="jump-chip" data-jump-to="phased-booking-card">🗓️ 搶訂時程</button>
+            <button type="button" class="jump-chip" data-jump-to="smart-checklist-card">🎒 智慧打包</button>
+            <button type="button" class="jump-chip" data-jump-to="key-parking-links">🅿️ 停車場</button>
+          </div>
         </div>
 
-        <div class="section-card">
+        <div class="section-card" id="route-map-card">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">🗺️ 3 天路線總覽＆恆春生活圈微地圖</h2>
+              <p class="section-desc" id="route-map-subtitle">從雲林虎尾出發、嘉義停國華街會合，一路南下海生館與恆春；點擊圖上任一站點可看車程與一鍵導航。</p>
+            </div>
+          </div>
+
+          <div class="route-map-controls js-only-flex">
+            <div class="route-segmented" role="group" aria-label="切換路線圖視角">
+              <button type="button" class="seg-btn is-active" data-map-view="macro">🛣️ 南北全程動線</button>
+              <button type="button" class="seg-btn" data-map-view="hengchun">🌊 Day 2 恆春微地圖</button>
+            </div>
+            <div class="route-day-pills" id="route-day-filter-row" role="group" aria-label="篩選顯示天數路線">
+              <button type="button" class="pill-btn is-active" data-map-day="all">全部 3 天</button>
+              <button type="button" class="pill-btn" data-map-day="d1">Day 1 南下</button>
+              <button type="button" class="pill-btn" data-map-day="d2">Day 2 恆春圈</button>
+              <button type="button" class="pill-btn" data-map-day="d3">Day 3 北返</button>
+            </div>
+          </div>
+
+          <div class="route-svg-stage" id="route-svg-wrap">
+            <svg class="route-svg" viewBox="0 0 560 400" role="img" aria-label="雲林虎尾至屏東海生館與恆春 3 天 2 夜路線總覽圖">
+              <defs>
+                <linearGradient id="staticSeaGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#DCEFF4" />
+                  <stop offset="100%" stop-color="#EDF6F8" />
+                </linearGradient>
+              </defs>
+              <rect width="560" height="400" fill="url(#staticSeaGrad)" />
+              <path d="M210,18 L355,14 L425,65 L405,165 L370,275 L340,368 L280,382 L255,340 L215,285 L155,215 L145,140 L175,65 Z" fill="#F4EFE4" stroke="#D3CCB8" stroke-width="2" />
+              <path d="M205,48 C170,95 162,155 182,218 C202,272 232,315 248,342" fill="none" stroke="#0F4C5C" stroke-width="4" stroke-linecap="round" />
+              <path d="M262,346 C295,295 318,225 322,162 C320,108 275,78 212,50" fill="none" stroke="#2E6F5E" stroke-width="4" stroke-dasharray="8 6" stroke-linecap="round" />
+              <circle cx="206" cy="48" r="9" fill="#0F4C5C" stroke="#FFFFFF" stroke-width="2.5" />
+              <text x="224" y="53" font-size="14" font-weight="800" fill="#17262E">🚗 虎尾出發／返家</text>
+              <circle cx="182" cy="108" r="8" fill="#C86D51" stroke="#FFFFFF" stroke-width="2.5" />
+              <text x="198" y="113" font-size="13.5" font-weight="800" fill="#17262E">嘉義會合＆Day 3 錯峰午餐</text>
+              <circle cx="174" cy="176" r="7" fill="#0F4C5C" stroke="#FFFFFF" stroke-width="2" />
+              <text x="190" y="181" font-size="13" font-weight="700" fill="#17262E">東山服務區小憩</text>
+              <circle cx="204" cy="252" r="7" fill="#C86D51" stroke="#FFFFFF" stroke-width="2" />
+              <text x="220" y="257" font-size="13" font-weight="700" fill="#17262E">枋山／枋寮看海午餐</text>
+              <circle cx="254" cy="346" r="11" fill="#0A3844" stroke="#FFFFFF" stroke-width="3" />
+              <text x="272" y="351" font-size="14" font-weight="800" fill="#0A3844">🐠 屏東海生館＋後灣恆春圈</text>
+            </svg>
+          </div>
+
+          <div id="route-verdict-wrap" class="map-verdict-banner is-sage">
+            <strong>✨ 順路節奏總覽：</strong>Day 1 走海線看海吃熱食、Day 2 在恆春半島慢遊放空、Day 3 上午過水底寮避塞＋關廟補眠，嘉義停西市場吃完民主火雞肉飯＋咖啡，天黑前輕鬆回虎尾！
+          </div>
+
+          <div id="route-inspector" class="map-inspector js-only">
+            <div class="map-inspector-top">
+              <div>
+                <span class="badge badge-teal">點擊上方任一節點查看車程與備案</span>
+                <h3 class="map-inspector-title" style="margin-top:6px;">🐠 屏東海生館（Night 1 核心據點）</h3>
+              </div>
+              <a class="link-chip link-chip-map" style="flex:0 0 auto;" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%9C%8B%E7%AB%8B%E6%B5%B7%E6%B4%8B%E7%94%9F%E7%89%A9%E5%8D%9A%E7%89%A9%E9%A4%A8%20%E5%B1%8F%E6%9D%B1%E7%B8%A3%E8%BB%8A%E5%9F%8E%E9%84%89%E5%BE%8C%E7%81%A3%E6%9D%91%E5%BE%8C%E7%81%A3%E8%B7%AF2%E8%99%9F" target="_blank" rel="noopener noreferrer">📍 開啟 Google 地圖</a>
+            </div>
+            <p class="map-inspector-meta">大門右側先卸過夜包，左側 50m 停夜宿專屬停車場（NT$50/次）；切到「🌊 Day 2 恆春微地圖」可細看後灣／萬里桐／恆春／南灣每日動線。</p>
+          </div>
+
+          <div class="gmaps-day-bar" id="route-gmaps-bar">
+            <a class="gmaps-day-chip" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E9%9B%B2%E6%9E%97%E7%B8%A3%E8%99%8E%E5%B0%BE%E9%8E%AE&amp;destination=%E5%9C%8B%E7%AB%8B%E6%B5%B7%E6%B4%8B%E7%94%9F%E7%89%A9%E5%8D%9A%E7%89%A9%E9%A4%A8&amp;waypoints=%E5%98%89%E7%BE%A9%E8%A5%BF%E5%B8%82%E5%A0%B4%E5%A4%A7%E6%A8%93%E5%81%9C%E8%BB%8A%E5%A0%B4%7C%E6%9D%B1%E5%B1%B1%E6%9C%8D%E5%8B%99%E5%8D%80%7C%E7%8F%88%E7%90%B2%E6%9C%97%E6%9E%8B%E5%B1%B1%7C%E8%BB%8A%E5%9F%8E%E9%BE%9C%E5%B1%B1%E6%AD%A5%E9%81%93" target="_blank" rel="noopener noreferrer"><span>🗺️ Day 1 完整路線導航</span><small>虎尾→海生館 ↗</small></a>
+            <a class="gmaps-day-chip" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E5%9C%8B%E7%AB%8B%E6%B5%B7%E6%B4%8B%E7%94%9F%E7%89%A9%E5%8D%9A%E7%89%A9%E9%A4%A8&amp;destination=%E5%B1%8F%E6%9D%B1%E7%B8%A3%E8%BB%8A%E5%9F%8E%E9%84%89%E5%BE%8C%E7%81%A3%E8%B7%AF161%E8%99%9F&amp;waypoints=%E6%81%86%E6%98%A5%E7%AB%8B%E9%AB%94%E5%81%9C%E8%BB%8A%E5%A0%B4%7C%E6%95%98%E3%80%85%E8%8C%B6%E7%A9%BA%E9%96%93%20%E6%81%86%E6%98%A5%7C%E8%BF%B7%E8%B7%AF%E5%B0%8F%E7%AB%A0%E9%AD%9A%20%E5%8D%97%E7%81%A3" target="_blank" rel="noopener noreferrer"><span>🗺️ Day 2 恆春圈導航</span><small>吃喝＋宿 ↗</small></a>
+            <a class="gmaps-day-chip" href="https://www.google.com/maps/dir/?api=1&amp;origin=%E5%B1%8F%E6%9D%B1%E7%B8%A3%E8%BB%8A%E5%9F%8E%E9%84%89%E5%BE%8C%E7%81%A3%E8%B7%AF161%E8%99%9F&amp;destination=%E9%9B%B2%E6%9E%97%E7%B8%A3%E8%99%8E%E5%B0%BE%E9%8E%AE&amp;waypoints=%E9%97%9C%E5%BB%9F%E6%9C%8D%E5%8B%99%E5%8D%80%E5%8C%97%E7%AB%99%7C%E5%98%89%E7%BE%A9%E8%A5%BF%E5%B8%82%E5%A0%B4%E5%A4%A7%E6%A8%93%E5%81%9C%E8%BB%8A%E5%A0%B4%7C%E5%98%89%E7%BE%A9%E6%B0%91%E4%B8%BB%E7%81%AB%E9%9B%9E%E8%82%89%E9%A3%AF" target="_blank" rel="noopener noreferrer"><span>🗺️ Day 3 北返路線導航</span><small>恆春→虎尾 ↗</small></a>
+          </div>
+        </div>
+
+        <div class="section-card" id="itinerary-timeline-card">
+          <div class="section-head">
+            <div>
+              <h2 class="section-title">🚗 3 天 2 夜視覺行程時間軸（隨上方選擇自動切換）</h2>
+              <p class="section-desc" id="ov-timeline-desc">目前顯示：Window B（2/1–2/3）× 海藻森林（16:00 報到）× 方案 B 嘉義錯峰午餐</p>
+            </div>
+            <div class="route-segmented js-only-flex" role="group" aria-label="篩選顯示天數時間軸">
+              <button type="button" class="seg-btn is-active" data-tl-day="all">全部 3 天</button>
+              <button type="button" class="seg-btn" data-tl-day="d1">Day 1</button>
+              <button type="button" class="seg-btn" data-tl-day="d2">Day 2</button>
+              <button type="button" class="seg-btn" data-tl-day="d3">Day 3</button>
+            </div>
+          </div>
+          <div id="ov-timeline-container">
+      <div class="timeline-grid">
+        <article class="day-card">
+          <div class="day-card-head">
+            <div class="day-head-left"><span class="day-pill">Day 1｜02/01（週一）</span><strong>南下枋山看海・夜宿海藻森林</strong></div>
+            <div class="day-head-right"><span class="day-drive-chip">🚗 車程約 3 時 50 分</span></div>
+          </div>
+          <ol class="journey-rail">
+            <li class="tl-stop"><div class="tl-rail-col"><span class="tl-dot"></span><span class="tl-stem"></span></div><div class="tl-stop-card"><div class="tl-stop-top"><div class="tl-stop-top-left"><span class="tl-time">07:45–08:40</span><span class="tl-title">虎尾出發 → 嘉義停國華街會合</span></div></div><p class="tl-summary">停「西市場大樓」或「文化公園停6」接女友（嚴禁於文化路 17-11 號門前臨停）。</p></div></li>
+            <li class="tl-drive-leg"><div class="tl-leg-rail"><span class="tl-leg-stem"></span></div><span class="tl-leg-pill">🚗 嘉義 → 東山 SA → 枋山 約 2 時 20 分（國 3 南下）</span></li>
+            <li class="tl-stop"><div class="tl-rail-col"><span class="tl-dot kind-food"></span><span class="tl-stem"></span></div><div class="tl-stop-card"><div class="tl-stop-top"><div class="tl-stop-top-left"><span class="tl-time">09:30–13:15</span><span class="tl-title">東山 SA 小憩 → 枋山珈琲朗看海午餐</span></div></div><p class="tl-summary">過水底寮後於室內吹冷氣看海吃熱食午餐（備案：枋寮椰們或車城福安宮周邊熱食）。</p></div></li>
+            <li class="tl-drive-leg"><div class="tl-leg-rail"><span class="tl-leg-stem"></span></div><span class="tl-leg-pill">🚗 枋山 → 車城龜山步道 約 35 分</span></li>
+            <li class="tl-stop"><div class="tl-rail-col"><span class="tl-dot"></span><span class="tl-stem"></span></div><div class="tl-stop-card"><div class="tl-stop-top"><div class="tl-stop-top-left"><span class="tl-time">13:50–15:35</span><span class="tl-title">車城龜山步道散步看海</span></div></div><p class="tl-summary">海景視野輕鬆好走；若落山風達 ≥ 8 級改進全室內《看海美術館》。</p></div></li>
+            <li class="tl-drive-leg"><div class="tl-leg-rail"><span class="tl-leg-stem"></span></div><span class="tl-leg-pill">🚗 龜山 → 屏東海生館 僅 4 分鐘</span></li>
+            <li class="tl-stop"><div class="tl-rail-col"><span class="tl-dot kind-aquarium"></span></div><div class="tl-stop-card"><div class="tl-stop-top"><div class="tl-stop-top-left"><span class="tl-time">16:00–22:30</span><span class="tl-title">屏東海生館 Night 1｜海藻森林報到與夜宿</span></div></div><p class="tl-summary">車停夜宿專屬停車場（NT$50/次），展開 1 泊 3 食與 21:45 零拍照靜音看魚儀式。</p></div></li>
+          </ol>
+        </article>
+        <article class="day-card">
+          <div class="day-card-head">
+            <div class="day-head-left"><span class="day-pill">Day 2｜02/02（週二）</span><strong>恆春慢食・海景茶屋・深度好眠</strong></div>
+            <div class="day-head-right"><span class="day-drive-chip">🚗 半島圈約 50–65 分</span></div>
+          </div>
+          <ol class="journey-rail">
+            <li class="tl-stop"><div class="tl-rail-col"><span class="tl-dot kind-aquarium"></span><span class="tl-stem"></span></div><div class="tl-stop-card"><div class="tl-stop-top"><div class="tl-stop-top-left"><span class="tl-time">07:00–11:00</span><span class="tl-title">海洋早餐 → 大洋池餵食＆潮間帶</span></div></div><p class="tl-summary">11:00 離館；若選後灣民宿（距館 3–5 分）先順路寄放行李再進恆春。</p></div></li>
+            <li class="tl-stop"><div class="tl-rail-col"><span class="tl-dot kind-food"></span><span class="tl-stem"></span></div><div class="tl-stop-card"><div class="tl-stop-top"><div class="tl-stop-top-left"><span class="tl-time">11:15–15:00</span><span class="tl-title">恆春慢食午餐 ＋ 午後避風茶屋</span></div></div><p class="tl-summary">週二餐廳全開（恆。好蔬食／虎炊稻 2.0／波波廚房）→ 午後茶屋／誠品放鬆。</p></div></li>
+            <li class="tl-stop"><div class="tl-rail-col"><span class="tl-dot kind-stay"></span><span class="tl-stem"></span></div><div class="tl-stop-card"><div class="tl-stop-top"><div class="tl-stop-top-left"><span class="tl-time">15:00–17:45</span><span class="tl-title">入住海景安靜民宿 → 夕陽黃金時段</span></div></div><p class="tl-summary">補眠休息 60–90 分，迎接 16:45–17:45 西海岸日落色溫。</p></div></li>
+            <li class="tl-stop"><div class="tl-rail-col"><span class="tl-dot kind-food"></span></div><div class="tl-stop-card"><div class="tl-stop-top"><div class="tl-stop-top-left"><span class="tl-time">18:00–20:30</span><span class="tl-title">恆春／南灣晚餐 6 強（週二全開）</span></div></div><p class="tl-summary">選迷路小章魚可訂 18:00 室內靠窗席賞日落餘暉；其餘建議 18:30 入席。</p></div></li>
+          </ol>
+        </article>
+        <article class="day-card">
+          <div class="day-card-head">
+            <div class="day-head-left"><span class="day-pill">Day 3｜02/03（週三）</span><strong>避春節前錯峰北返・嘉義吃飽再回家</strong></div>
+            <div class="day-head-right"><span class="day-drive-chip">🚗 北返約 3 時 05 分</span></div>
+          </div>
+          <ol class="journey-rail">
+            <li class="tl-stop"><div class="tl-rail-col"><span class="tl-dot kind-stay"></span><span class="tl-stem"></span></div><div class="tl-stop-card"><div class="tl-stop-top"><div class="tl-stop-top-left"><span class="tl-time">08:30–11:00</span><span class="tl-title">海景早餐退房 → 恆春常溫伴手禮</span></div></div><p class="tl-summary">10:30–11:00 退房，恆春農會禾滿糧廚／洋蔥田買伴手禮。</p></div></li>
+            <li class="tl-stop"><div class="tl-rail-col"><span class="tl-dot"></span><span class="tl-stem"></span></div><div class="tl-stop-card"><div class="tl-stop-top"><div class="tl-stop-top-left"><span class="tl-time">11:00–14:15</span><span class="tl-title">上午過水底寮 → 關廟 SA 北站小憩</span></div></div><p class="tl-summary">避開午後車潮，於關廟服務區喝咖啡＋伸展 15–20 分再北上嘉義。</p></div></li>
+            <li class="tl-stop"><div class="tl-rail-col"><span class="tl-dot kind-food"></span><span class="tl-stem"></span></div><div class="tl-stop-card"><div class="tl-stop-top"><div class="tl-stop-top-left"><span class="tl-time">14:15–16:00</span><span class="tl-title">嘉義錯峰午餐＆咖啡（停西市場大樓）</span></div></div><p class="tl-summary">推薦民主火雞肉飯（至 20:40 最穩）＋起風／西瓜珈琲外帶。</p></div></li>
+            <li class="tl-stop"><div class="tl-rail-col"><span class="tl-dot"></span></div><div class="tl-stop-card"><div class="tl-stop-top"><div class="tl-stop-top-left"><span class="tl-time">16:00–17:00</span><span class="tl-title">國華街停車場下客道別 → 返虎尾</span></div></div><p class="tl-summary">順取「野餐，日。」或「樂包子」，天黑前輕鬆到家。</p></div></li>
+          </ol>
+        </article>
+      </div>
+    </div>
+
+          <details class="clean-details">
+            <summary><span>🧭 展開查看：嘉義停車會合規定、強風 ≥8 級備案與 5 袋打包重點</span><span>展開 ▾</span></summary>
+            <div style="font-size:13px;color:var(--text-muted);margin-top:8px;line-height:1.65;">
+              <p style="margin:0 0 6px;"><strong>1. 嘉義會合與停車：</strong>請停國華街「<strong>西市場大樓停車場</strong>」（入場前 15 分免費，平日 NT$10/半小時，Day 3 長停唯一首選）或同街廓「<strong>文化公園(停6)停車場</strong>」（1 分鐘到文化路但無免費時段，每半小時 NT$50，僅作 1 分鐘短停接送），不在文化路夜市設攤段門前臨停。</p>
+              <p style="margin:0 0 6px;"><strong>2. 春節與人潮提醒：</strong>2027 春節連假為 <strong>2/4(四)–2/10(三)</strong>（<strong>除夕為 2/5 週五</strong>）。Window B（2/1–2/3）剛好避開連假，但 2/2–2/3 屬於連假前請假空檔（請 2 休 11 熱區），建議 12/18 拍板後儘早訂房鎖定價格。</p>
+              <p style="margin:0 0 6px;"><strong>3. 強風 ≥ 8 級室內替代：</strong>若遇強風，Day 1 取消龜山步道改進看海美術館（週一開）或提早進海生館（寒假週二開）；Day 2 改走恆春文化中心誠品＋蒔嶼 Café 或山男咖啡玻璃屋；Day 3 可走屏東《屏菸 1936》室內美術館。</p>
+              <p style="margin:0;"><strong>4. 輕便 5 袋分裝法：</strong>Day 1 只帶輕巧過夜包進海生館（備長線行動電源，就寢區無插座；選踏水巡田者加帶 1 套換洗衣），Day 2 民宿大件衣物隱藏放後車廂底層；若選 4 人 1 車每人限用 30–40L 軟式旅行袋。</p>
+            </div>
+          </details>
+
+          <div class="principles-grid" style="margin-top:14px;">
+            <div class="principle-card"><strong>🌊 第 2 晚只住安靜海景民宿</strong><span>嚴選後灣、萬里桐、紅柴坑與頭溝 8 家實測營業民宿，不安排溫泉區與泡湯行程。</span></div>
+            <div class="principle-card"><strong>📅 營業日防呆已幫你對好</strong><span>週二／週三／週四各自公休的餐廳與咖啡廳，已在下方比較與投票區自動標燈提醒（出發前建議再看官方 IG）。</span></div>
+          </div>
+
+          <div style="margin-top:12px;" class="js-only">
+            <button type="button" class="secondary-btn" id="export-ics-btn" data-action="export-ics">📅 匯出 3天2夜＋搶訂提醒行事曆 (.ics)</button>
+          </div>
+          <div class="cta-row js-only-grid">
+            <button type="button" class="secondary-btn" data-go-tab="compare">去看看民宿與晚餐比一比 →</button>
+            <button type="button" class="primary-btn" data-go-tab="vote">看懂了，直接去投票（約 1 分鐘）→</button>
+          </div>
+        </div>
+
+        <div class="section-card" id="budget-overview-card">
           <div class="section-head">
             <div>
               <h2 class="section-title">💰 每人與整團預算速覽</h2>
@@ -1506,80 +2230,19 @@
               </table>
             </div>
           </details>
-        </div>
 
-        <div class="alerts-grid">
-          <div id="ov-dynamic-alert" class="alert-box is-danger">
-            <strong>🔴 低庫存警戒（12/14 查詢快照，下訂前請再查官網即時餘額）：</strong><br>
-            02/01（週一）「海藻森林」僅餘 <strong>7 名</strong>（已成行），12/18 前務必搶訂鎖位！另 1/26（週二）海底隧道僅餘 4 名。
-            <div class="venue-links" style="margin-top:8px;">
-              <a class="link-chip link-chip-web" href="https://www.aquarium.com.tw/booking.asp" target="_blank" rel="noopener noreferrer">🐠 海生館官網即時名額查詢</a>
+          <div class="alerts-grid">
+            <div id="ov-dynamic-alert" class="alert-box is-danger">
+              <strong>🔴 低庫存警戒（12/14 查詢快照，下訂前請再查官網即時餘額）：</strong><br>
+              02/01（週一）「海藻森林」僅餘 <strong>7 名</strong>（已成行），12/18 前務必搶訂鎖位！另 1/26（週二）海底隧道僅餘 4 名。
+              <div class="venue-links" style="margin-top:8px;">
+                <a class="link-chip link-chip-web" href="https://www.aquarium.com.tw/booking.asp" target="_blank" rel="noopener noreferrer">🐠 海生館官網即時名額查詢</a>
+              </div>
             </div>
-          </div>
-          <div class="alert-box is-sage">
-            <strong>🟢 充裕大備案與安心規則：</strong><br>
-            若主力展區額滿，<strong>台灣水域館全區（NT$2,680/人・16:00 報到）</strong> 1/26、1/27 與 2/1 均為 <strong>已成行・餘 80 名</strong>。第 2 晚嚴選後灣與恆春西海岸安靜海景民宿（不排溫泉區）。
-          </div>
-        </div>
-
-        <div class="section-card">
-          <h2 class="section-title">🚗 3 天 2 夜行程時間軸（隨上方選擇自動切換）</h2>
-          <p class="section-desc" id="ov-timeline-desc">目前顯示：Window B（2/1–2/3）× 海藻森林（16:00 報到）× 方案 B 嘉義錯峰午餐</p>
-          <div id="ov-timeline-container">
-      <div class="timeline-grid">
-        <article class="day-card">
-          <div class="day-card-head"><span class="day-pill">Day 1｜02/01（週一）</span><strong>南下枋山看海・夜宿海藻森林</strong></div>
-          <ol class="timeline-list">
-            <li><span class="tl-time">07:45–08:40</span><span>雲林虎尾出發 → 嘉義市停「西市場大樓」或「文化公園停6」接女友（不在文化路門前臨停）</span></li>
-            <li><span class="tl-time">09:30–13:15</span><span>國 3 東山服務區小憩 → 過水底寮 → <strong>枋山珈琲朗</strong> 室內看海熱食午餐（行前先確認營業與熱食供應；首選備案：<strong>枋寮椰們</strong> 或 <strong>車城福安宮周邊熱食</strong>）</span></li>
-            <li><span class="tl-time">13:50–15:35</span><span>車城龜山步道散步看海（若強風 ≥ 8 級改逛室內《看海美術館》）</span></li>
-            <li><span class="tl-time">16:00–23:00</span><span>海藻森林報到 → 展示館導覽 → 18:00 晚餐 → 19:00 秘密花園後場 → 20:00 盥洗＋紀念品 DIY → 21:00 夜探＋宵夜 → <strong>21:45 靜音看魚</strong> → 22:30 熄燈</span></li>
-          </ol>
-        </article>
-        <article class="day-card">
-          <div class="day-card-head"><span class="day-pill">Day 2｜02/02（週二）</span><strong>恆春慢食・海景茶屋・深度好眠</strong></div>
-          <ol class="timeline-list">
-            <li><span class="tl-time">07:00–11:15</span><span>海洋早餐 → <strong>大洋池餵食秀＋潮間帶／生態課程</strong> → 約 11:00 繳停車費離館（後灣民宿距館 3–5 分，可先 <strong>11:10 順路寄放行李</strong>）</span></li>
-            <li><span class="tl-time">11:15–13:15</span><span>恆春午餐：<strong>恆。好蔬食＆畫廊</strong>、<strong>虎炊稻 2.0</strong> 或 <strong>波波廚房</strong>（週二皆開）</span></li>
-            <li><span class="tl-time">13:15–15:00</span><span>午後避風茶屋：<strong>敍々茶空間</strong>／<strong>蒔嶼 Café</strong>＋誠品，或萬里桐咖啡／山男玻璃屋</span></li>
-            <li><span class="tl-time">15:00–16:45</span><span>入住後灣／西海岸海景民宿補眠休息（一宅／住在 ZHUZAI 櫃檯僅至 17:00；後面有灣 17:00 起入住）</span></li>
-            <li><span class="tl-time">16:45–17:45</span><span><strong>夕陽黃金時段</strong>海景放空（1 月底–2 月初日落約 17:40–17:48；若住灣臥務必 <strong>17:30 日落前</strong> 一次開入 1.5 km 無路燈窄路）</span></li>
-            <li><span class="tl-time">18:30–20:30</span><span>推薦 <strong>18:30–19:00</strong> 入席享從容晚餐（<strong>週二晚餐 6 強全開</strong>；若選<strong>迷路小章魚</strong>可訂 <strong>18:00 室內靠窗席</strong>賞日落餘暉）</span></li>
-          </ol>
-        </article>
-        <article class="day-card">
-          <div class="day-card-head"><span class="day-pill">Day 3｜02/03（週三）</span><strong>避春節前錯峰北返・嘉義吃飽再回家</strong></div>
-          <ol class="timeline-list">
-            <li><span class="tl-time">08:30–11:00</span><span>海景早餐 → 10:30–11:00 退房（後面有灣可睡至 14:00）→ 恆春農會禾滿糧廚／洋蔥田買常溫伴手禮</span></li>
-            <li><span class="tl-time">11:00–14:30</span><span>上午過水底寮 → 關廟服務區北站防疲勞咖啡＋伸展 15–20 分</span></li>
-            <li><span class="tl-time">14:15–16:00</span><span>約 14:15–14:55 抵嘉義停西市場大樓停車場 → 首推 <strong>民主火雞肉飯</strong>（至 20:40 最穩）＋<strong>起風／西瓜珈琲</strong>（⚠️ 穀谷 15:00／八八鹿 14:30 易錯過最後點餐，欲吃須 09:45 退房並於 Day 2 先買伴手禮）</span></li>
-            <li><span class="tl-time">16:00–17:00</span><span>國華街停車場下客道別 → 返虎尾順取「野餐，日。」或「樂包子」，天黑前輕鬆到家</span></li>
-          </ol>
-        </article>
-      </div>
-    </div>
-
-          <details class="clean-details">
-            <summary><span>🧭 展開查看：嘉義停車會合規定、強風 ≥8 級備案與 5 袋打包重點</span><span>展開 ▾</span></summary>
-            <div style="font-size:13px;color:var(--text-muted);margin-top:8px;line-height:1.65;">
-              <p style="margin:0 0 6px;"><strong>1. 嘉義會合與停車：</strong>請停國華街「<strong>西市場大樓停車場</strong>」（入場前 15 分免費，平日 NT$10/半小時，Day 3 長停唯一首選）或同街廓「<strong>文化公園(停6)停車場</strong>」（1 分鐘到文化路但無免費時段，每半小時 NT$50，僅作 1 分鐘短停接送），不在文化路夜市設攤段門前臨停。</p>
-              <p style="margin:0 0 6px;"><strong>2. 春節與人潮提醒：</strong>2027 春節連假為 <strong>2/4(四)–2/10(三)</strong>（<strong>除夕為 2/5 週五</strong>）。Window B（2/1–2/3）剛好避開連假，但 2/2–2/3 屬於連假前請假空檔（請 2 休 11 熱區），建議 12/18 拍板後儘早訂房鎖定價格。</p>
-              <p style="margin:0 0 6px;"><strong>3. 強風 ≥ 8 級室內替代：</strong>若遇強風，Day 1 取消龜山步道改進看海美術館（週一開）或提早進海生館（寒假週二開）；Day 2 改走恆春文化中心誠品＋蒔嶼 Café 或山男咖啡玻璃屋；Day 3 可走屏東《屏菸 1936》室內美術館。</p>
-              <p style="margin:0;"><strong>4. 輕便 5 袋分裝法：</strong>Day 1 只帶輕巧過夜包進海生館（備長線行動電源，就寢區無插座；選踏水巡田者加帶 1 套換洗衣），Day 2 民宿大件衣物隱藏放後車廂底層；若選 4 人 1 車每人限用 30–40L 軟式旅行袋。</p>
+            <div class="alert-box is-sage">
+              <strong>🟢 充裕大備案與安心規則：</strong><br>
+              若主力展區額滿，<strong>台灣水域館全區（NT$2,680/人・16:00 報到）</strong> 1/26、1/27 與 2/1 均為 <strong>已成行・餘 80 名</strong>。第 2 晚嚴選後灣與恆春西海岸安靜海景民宿（不排溫泉區）。
             </div>
-          </details>
-
-          <div class="principles-grid" style="margin-top:14px;">
-            <div class="principle-card"><strong>🌊 第 2 晚只住安靜海景民宿</strong><span>嚴選後灣、萬里桐、紅柴坑與頭溝 8 家實測營業民宿，不安排溫泉區與泡湯行程。</span></div>
-            <div class="principle-card"><strong>📅 營業日防呆已幫你對好</strong><span>週二／週三／週四各自公休的餐廳與咖啡廳，已在下方比較與投票區自動標燈提醒（出發前建議再看官方 IG）。</span></div>
-          </div>
-
-          <div style="margin-top:12px;" class="js-only">
-            <button type="button" class="secondary-btn" id="export-ics-btn" data-action="export-ics">📅 匯出 3天2夜＋搶訂提醒行事曆 (.ics)</button>
-          </div>
-          <div class="cta-row js-only-grid">
-            <button type="button" class="secondary-btn" data-go-tab="compare">去看看民宿與晚餐比一比 →</button>
-            <button type="button" class="primary-btn" data-go-tab="vote">看懂了，直接去投票（約 1 分鐘）→</button>
           </div>
         </div>
 
@@ -4111,6 +4774,105 @@
       var RETURN_OPTIONS = [{"id": "route_b_chiayi", "badge": "單人主駕推薦・天黑前抵虎尾", "badgeClass": "badge-teal", "title": "方案 B｜早退房直上國 3 → 關廟服務區小憩 → 嘉義錯峰午餐", "meta": "10:30–11:00 後灣退房 → 恆春買伴手禮 → 上午過水底寮 → 關廟服務區北站防疲勞咖啡＋伸展 15–20 分 → 約 14:15–14:55 抵嘉義停西市場大樓停車場", "noteA": "Window A（01/28 週四）：首推 民主火雞肉飯（營業至 20:40 最從容）＋ 霜空珈琲（週四開）或 起風。⚠️ 14:15–14:55 抵嘉義恐錯過「穀谷」（15:00 最後點餐）與「八八鹿」（14:30 最後點餐）；若想吃穀谷／八八鹿，須改 09:45 前退房並於 Day 2 買完伴手禮。", "noteB": "Window B（02/03 週三）：首推 民主火雞肉飯（營業至 20:40・自有免費車位）＋ 起風（週三開！）或 西瓜珈琲外帶（⚠️ 14:15–14:55 抵嘉義恐錯過穀谷 15:00 最後點餐，八八鹿與霜空週二三休；若想吃穀谷須 09:45 前退房並於 Day 2 買完伴手禮）。", "tail": "停西市場（前 15 分免費、平日 NT$10/半時）或國華街文化公園(停6)送下車（不在文化路門前臨停）→ 順取「野餐，日。」（週五休）或「樂包子」返虎尾。"}, {"id": "route_a_pingtung", "badge": "南端／屏東市漫遊版", "badgeClass": "badge-sage", "title": "方案 A｜恆春吃飽 或 北上屏東《屏菸 1936＋勝利星村》再返嘉義", "meta": "11:00 退房 → 恆春先吃午餐（務必 14:30 前過水底寮）或 上午先過水底寮進屏東《屏菸 1936（室內停車塔 NT$20/hr）》＋《勝利星村》看展", "noteA": "Window A（01/28 週四）：恆春午餐可選 虎炊稻 2.0／恆。好蔬食／藍色海遇（❌ 波波廚房週四休）；屏菸 1936 與勝利星村週四皆開！", "noteB": "Window B（02/03 週三）：恆春午餐可選 虎炊稻 2.0／波波廚房／藍色海遇（❌ 恆。好蔬食週三休）；屏菸 1936 與勝利星村週三皆開！", "tail": "關廟服務區小憩 20 分 → 16:30 嘉義西市場或文化公園(停6)送下車（不在文化路門前臨停）→ 約 17:15 返抵虎尾。"}];
       var BUDGET_MATRIX = [{"combo_id": "2p-1car__kelp_forest__budget_boutique", "party_car": "2p-1car", "party_size": 2, "cars": 1, "aquarium_zone": "kelp_forest", "stay_tier": "budget_boutique", "components_total_twd": {"aquarium": 5360, "stay": [3500, 4600], "transport": [1480, 1880], "dining": [3700, 7100]}, "group_total_twd": [14040, 18940], "per_person_total_twd": [7020, 9470], "with_10pct_contingency_group_twd": [15440, 20830], "with_10pct_contingency_per_person_twd": [7720, 10415], "with_15pct_contingency_group_twd": [16150, 21780], "with_15pct_contingency_per_person_twd": [8075, 10890]}, {"combo_id": "2p-1car__kelp_forest__mid_premium", "party_car": "2p-1car", "party_size": 2, "cars": 1, "aquarium_zone": "kelp_forest", "stay_tier": "mid_premium", "components_total_twd": {"aquarium": 5360, "stay": [4800, 6500], "transport": [1480, 1880], "dining": [3700, 7100]}, "group_total_twd": [15340, 20840], "per_person_total_twd": [7670, 10420], "with_10pct_contingency_group_twd": [16870, 22920], "with_10pct_contingency_per_person_twd": [8435, 11460], "with_15pct_contingency_group_twd": [17640, 23970], "with_15pct_contingency_per_person_twd": [8820, 11985]}, {"combo_id": "2p-1car__kelp_forest__flagship_seaview", "party_car": "2p-1car", "party_size": 2, "cars": 1, "aquarium_zone": "kelp_forest", "stay_tier": "flagship_seaview", "components_total_twd": {"aquarium": 5360, "stay": [7000, 14000], "transport": [1480, 1880], "dining": [3700, 7100]}, "group_total_twd": [17540, 28340], "per_person_total_twd": [8770, 14170], "with_10pct_contingency_group_twd": [19290, 31170], "with_10pct_contingency_per_person_twd": [9645, 15585], "with_15pct_contingency_group_twd": [20170, 32590], "with_15pct_contingency_per_person_twd": [10085, 16295]}, {"combo_id": "2p-1car__undersea_tunnel__budget_boutique", "party_car": "2p-1car", "party_size": 2, "cars": 1, "aquarium_zone": "undersea_tunnel", "stay_tier": "budget_boutique", "components_total_twd": {"aquarium": 6760, "stay": [3500, 4600], "transport": [1480, 1880], "dining": [3340, 6700]}, "group_total_twd": [15080, 19940], "per_person_total_twd": [7540, 9970], "with_10pct_contingency_group_twd": [16590, 21930], "with_10pct_contingency_per_person_twd": [8295, 10965], "with_15pct_contingency_group_twd": [17340, 22930], "with_15pct_contingency_per_person_twd": [8670, 11465]}, {"combo_id": "2p-1car__undersea_tunnel__mid_premium", "party_car": "2p-1car", "party_size": 2, "cars": 1, "aquarium_zone": "undersea_tunnel", "stay_tier": "mid_premium", "components_total_twd": {"aquarium": 6760, "stay": [4800, 6500], "transport": [1480, 1880], "dining": [3340, 6700]}, "group_total_twd": [16380, 21840], "per_person_total_twd": [8190, 10920], "with_10pct_contingency_group_twd": [18020, 24020], "with_10pct_contingency_per_person_twd": [9010, 12010], "with_15pct_contingency_group_twd": [18840, 25120], "with_15pct_contingency_per_person_twd": [9420, 12560]}, {"combo_id": "2p-1car__undersea_tunnel__flagship_seaview", "party_car": "2p-1car", "party_size": 2, "cars": 1, "aquarium_zone": "undersea_tunnel", "stay_tier": "flagship_seaview", "components_total_twd": {"aquarium": 6760, "stay": [7000, 14000], "transport": [1480, 1880], "dining": [3340, 6700]}, "group_total_twd": [18580, 29340], "per_person_total_twd": [9290, 14670], "with_10pct_contingency_group_twd": [20440, 32270], "with_10pct_contingency_per_person_twd": [10220, 16135], "with_15pct_contingency_group_twd": [21370, 33740], "with_15pct_contingency_per_person_twd": [10685, 16870]}, {"combo_id": "4p-1car__kelp_forest__budget_boutique", "party_car": "4p-1car", "party_size": 4, "cars": 1, "aquarium_zone": "kelp_forest", "stay_tier": "budget_boutique", "components_total_twd": {"aquarium": 10720, "stay": [7200, 9200], "transport": [1560, 1940], "dining": [7400, 14200]}, "group_total_twd": [26880, 36060], "per_person_total_twd": [6720, 9015], "with_10pct_contingency_group_twd": [29570, 39670], "with_10pct_contingency_per_person_twd": [7392, 9918], "with_15pct_contingency_group_twd": [30910, 41470], "with_15pct_contingency_per_person_twd": [7728, 10368]}, {"combo_id": "4p-1car__kelp_forest__mid_premium", "party_car": "4p-1car", "party_size": 4, "cars": 1, "aquarium_zone": "kelp_forest", "stay_tier": "mid_premium", "components_total_twd": {"aquarium": 10720, "stay": [9500, 13000], "transport": [1560, 1940], "dining": [7400, 14200]}, "group_total_twd": [29180, 39860], "per_person_total_twd": [7295, 9965], "with_10pct_contingency_group_twd": [32100, 43850], "with_10pct_contingency_per_person_twd": [8025, 10962], "with_15pct_contingency_group_twd": [33560, 45840], "with_15pct_contingency_per_person_twd": [8390, 11460]}, {"combo_id": "4p-1car__kelp_forest__flagship_seaview", "party_car": "4p-1car", "party_size": 4, "cars": 1, "aquarium_zone": "kelp_forest", "stay_tier": "flagship_seaview", "components_total_twd": {"aquarium": 10720, "stay": [13000, 25000], "transport": [1560, 1940], "dining": [7400, 14200]}, "group_total_twd": [32680, 51860], "per_person_total_twd": [8170, 12965], "with_10pct_contingency_group_twd": [35950, 57050], "with_10pct_contingency_per_person_twd": [8988, 14262], "with_15pct_contingency_group_twd": [37580, 59640], "with_15pct_contingency_per_person_twd": [9395, 14910]}, {"combo_id": "4p-1car__undersea_tunnel__budget_boutique", "party_car": "4p-1car", "party_size": 4, "cars": 1, "aquarium_zone": "undersea_tunnel", "stay_tier": "budget_boutique", "components_total_twd": {"aquarium": 13520, "stay": [7200, 9200], "transport": [1560, 1940], "dining": [6680, 13400]}, "group_total_twd": [28960, 38060], "per_person_total_twd": [7240, 9515], "with_10pct_contingency_group_twd": [31860, 41870], "with_10pct_contingency_per_person_twd": [7965, 10468], "with_15pct_contingency_group_twd": [33300, 43770], "with_15pct_contingency_per_person_twd": [8325, 10942]}, {"combo_id": "4p-1car__undersea_tunnel__mid_premium", "party_car": "4p-1car", "party_size": 4, "cars": 1, "aquarium_zone": "undersea_tunnel", "stay_tier": "mid_premium", "components_total_twd": {"aquarium": 13520, "stay": [9500, 13000], "transport": [1560, 1940], "dining": [6680, 13400]}, "group_total_twd": [31260, 41860], "per_person_total_twd": [7815, 10465], "with_10pct_contingency_group_twd": [34390, 46050], "with_10pct_contingency_per_person_twd": [8598, 11512], "with_15pct_contingency_group_twd": [35950, 48140], "with_15pct_contingency_per_person_twd": [8988, 12035]}, {"combo_id": "4p-1car__undersea_tunnel__flagship_seaview", "party_car": "4p-1car", "party_size": 4, "cars": 1, "aquarium_zone": "undersea_tunnel", "stay_tier": "flagship_seaview", "components_total_twd": {"aquarium": 13520, "stay": [13000, 25000], "transport": [1560, 1940], "dining": [6680, 13400]}, "group_total_twd": [34760, 53860], "per_person_total_twd": [8690, 13465], "with_10pct_contingency_group_twd": [38240, 59250], "with_10pct_contingency_per_person_twd": [9560, 14812], "with_15pct_contingency_group_twd": [39970, 61940], "with_15pct_contingency_per_person_twd": [9992, 15485]}, {"combo_id": "4p-2car__kelp_forest__budget_boutique", "party_car": "4p-2car", "party_size": 4, "cars": 2, "aquarium_zone": "kelp_forest", "stay_tier": "budget_boutique", "components_total_twd": {"aquarium": 10720, "stay": [7200, 9200], "transport": [2840, 3760], "dining": [7400, 14200]}, "group_total_twd": [28160, 37880], "per_person_total_twd": [7040, 9470], "with_10pct_contingency_group_twd": [30980, 41670], "with_10pct_contingency_per_person_twd": [7745, 10418], "with_15pct_contingency_group_twd": [32380, 43560], "with_15pct_contingency_per_person_twd": [8095, 10890], "car2_origin_variants": {"yunchia": {"group_total_twd": [28160, 37880], "per_person_total_twd": [7040, 9470]}, "tainan": {"group_total_twd": [27780, 37310], "per_person_total_twd": [6945, 9328]}, "kaohsiung": {"group_total_twd": [27350, 36820], "per_person_total_twd": [6838, 9205]}}}, {"combo_id": "4p-2car__kelp_forest__mid_premium", "party_car": "4p-2car", "party_size": 4, "cars": 2, "aquarium_zone": "kelp_forest", "stay_tier": "mid_premium", "components_total_twd": {"aquarium": 10720, "stay": [9500, 13000], "transport": [2840, 3760], "dining": [7400, 14200]}, "group_total_twd": [30460, 41680], "per_person_total_twd": [7615, 10420], "with_10pct_contingency_group_twd": [33510, 45850], "with_10pct_contingency_per_person_twd": [8378, 11462], "with_15pct_contingency_group_twd": [35030, 47930], "with_15pct_contingency_per_person_twd": [8758, 11982], "car2_origin_variants": {"yunchia": {"group_total_twd": [30460, 41680], "per_person_total_twd": [7615, 10420]}, "tainan": {"group_total_twd": [30080, 41110], "per_person_total_twd": [7520, 10278]}, "kaohsiung": {"group_total_twd": [29650, 40620], "per_person_total_twd": [7412, 10155]}}}, {"combo_id": "4p-2car__kelp_forest__flagship_seaview", "party_car": "4p-2car", "party_size": 4, "cars": 2, "aquarium_zone": "kelp_forest", "stay_tier": "flagship_seaview", "components_total_twd": {"aquarium": 10720, "stay": [13000, 25000], "transport": [2840, 3760], "dining": [7400, 14200]}, "group_total_twd": [33960, 53680], "per_person_total_twd": [8490, 13420], "with_10pct_contingency_group_twd": [37360, 59050], "with_10pct_contingency_per_person_twd": [9340, 14762], "with_15pct_contingency_group_twd": [39050, 61730], "with_15pct_contingency_per_person_twd": [9762, 15432], "car2_origin_variants": {"yunchia": {"group_total_twd": [33960, 53680], "per_person_total_twd": [8490, 13420]}, "tainan": {"group_total_twd": [33580, 53110], "per_person_total_twd": [8395, 13278]}, "kaohsiung": {"group_total_twd": [33150, 52620], "per_person_total_twd": [8288, 13155]}}}, {"combo_id": "4p-2car__undersea_tunnel__budget_boutique", "party_car": "4p-2car", "party_size": 4, "cars": 2, "aquarium_zone": "undersea_tunnel", "stay_tier": "budget_boutique", "components_total_twd": {"aquarium": 13520, "stay": [7200, 9200], "transport": [2840, 3760], "dining": [6680, 13400]}, "group_total_twd": [30240, 39880], "per_person_total_twd": [7560, 9970], "with_10pct_contingency_group_twd": [33260, 43870], "with_10pct_contingency_per_person_twd": [8315, 10968], "with_15pct_contingency_group_twd": [34780, 45860], "with_15pct_contingency_per_person_twd": [8695, 11465], "car2_origin_variants": {"yunchia": {"group_total_twd": [30240, 39880], "per_person_total_twd": [7560, 9970]}, "tainan": {"group_total_twd": [29860, 39310], "per_person_total_twd": [7465, 9828]}, "kaohsiung": {"group_total_twd": [29430, 38820], "per_person_total_twd": [7358, 9705]}}}, {"combo_id": "4p-2car__undersea_tunnel__mid_premium", "party_car": "4p-2car", "party_size": 4, "cars": 2, "aquarium_zone": "undersea_tunnel", "stay_tier": "mid_premium", "components_total_twd": {"aquarium": 13520, "stay": [9500, 13000], "transport": [2840, 3760], "dining": [6680, 13400]}, "group_total_twd": [32540, 43680], "per_person_total_twd": [8135, 10920], "with_10pct_contingency_group_twd": [35790, 48050], "with_10pct_contingency_per_person_twd": [8948, 12012], "with_15pct_contingency_group_twd": [37420, 50230], "with_15pct_contingency_per_person_twd": [9355, 12558], "car2_origin_variants": {"yunchia": {"group_total_twd": [32540, 43680], "per_person_total_twd": [8135, 10920]}, "tainan": {"group_total_twd": [32160, 43110], "per_person_total_twd": [8040, 10778]}, "kaohsiung": {"group_total_twd": [31730, 42620], "per_person_total_twd": [7932, 10655]}}}, {"combo_id": "4p-2car__undersea_tunnel__flagship_seaview", "party_car": "4p-2car", "party_size": 4, "cars": 2, "aquarium_zone": "undersea_tunnel", "stay_tier": "flagship_seaview", "components_total_twd": {"aquarium": 13520, "stay": [13000, 25000], "transport": [2840, 3760], "dining": [6680, 13400]}, "group_total_twd": [36040, 55680], "per_person_total_twd": [9010, 13920], "with_10pct_contingency_group_twd": [39640, 61250], "with_10pct_contingency_per_person_twd": [9910, 15312], "with_15pct_contingency_group_twd": [41450, 64030], "with_15pct_contingency_per_person_twd": [10362, 16008], "car2_origin_variants": {"yunchia": {"group_total_twd": [36040, 55680], "per_person_total_twd": [9010, 13920]}, "tainan": {"group_total_twd": [35660, 55110], "per_person_total_twd": [8915, 13778]}, "kaohsiung": {"group_total_twd": [35230, 54620], "per_person_total_twd": [8808, 13655]}}}];
 
+      var VENUE_MAPS = {
+        huwei: '雲林縣虎尾鎮',
+        chiayi_xishichang: '嘉義市西區國華街 245 號 嘉義西市場大樓停車場',
+        chiayi_wenhua6: '嘉義市西區國華街 60 號 嘉義市文化公園停車場',
+        dongshan_sa: '國道三號東山服務區',
+        coffee_lang: '珈琲朗 屏東縣枋山鄉',
+        yemen: '椰們海景餐廳 屏東縣枋寮鄉',
+        fuangong: '車城福安宮 屏東縣車城鄉',
+        guishan: '車城龜山步道 屏東縣車城鄉',
+        seaview_museum: '看海美術館 屏東縣車城鄉海口路1-12號',
+        nmmba: '國立海洋生物博物館 屏東縣車城鄉後灣村後灣路2號',
+        hengchun_parking: '屏東縣恆春鎮城南里文化路33號對面 恆春立體停車場',
+        hengchun_ximen: '屏東縣恆春鎮城西里復興路112巷9號對面 俥亭停車恆春西門',
+        hengchun_lunch: '屏東縣恆春鎮 恆春老街',
+        hengchun_farmers: '恆春鎮農會 屏東縣恆春鎮恆南路168號',
+        pt_1936: '屏菸1936文化基地 屏東縣屏東市菸廠路1號',
+        pt_victory: '勝利星村創意生活園區 屏東縣屏東市',
+        guanmiao_sa: '國道三號關廟服務區北站',
+        chiayi_minzhu: '民主火雞肉飯 嘉義市東區民族路149號',
+        huwei_picnic: '野餐，日。虎尾店 雲林縣虎尾鎮',
+        huwei_lebaozi: '樂包子 雲林縣虎尾鎮林森路二段25號'
+      };
+
+      var STAY_META = {
+        'fahaus': { short: '後灣發宅 FaHaus', hub: 'houwan', mapQuery: '屏東縣車城鄉後灣路161號 後灣發宅 FaHaus', checkin: '15:00 入住', checkout: '11:00 退房', note: '距海生館 3–5 分，上午 11:10 可先順路寄放行李；202/302 為海景房（避 101）。' },
+        'onehome': { short: '一宅 OneHome', hub: 'houwan', mapQuery: '屏東縣車城鄉後灣村後灣路58號 一宅 OneHome', checkin: '15:00–17:00 入住', checkout: '11:00 退房', note: '距海生館 3–5 分，11:10 可先放行李；⚠️ 櫃檯僅至 17:00，請準時進房。' },
+        'zhuzai': { short: '住在 ZHUZAI', hub: 'houwan', mapQuery: '屏東縣車城鄉後灣村後灣路169號 住在 ZHUZAI', checkin: '15:00–17:00 入住', checkout: '10:30–11:00 退房', note: '18+ 極致靜謐（21:00 靜音）；⚠️ 櫃檯僅至 17:00，建議 11:10 先放行李。' },
+        'hooope-inn': { short: '後面有灣 Hooope Inn', hub: 'houwan', mapQuery: '屏東縣車城鄉後灣路34號 後面有灣 Hooope Inn', checkin: '17:00 起入住', checkout: '14:00 晚退房', note: '17:00 才開放入住，11:00–13:00 可續逛海生館或恆春慢食喝茶；搭方案 B 建議改 11:00 退房。' },
+        'wandering-walls': { short: '灣臥 Wandering Walls', hub: 'tougou', mapQuery: '屏東縣恆春鎮頭溝里崁頭路270號 灣臥 The Wandering Walls', checkin: '15:00 入住（17:30 前入園）', checkout: '11:00 退房', note: '⚠️ 最後 1.5 km 無路燈窄路，務必 17:30 日落前一次開入，勿天黑外出兩趟！' },
+        'casa-ostia': { short: '聽著海聲迷路旅居', hub: 'wanlitong', mapQuery: '屏東縣恆春鎮山海里萬里路18-3號 聽著海聲迷路旅居 Casa Ostia', checkin: '15:00–18:00 入住', checkout: '11:30 退房', note: '位於萬里桐海堤，緊鄰海龜咖啡（選 2F/3F 橄欖樹灣；無電梯、尾款現金）。' },
+        'hayata-lagom': { short: '泊思．紅柴居', hub: 'hongchai', mapQuery: '屏東縣恆春鎮山海里紅柴路3號之6 泊思紅柴居 HOTEL HAYATA LAGOM', checkin: '15:00 起入住', checkout: '12:00 退房', note: '位於紅柴坑，有電梯與 8 格門口車位；務必指名 2F/3F「深海區」海景房。' },
+        'bay-forest': { short: '墾丁海灣森林精品民宿', hub: 'baisha', mapQuery: '屏東縣恆春鎮水泉里樹林路1-5號 墾丁海灣森林精品民宿', checkin: '15:00 起入住', checkout: '12:00 退房', note: '位於白砂灣，主棟有電梯＋大型平車＋EV 充電；與森食堂（嵐翎白砂）車程僅約 4 分最順路！' }
+      };
+
+      var DINNER_META = {
+        'hootriptown': { short: '虎炊稻 2.0', hub: 'hengchun', mapQuery: '屏東縣恆春鎮恆公路 970 巷 43 號 虎炊稻', parking: '停恆春西門俥亭走 2 分，全室內空調避風（僅現金／轉帳）' },
+        'kitchen_swell': { short: '波波廚房 Kitchen Swell', hub: 'hengchun', mapQuery: '屏東縣恆春鎮光明路 88 號 波波廚房', parking: '停恆春立體停車場／農會走 5 分；僅限 inline 30 天內預訂（週四休）' },
+        'sen_kitchen': { short: '森食堂（嵐翎白砂）', hub: 'baisha', mapQuery: '屏東縣恆春鎮水泉里下泉路 5-68 號 嵐翎白砂 森食堂', parking: '莊園附大型免費停車場，抗強風 5 星（週四休；電話 08-886-6759）' },
+        'youshi': { short: '友時愛碧珠', hub: 'hengchun', mapQuery: '屏東縣恆春鎮城西里西門路 109 巷 27 號 友時愛碧珠', parking: '停西門俥亭走 3–5 分；僅 inline 預約＋匯款低消（週四五休＋25 日查不定休）' },
+        'piccolo_polpo': { short: '迷路小章魚（南灣）', hub: 'nanwan', mapQuery: '屏東縣恆春鎮南灣里南灣路 60 號 迷路小章魚餐酒館', parking: '停南灣／香格場走 1 分；推薦訂 18:00 室內靠窗席賞日落餘暉（週三休）' },
+        'haizhenzhu_fatcat': { short: '海珍珠／肥貓南洋', hub: 'hengchun', mapQuery: '屏東縣恆春鎮新興路 13 號 海珍珠海鮮恆春旗艦店', parking: '鎮內室內寬敞好停車（海珍珠無固定休，現金為主；備選肥貓週四休）' }
+      };
+
+      var TEA_META = {
+        'jyojyo': { short: '敍々茶空間', hub: 'hengchun', mapQuery: '屏東縣恆春鎮南門路 58 號 敍々茶空間', tip: '南門咕咾石老屋全室內避風（12:30–18:00，週四休）' },
+        'makushima': { short: '蒔嶼 Café', hub: 'hengchun', mapQuery: '屏東縣恆春鎮文化路 37 號 蒔嶼 Café', tip: '正對恆春公有立體停車場，無固定公休（僅現金，入內須穿襪子）' },
+        'seaturtle_octsun': { short: '海龜／Oct.Sun', hub: 'wanlitong', mapQuery: '屏東縣恆春鎮山海里萬里路 18-3 號 海龜咖啡', tip: '萬里桐看海喝咖啡（Oct.Sun 週三休；海龜現場候位）' },
+        'shannan_fatchun_eslite': { short: '山男玻璃屋／誠品', hub: 'hongchai', mapQuery: '屏東縣恆春鎮紅柴路 2-9 號 山男咖啡', tip: '強風 ≥8 級全室內首選（紅柴路玻璃屋看海夕陽；或恆春文化中心誠品週一休）' }
+      };
+
+      var HENGCHUN_HUBS = {
+        houwan:    { x: 184, y: 86,  label: '後灣＆海生館', sub: 'Night 1 夜宿 · 4 家後灣民宿', anchor: 'end',   dx: -15, dy: -4 },
+        tougou:    { x: 358, y: 82,  label: '頭溝高地',     sub: '灣臥（1.5km 無燈窄路）',      anchor: 'start', dx: 15,  dy: -4 },
+        wanlitong: { x: 162, y: 168, label: '萬里桐',       sub: '海龜／Oct.Sun／聽著海聲',     anchor: 'end',   dx: -13, dy: 4 },
+        hongchai:  { x: 164, y: 236, label: '紅柴坑',       sub: '泊思紅柴居 / 山男玻璃屋',     anchor: 'end',   dx: -15, dy: 4 },
+        hengchun:  { x: 326, y: 196, label: '恆春鎮中心',   sub: '午餐・誠品・鎮內茶屋與晚餐',   anchor: 'start', dx: 15,  dy: -2 },
+        baisha:    { x: 202, y: 306, label: '白砂灣',       sub: '海灣森林 / 森食堂（嵐翎）',   anchor: 'end',   dx: -15, dy: -4 },
+        nanwan:    { x: 372, y: 304, label: '南灣海岸',     sub: '迷路小章魚（18:00 靠窗）',    anchor: 'start', dx: 15,  dy: 4 }
+      };
+
+      var HUB_DRIVE_MIN = {
+        houwan:    { houwan: 4,  tougou: 22, wanlitong: 20, hongchai: 22, hengchun: 18, baisha: 35, nanwan: 25 },
+        tougou:    { houwan: 22, tougou: 4,  wanlitong: 22, hongchai: 20, hengchun: 17, baisha: 31, nanwan: 27 },
+        wanlitong: { houwan: 20, tougou: 22, wanlitong: 3,  hongchai: 6,  hengchun: 20, baisha: 15, nanwan: 20 },
+        hongchai:  { houwan: 22, tougou: 20, wanlitong: 6,  hongchai: 3,  hengchun: 12, baisha: 11, nanwan: 17 },
+        hengchun:  { houwan: 18, tougou: 17, wanlitong: 20, hongchai: 12, hengchun: 4,  baisha: 20, nanwan: 12 },
+        baisha:    { houwan: 35, tougou: 31, wanlitong: 15, hongchai: 11, hengchun: 20, baisha: 4,  nanwan: 14 },
+        nanwan:    { houwan: 25, tougou: 27, wanlitong: 20, hongchai: 17, hengchun: 12, baisha: 14, nanwan: 4 }
+      };
+
+      function getHubDrive(h1, h2) {
+        if (!h1 || !h2) return 15;
+        if (HUB_DRIVE_MIN[h1] && typeof HUB_DRIVE_MIN[h1][h2] === 'number') {
+          return HUB_DRIVE_MIN[h1][h2];
+        }
+        return 18;
+      }
+
+      function buildGmapsSearchUrl(query) {
+        return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query || '屏東海生館');
+      }
+
+      function buildGmapsDirUrl(origin, dest, waypoints) {
+        var url = 'https://www.google.com/maps/dir/?api=1&origin=' + encodeURIComponent(origin) + '&destination=' + encodeURIComponent(dest);
+        if (Array.isArray(waypoints) && waypoints.length) {
+          url += '&waypoints=' + encodeURIComponent(waypoints.join('|'));
+        }
+        return url;
+      }
+
+      function formatDurationZh(mins) {
+        var m = Math.max(0, Math.round(Number(mins) || 0));
+        var h = Math.floor(m / 60);
+        var r = m % 60;
+        if (h === 0) return r + ' 分';
+        if (r === 0) return h + ' 小時';
+        return h + ' 時 ' + r + ' 分';
+      }
+
       var VOTERS = ['voter1', 'voter2', 'voter3', 'voter4'];
       var DEFAULT_NAMES = {
         voter1: '🚗 主駕虎尾',
@@ -4157,6 +4919,16 @@
         windowFilter: 'recommended',
         stayFilterMode: 'all',
         compareStayFilter: 'all',
+        mapView: 'macro',
+        mapDayFilter: 'all',
+        selectedMapNode: '',
+        timelineDayFilter: 'all',
+        preview: {
+          stay: '',
+          d2_dinner: '',
+          d2_tea: '',
+          d3_return: ''
+        },
         qrOpen: false,
         invitedVoter: '',
         nicknames: Object.assign({}, DEFAULT_NAMES),
@@ -4657,6 +5429,15 @@
               if (VOTERS.indexOf(parsed.activeVoter) !== -1) state.activeVoter = parsed.activeVoter;
               if (parsed.windowFilter && ['recommended', 'all', 'weekday', 'weekend'].indexOf(parsed.windowFilter) !== -1) state.windowFilter = parsed.windowFilter;
               if (parsed.stayFilterMode === 'tier' || parsed.stayFilterMode === 'all') state.stayFilterMode = parsed.stayFilterMode;
+              if (parsed.mapView === 'macro' || parsed.mapView === 'hengchun') state.mapView = parsed.mapView;
+              if (['all', 'd1', 'd2', 'd3'].indexOf(parsed.timelineDayFilter) !== -1) state.timelineDayFilter = parsed.timelineDayFilter;
+              if (parsed.preview && typeof parsed.preview === 'object') {
+                ['stay', 'd2_dinner', 'd2_tea', 'd3_return'].forEach(function (pk) {
+                  if (parsed.preview[pk] && isValidChoice(pk, parsed.preview[pk])) {
+                    state.preview[pk] = parsed.preview[pk];
+                  }
+                });
+              }
               if (parsed.nicknames && typeof parsed.nicknames === 'object') {
                 VOTERS.forEach(function (v) {
                   if (typeof parsed.nicknames[v] === 'string' && parsed.nicknames[v].trim()) {
@@ -4737,6 +5518,24 @@
         try {
           safeStorage.set(STORAGE_KEY, JSON.stringify(state));
         } catch (e) {}
+      }
+
+      function getEffectiveTripSelections(winObj) {
+        var activeVotes = state.votes[state.activeVoter] || {};
+        var v1Votes = state.votes.voter1 || {};
+        var d2Day = winObj && winObj.d2Day ? winObj.d2Day : '';
+        var defaultDinner = d2Day === 'wed' ? 'hootriptown' : 'piccolo_polpo';
+        var defaultTea = d2Day === 'thu' ? 'makushima' : 'jyojyo';
+        var stayId = state.preview.stay || activeVotes.stay || v1Votes.stay || 'fahaus';
+        var dinnerId = state.preview.d2_dinner || activeVotes.d2_dinner || v1Votes.d2_dinner || defaultDinner;
+        var teaId = state.preview.d2_tea || activeVotes.d2_tea || v1Votes.d2_tea || defaultTea;
+        var retId = state.preview.d3_return || activeVotes.d3_return || v1Votes.d3_return || 'route_b_chiayi';
+        return {
+          stay: isValidChoice('stay', stayId) ? stayId : 'fahaus',
+          d2_dinner: isValidChoice('d2_dinner', dinnerId) ? dinnerId : defaultDinner,
+          d2_tea: isValidChoice('d2_tea', teaId) ? teaId : defaultTea,
+          d3_return: isValidChoice('d3_return', retId) ? retId : 'route_b_chiayi'
+        };
       }
 
       function getActiveVotersList() {
@@ -4895,16 +5694,13 @@
         if (!listEl || !window.KentingTools || typeof window.KentingTools.getChecklistItems !== 'function') return;
         var cfg = state.calcConfig;
         var winObj = WINDOWS_DATA.find(function (w) { return w.id === cfg.window; }) || WINDOWS_DATA[0];
-        var activeVotes = state.votes[state.activeVoter] || {};
-        var stayId = activeVotes.stay || state.votes.voter1.stay || '';
-        var dinnerId = activeVotes.d2_dinner || state.votes.voter1.d2_dinner || '';
-        var teaId = activeVotes.d2_tea || state.votes.voter1.d2_tea || '';
+        var sel = getEffectiveTripSelections(winObj);
         var items = window.KentingTools.getChecklistItems({
           partyCar: cfg.partyCar,
           zone: cfg.zone,
-          stay: stayId,
-          d2Dinner: dinnerId,
-          d2Tea: teaId,
+          stay: sel.stay,
+          d2Dinner: sel.d2_dinner,
+          d2Tea: sel.d2_tea,
           winObj: winObj
         });
         var doneCount = 0;
@@ -4923,6 +5719,636 @@
         if (progEl) progEl.textContent = doneCount + '/' + items.length + ' 已準備';
       }
 
+      function computeRouteMetrics(winObj, cfg, sel) {
+        var isEarly = cfg.zone === 'undersea_tunnel' || cfg.zone === 'beluga';
+        var d1Day = winObj && winObj.d1Day ? winObj.d1Day : '';
+        var d2Day = winObj && winObj.d2Day ? winObj.d2Day : '';
+        var d3Day = winObj && winObj.d3Day ? winObj.d3Day : '';
+
+        var stayObj = VERIFIED_STAYS.find(function (s) { return s.id === sel.stay; }) || VERIFIED_STAYS[0];
+        var stayMeta = STAY_META[sel.stay] || STAY_META.fahaus;
+        var dinnerObj = DINNER_OPTIONS.find(function (d) { return d.id === sel.d2_dinner; }) || DINNER_OPTIONS[4];
+        var dinnerMeta = DINNER_META[sel.d2_dinner] || DINNER_META.piccolo_polpo;
+        var teaObj = TEA_OPTIONS.find(function (t) { return t.id === sel.d2_tea; }) || TEA_OPTIONS[0];
+        var teaMeta = TEA_META[sel.d2_tea] || TEA_META.jyojyo;
+        var isRouteA = sel.d3_return === 'route_a_pingtung';
+
+        var isHouwanEarly = sel.stay === 'fahaus' || sel.stay === 'onehome' || sel.stay === 'zhuzai';
+        var isHouwanAny = isHouwanEarly || sel.stay === 'hooope-inn';
+        var isHooope = sel.stay === 'hooope-inn';
+        var isWandering = sel.stay === 'wandering-walls';
+        var isPiccolo = sel.d2_dinner === 'piccolo_polpo';
+
+        // Day 1 driving minutes
+        var legHuweiChiayi = 40;
+        var legChiayiDongshan = 38;
+        var legDongshanLunch = isEarly ? 125 : 95;
+        var legLunchGuishan = isEarly ? 0 : 35;
+        var legGuishanNmmba = isEarly ? 0 : 4;
+        var d1Mins = legHuweiChiayi + legChiayiDongshan + legDongshanLunch + legLunchGuishan + legGuishanNmmba;
+
+        // Day 2 driving minutes (Hengchun peninsula loop)
+        var d2DropLuggageMin = isHouwanEarly ? 4 : 0;
+        var d2ToLunchMin = getHubDrive('houwan', 'hengchun'); // 18
+        var d2ToTeaMin = getHubDrive('hengchun', teaMeta.hub);
+        var d2ToStayMin = getHubDrive(teaMeta.hub, stayMeta.hub);
+        var d2ToDinnerMin = isWandering ? 0 : getHubDrive(stayMeta.hub, dinnerMeta.hub);
+        var d2BackStayMin = isWandering ? 0 : getHubDrive(dinnerMeta.hub, stayMeta.hub);
+        var d2Mins = d2DropLuggageMin + d2ToLunchMin + d2ToTeaMin + d2ToStayMin + d2ToDinnerMin + d2BackStayMin;
+
+        // Day 3 driving minutes
+        var d3StayToGuanmiao = isRouteA
+          ? (85 + 40) // via Pingtung 1936/Victory Star Village
+          : (stayMeta.hub === 'baisha' ? 120 : (stayMeta.hub === 'tougou' ? 114 : 110));
+        var d3GuanmiaoChiayi = 60;
+        var d3ChiayiHuwei = 40;
+        var d3Mins = d3StayToGuanmiao + d3GuanmiaoChiayi + d3ChiayiHuwei;
+
+        var totalMins = d1Mins + d2Mins + d3Mins;
+        var approxKm = isRouteA ? 535 : (500 + Math.round(d2Mins * 0.45));
+
+        // Closure checks
+        var d2DinnerClosed = Boolean(d2Day && dinnerObj.closedWeekdays.indexOf(d2Day) !== -1);
+        var d2TeaClosed = Boolean(d2Day && teaObj.closedWeekdays.indexOf(d2Day) !== -1);
+        var d2OctSunClosed = Boolean(d2Day === 'wed' && sel.d2_tea === 'seaturtle_octsun');
+
+        // Smoothness verdict for Day 2 + Day 3 checkout
+        var verdictType = 'is-sage';
+        var verdictHtml = '';
+        if (d2DinnerClosed || d2TeaClosed) {
+          verdictType = 'is-danger';
+          var closedNames = [];
+          if (d2DinnerClosed) closedNames.push('晚餐「' + escapeHtml(dinnerMeta.short) + '」');
+          if (d2TeaClosed) closedNames.push('茶屋「' + escapeHtml(teaMeta.short) + '」');
+          verdictHtml = '<strong>❌ 公休衝突提醒（' + escapeHtml(winObj.d2Date || 'Day 2') + ' ' + escapeHtml(WEEKDAY_ZH[d2Day] || '') + '）：</strong>' +
+            closedNames.join('與') + '當日固定公休！請換成營業中店家或切換出發梯次。';
+        } else if (isHooope && !isRouteA) {
+          verdictType = 'is-danger';
+          verdictHtml = '<strong>⛔ 晚退房 × 方案 B 衝突：</strong>「後面有灣」14:00 退房若走嘉義錯峰午餐，抵嘉義已 17:30–18:00 且天黑回虎尾。建議改 11:00 退房或改走恆春早午餐。';
+        } else if (isWandering) {
+          verdictType = 'is-amber';
+          verdictHtml = '<strong>🌙 灣臥 17:30 前入園動線（Day 2 開車約 ' + d2Mins + ' 分）：</strong>最後 1.5 km 無路燈窄路，務必於 17:30 日落前一次開入不再外出；晚餐建議訂館內或 16:00 先用早晚餐。';
+        } else if (isHouwanAny && isPiccolo) {
+          verdictType = 'is-amber';
+          verdictHtml = '<strong>🚗 後灣 ↔ 南灣夜風車程提醒（Day 2 合計約 ' + d2Mins + ' 分）：</strong>晚餐往返迷路小章魚單趟約 25 分（來回約 50 分）；若想縮短夜間駕駛，改選恆春鎮內晚餐（虎炊稻／波波／友時）可省約 15–20 分。';
+        } else if (sel.stay === 'bay-forest' && sel.d2_dinner === 'sen_kitchen') {
+          verdictType = 'is-sage';
+          verdictHtml = '<strong>✨ 順路黃金搭配（海灣森林 ↔ 森食堂）：</strong>同位於白砂灣／嵐翎生活圈，晚餐往返僅約 4 分鐘免夜駕！Day 2 全日半島車程約 ' + d2Mins + ' 分，輕鬆好開。';
+        } else if (stayMeta.hub === dinnerMeta.hub || (stayMeta.hub === 'houwan' && dinnerMeta.hub === 'hengchun')) {
+          verdictType = 'is-sage';
+          verdictHtml = '<strong>✨ 路線相當順暢（Day 2 半島圈約 ' + d2Mins + ' 分）：</strong>從「' + escapeHtml(stayMeta.short) + '」往返「' + escapeHtml(dinnerMeta.short) + '」車程單趟僅約 ' + getHubDrive(stayMeta.hub, dinnerMeta.hub) + ' 分，不走回頭路。';
+        } else {
+          verdictType = 'is-sage';
+          verdictHtml = '<strong>🟢 半島動線順暢（Day 2 合計約 ' + d2Mins + ' 分）：</strong>由後灣出發經恆春鎮中心順遊茶屋，下午入住「' + escapeHtml(stayMeta.short) + '」，傍晚往返「' + escapeHtml(dinnerMeta.short) + '」單趟約 ' + getHubDrive(stayMeta.hub, dinnerMeta.hub) + ' 分。';
+        }
+
+        // Google Maps multi-stop links
+        var d1LunchPlace = (d1Day === 'tue' || d1Day === 'wed') ? VENUE_MAPS.yemen : VENUE_MAPS.coffee_lang;
+        var d1StopPlace = (d1Day === 'tue') ? VENUE_MAPS.guishan : VENUE_MAPS.guishan;
+        var gmapsD1 = isEarly
+          ? buildGmapsDirUrl(VENUE_MAPS.huwei, VENUE_MAPS.nmmba, [VENUE_MAPS.chiayi_xishichang, VENUE_MAPS.dongshan_sa])
+          : buildGmapsDirUrl(VENUE_MAPS.huwei, VENUE_MAPS.nmmba, [VENUE_MAPS.chiayi_xishichang, VENUE_MAPS.dongshan_sa, d1LunchPlace, d1StopPlace]);
+
+        var d2Waypoints = [VENUE_MAPS.hengchun_parking, teaMeta.mapQuery];
+        if (!isWandering) {
+          d2Waypoints.push(stayMeta.mapQuery);
+          d2Waypoints.push(dinnerMeta.mapQuery);
+        }
+        var gmapsD2 = buildGmapsDirUrl(VENUE_MAPS.nmmba, stayMeta.mapQuery, d2Waypoints);
+
+        var d3Waypoints = isRouteA
+          ? (d3Day === 'mon'
+              ? [VENUE_MAPS.pt_victory, VENUE_MAPS.guanmiao_sa, VENUE_MAPS.chiayi_xishichang]
+              : [VENUE_MAPS.pt_1936, VENUE_MAPS.pt_victory, VENUE_MAPS.guanmiao_sa, VENUE_MAPS.chiayi_xishichang])
+          : [VENUE_MAPS.guanmiao_sa, VENUE_MAPS.chiayi_xishichang, VENUE_MAPS.chiayi_minzhu];
+        var gmapsD3 = buildGmapsDirUrl(stayMeta.mapQuery, VENUE_MAPS.huwei, d3Waypoints);
+
+        return {
+          isEarly: isEarly,
+          d1Day: d1Day,
+          d2Day: d2Day,
+          d3Day: d3Day,
+          stayObj: stayObj,
+          stayMeta: stayMeta,
+          dinnerObj: dinnerObj,
+          dinnerMeta: dinnerMeta,
+          teaObj: teaObj,
+          teaMeta: teaMeta,
+          isRouteA: isRouteA,
+          isHouwanEarly: isHouwanEarly,
+          isHouwanAny: isHouwanAny,
+          isHooope: isHooope,
+          isWandering: isWandering,
+          isPiccolo: isPiccolo,
+          d1Mins: d1Mins,
+          d2Mins: d2Mins,
+          d3Mins: d3Mins,
+          totalMins: totalMins,
+          approxKm: approxKm,
+          d2DropLuggageMin: d2DropLuggageMin,
+          d2ToLunchMin: d2ToLunchMin,
+          d2ToTeaMin: d2ToTeaMin,
+          d2ToStayMin: d2ToStayMin,
+          d2ToDinnerMin: d2ToDinnerMin,
+          d2BackStayMin: d2BackStayMin,
+          d3StayToGuanmiao: d3StayToGuanmiao,
+          d2DinnerClosed: d2DinnerClosed,
+          d2TeaClosed: d2TeaClosed,
+          d2OctSunClosed: d2OctSunClosed,
+          verdictType: verdictType,
+          verdictHtml: verdictHtml,
+          gmapsD1: gmapsD1,
+          gmapsD2: gmapsD2,
+          gmapsD3: gmapsD3
+        };
+      }
+
+      function renderRouteMap(winObj, cfg, sel, route) {
+        var subEl = document.getElementById('route-map-subtitle');
+        var svgWrap = document.getElementById('route-svg-wrap');
+        var verdictEl = document.getElementById('route-verdict-wrap');
+        var inspectorEl = document.getElementById('route-inspector');
+        var gmapsBarEl = document.getElementById('route-gmaps-bar');
+        var dayFilterRow = document.getElementById('route-day-filter-row');
+        if (!svgWrap) return;
+
+        var isHengchunView = state.mapView === 'hengchun';
+        document.querySelectorAll('[data-map-view]').forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-map-view') === state.mapView);
+        });
+        document.querySelectorAll('[data-map-day]').forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-map-day') === state.mapDayFilter);
+        });
+        if (dayFilterRow) dayFilterRow.classList.toggle('is-hidden', isHengchunView);
+
+        if (subEl) {
+          subEl.textContent = isHengchunView
+            ? ('Day 2 恆春半島微地圖｜海生館 → 恆春午餐 → ' + route.teaMeta.short + ' → ' + route.stayMeta.short + ' → ' + (route.isWandering ? '17:30 前入園' : route.dinnerMeta.short) + '（點站點可看詳細）')
+            : ('全程約 ' + formatDurationZh(route.totalMins) + '（~' + route.approxKm + ' km）｜虎尾 ⇄ 嘉義會合 ⇄ 屏東海生館｜點擊圖上站點可看車程與一鍵導航');
+        }
+
+        if (verdictEl) {
+          verdictEl.className = 'map-verdict-banner ' + route.verdictType;
+          verdictEl.innerHTML = route.verdictHtml;
+        }
+
+        var nodeCatalog = {};
+
+        function makePinSvg(id, x, y, r, fill, title, subtitle, opts) {
+          var o = opts || {};
+          var isSel = state.selectedMapNode === id;
+          var anchor = o.anchor || 'start';
+          var dx = typeof o.dx === 'number' ? o.dx : (anchor === 'end' ? -(r + 8) : (r + 8));
+          var dy = typeof o.dy === 'number' ? o.dy : 4;
+          var opacity = typeof o.opacity === 'number' ? o.opacity : 1;
+          var badgeNum = o.badgeNum ? ('<text x="' + x + '" y="' + (y + 3.5) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">' + escapeHtml(o.badgeNum) + '</text>') : '';
+          var haloOpacity = isSel ? '0.42' : '0';
+          var labelX = x + dx;
+          var labelY = y + dy;
+          var subHtml = subtitle
+            ? '<text x="' + labelX + '" y="' + (labelY + 14) + '" text-anchor="' + anchor + '" font-size="11" font-weight="600" fill="#52646E" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round">' + escapeHtml(subtitle) + '</text>'
+            : '';
+
+          return '<g class="map-node' + (isSel ? ' is-selected' : '') + '" data-map-node="' + escapeHtml(id) + '" tabindex="0" role="button" aria-label="' + escapeHtml(title + (subtitle ? ' ' + subtitle : '')) + '" opacity="' + opacity + '">' +
+            '<circle cx="' + x + '" cy="' + y + '" r="' + (r + 9) + '" fill="transparent" />' +
+            '<circle class="node-halo" cx="' + x + '" cy="' + y + '" r="' + (r + 7) + '" fill="' + fill + '" opacity="' + haloOpacity + '" />' +
+            '<circle class="node-ring-focus" cx="' + x + '" cy="' + y + '" r="' + (r + 5) + '" fill="none" stroke="' + fill + '" stroke-width="2" opacity="' + (isSel ? '1' : '0') + '" />' +
+            '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + fill + '" stroke="#FFFFFF" stroke-width="2.5" />' +
+            badgeNum +
+            '<text x="' + labelX + '" y="' + labelY + '" text-anchor="' + anchor + '" font-size="13" font-weight="800" fill="#17262E" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">' + escapeHtml(title) + '</text>' +
+            subHtml +
+          '</g>';
+        }
+
+        function makeLegPillSvg(x, y, text, colorBg, colorStroke, colorText, opacity) {
+          var w = Math.max(48, text.length * 10.5 + 14);
+          return '<g opacity="' + (typeof opacity === 'number' ? opacity : 1) + '">' +
+            '<rect x="' + (x - w / 2) + '" y="' + (y - 11) + '" width="' + w + '" height="22" rx="11" fill="' + (colorBg || '#FFFFFF') + '" stroke="' + (colorStroke || '#9CC0C9') + '" stroke-width="1.3" />' +
+            '<text x="' + x + '" y="' + (y + 4) + '" text-anchor="middle" font-size="11" font-weight="800" fill="' + (colorText || '#0F4C5C') + '">' + escapeHtml(text) + '</text>' +
+          '</g>';
+        }
+
+        if (!isHengchunView) {
+          // MACRO VIEW: Taiwan Southwest Corridor
+          var d1Op = (state.mapDayFilter === 'all' || state.mapDayFilter === 'd1') ? 1 : 0.18;
+          var d2Op = (state.mapDayFilter === 'all' || state.mapDayFilter === 'd2') ? 1 : 0.22;
+          var d3Op = (state.mapDayFilter === 'all' || state.mapDayFilter === 'd3') ? 1 : 0.18;
+          var routeAOp = route.isRouteA ? d3Op : Math.min(d3Op, 0.24);
+          var routeBOp = !route.isRouteA ? d3Op : Math.min(d3Op, 0.24);
+
+          var lunchLabel = route.isEarly
+            ? '直奔海生館（略過熱食）'
+            : ((route.d1Day === 'tue' || route.d1Day === 'wed') ? '枋寮椰們看海午餐' : '枋山珈琲朗看海午餐');
+          var lunchQuery = (route.d1Day === 'tue' || route.d1Day === 'wed') ? VENUE_MAPS.yemen : VENUE_MAPS.coffee_lang;
+          var lunchSub = route.isEarly ? '12:30 報到需直奔' : ((route.d1Day === 'tue' || route.d1Day === 'wed') ? '珈琲朗休・改椰們' : '室內吹冷氣看海');
+
+          nodeCatalog = {
+            huwei: {
+              badge: 'Day 1 起點 ⇄ Day 3 終點',
+              title: '🚗 雲林虎尾（主駕出發／返抵）',
+              meta: (route.isEarly ? '06:00 早發' : '07:45 從容出發') + ' → Day 3 返虎尾順取「野餐，日。」' + (route.d3Day === 'fri' ? '（週五休改買樂包子）' : '或「樂包子」') + '，天黑前到家。',
+              mapQuery: VENUE_MAPS.huwei
+            },
+            chiayi: {
+              badge: 'Day 1 接人 ⇄ Day 3 送下車',
+              title: '🅿️ 嘉義國華街會合＆錯峰午餐',
+              meta: '停「西市場大樓停車場」（前 15 分免費）或「文化公園停6」（1 分短停）。嚴禁文化路 17-11 號門前臨停！' + (route.isRouteA ? ' Day 3 約 16:30 返抵送下車。' : ' Day 3 約 14:15 抵嘉義吃民主火雞肉飯＋咖啡。'),
+              mapQuery: VENUE_MAPS.chiayi_xishichang
+            },
+            dongshan: {
+              badge: '國道 3 號中繼會合站',
+              title: '☕ 東山服務區（小憩＆4人2車會合）',
+              meta: (route.isEarly ? '約 07:30 買超商簡餐當午餐（12:30 報到無熱食時間）' : '約 09:30 喝咖啡伸展 20 分') + (cfg.partyCar === '4p-2car' ? '；4 人 2 車建議約此會合！' : '。'),
+              mapQuery: VENUE_MAPS.dongshan_sa
+            },
+            fangshan: {
+              badge: route.isEarly ? 'Day 1 早發直奔略過' : 'Day 1 海線看海熱食',
+              title: route.isEarly ? '⏩ 枋山／枋寮沿岸（12:30 報到不停留）' : ('🍽️ ' + lunchLabel),
+              meta: route.isEarly ? '海底隧道／白鯨區 12:30 前雙櫃台報到，由國 3 南州交流道下直奔車城，不進枋山餐廳。' : '過水底寮後吹海景冷氣吃熱食午餐（11:30–13:15），備案為車城福安宮周邊熱食。',
+              mapQuery: lunchQuery
+            },
+            guishan: {
+              badge: route.isEarly ? '12:30 報到專車體驗' : 'Day 1 午後海景散步',
+              title: route.isEarly ? '🌾 龍水社區踏水巡田（13:00 專車）' : '🌿 車城龜山步道（強風改看海美術館）',
+              meta: route.isEarly ? '12:30 雙櫃台報到後 13:00 搭專車體驗拔／醃蘿蔔，務必多帶 1 套換洗衣與涼鞋！' : '登高俯瞰後灣與海生館海岸（距海生館僅 4 分）；若落山風 ≥8 級或週二外改進《看海美術館》。',
+              mapQuery: route.isEarly ? VENUE_MAPS.nmmba : VENUE_MAPS.guishan
+            },
+            nmmba: {
+              badge: 'Night 1 ＋ Day 2 恆春生活圈',
+              title: '🐠 屏東海生館 × ' + route.stayMeta.short,
+              meta: 'Night 1 夜宿「' + (ZONES_DATA.find(function (z) { return z.id === cfg.zone; }) || ZONES_DATA[0]).name + '」（專屬停車 NT$50/次）；Day 2 串聯恆春午餐、' + route.teaMeta.short + '、' + route.stayMeta.short + '與' + route.dinnerMeta.short + '。',
+              mapQuery: VENUE_MAPS.nmmba,
+              zoomHengchun: true
+            },
+            pt_1936: {
+              badge: route.isRouteA ? 'Day 3 方案 A 亮點站' : 'Day 3 方案 A（目前未選）',
+              title: '🏛️ 屏東《屏菸 1936＋勝利星村》',
+              meta: '附室內停車塔 NT$20/hr 抗風好停！⚠️ 注意：週一台電南展館＆屏菸 1936 休館（' + (route.d3Day === 'mon' ? '本梯次 Day 3 遇週一僅可逛勝利星村' : '本梯次 Day 3 營業可看展') + '）。',
+              mapQuery: VENUE_MAPS.pt_1936
+            },
+            guanmiao: {
+              badge: 'Day 3 北返防疲勞中繼',
+              title: '🛑 關廟服務區北站（咖啡伸展 20 分）',
+              meta: '上午過水底寮後於國 3 關廟北站休息補眠 15–20 分（往嘉義僅剩約 60 分），確保單人主駕精神飽滿。',
+              mapQuery: VENUE_MAPS.guanmiao_sa
+            }
+          };
+
+          if (!state.selectedMapNode || !nodeCatalog[state.selectedMapNode]) {
+            state.selectedMapNode = 'nmmba';
+          }
+
+          var svgHtml =
+            '<svg class="route-svg" viewBox="0 0 560 400" role="img" aria-label="雲林虎尾至屏東海生館與恆春 3 天 2 夜互動路線圖">' +
+              '<defs>' +
+                '<linearGradient id="macroOcean" x1="0" y1="0" x2="1" y2="1">' +
+                  '<stop offset="0%" stop-color="#D9EEF4" />' +
+                  '<stop offset="100%" stop-color="#EEF6F8" />' +
+                '</linearGradient>' +
+                '<marker id="arrowD1" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">' +
+                  '<path d="M 0 1 L 10 5 L 0 9 z" fill="#0F4C5C" />' +
+                '</marker>' +
+                '<marker id="arrowD3" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">' +
+                  '<path d="M 0 1 L 10 5 L 0 9 z" fill="#2E6F5E" />' +
+                '</marker>' +
+              '</defs>' +
+              '<rect width="560" height="400" fill="url(#macroOcean)" />' +
+              '<path d="M210,16 L362,12 L438,62 L416,158 L382,258 L350,352 L292,384 L264,376 L248,342 L212,282 L162,216 L152,140 L180,62 Z" fill="#F5F0E4" stroke="#D2C9B5" stroke-width="2" />' +
+              '<path d="M352,65 C365,120 358,185 338,258" fill="none" stroke="#DFD7C4" stroke-width="2" stroke-dasharray="4 5" />' +
+              '<text x="38" y="34" font-size="11.5" font-weight="700" fill="#52646E">台灣海峽</text>' +
+              '<text x="372" y="138" font-size="11.5" font-weight="700" fill="#8C8370">中央山脈南段</text>' +
+              '<g transform="translate(514, 34)">' +
+                '<circle cx="0" cy="0" r="16" fill="rgba(255,255,255,0.85)" stroke="#B8CCD1" stroke-width="1.2" />' +
+                '<path d="M0,-10 L4,3 L0,0 L-4,3 Z" fill="#0F4C5C" />' +
+                '<text x="0" y="12" text-anchor="middle" font-size="9" font-weight="800" fill="#0F4C5C">N</text>' +
+              '</g>' +
+
+              // Day 2 Hengchun highlight aura
+              '<g opacity="' + d2Op + '">' +
+                '<circle cx="268" cy="354" r="34" fill="rgba(200, 109, 81, 0.14)" stroke="#C86D51" stroke-width="1.5" stroke-dasharray="4 3" />' +
+              '</g>' +
+
+              // Day 1 Southbound path
+              '<g opacity="' + d1Op + '">' +
+                '<path d="M216,48 Q196,80 188,112 Q178,145 180,178 Q182,215 204,250 Q216,278 226,304 Q240,330 258,354" fill="none" stroke="#0F4C5C" stroke-width="4.2" stroke-linecap="round" marker-end="url(#arrowD1)" />' +
+              '</g>' +
+
+              // Day 3 Northbound paths (Route B & Route A)
+              '<g opacity="' + routeBOp + '">' +
+                '<path d="M262,350 Q296,268 322,184 Q282,138 188,112" fill="none" stroke="#2E6F5E" stroke-width="' + (!route.isRouteA ? '4' : '2.2') + '" stroke-dasharray="8 5" stroke-linecap="round" marker-end="url(#arrowD3)" />' +
+              '</g>' +
+              '<g opacity="' + routeAOp + '">' +
+                '<path d="M264,352 Q314,316 324,272 Q334,228 322,184 Q282,138 188,112" fill="none" stroke="#2E6F5E" stroke-width="' + (route.isRouteA ? '4' : '2.2') + '" stroke-dasharray="' + (route.isRouteA ? '8 5' : '4 5') + '" stroke-linecap="round" marker-end="url(#arrowD3)" />' +
+              '</g>' +
+              '<g opacity="' + d3Op + '">' +
+                '<path d="M192,108 Q210,78 218,52" fill="none" stroke="#2E6F5E" stroke-width="3.2" stroke-dasharray="6 4" stroke-linecap="round" />' +
+              '</g>' +
+
+              // Leg pills
+              makeLegPillSvg(156, 80, '約 40 分', '#FFFFFF', '#0F4C5C', '#0F4C5C', d1Op) +
+              makeLegPillSvg(144, 146, '約 38 分', '#FFFFFF', '#0F4C5C', '#0F4C5C', d1Op) +
+              makeLegPillSvg(154, 214, route.isEarly ? '直奔 ~125 分' : '國3 ~95 分', '#FFFFFF', '#0F4C5C', '#0F4C5C', d1Op) +
+              makeLegPillSvg(290, 148, '約 60 分', '#EDF6F2', '#2E6F5E', '#2E6F5E', d3Op) +
+              makeLegPillSvg(350, 226, route.isRouteA ? '看展 ~40 分' : '北返 ~110 分', '#EDF6F2', '#2E6F5E', '#2E6F5E', d3Op) +
+
+              // Nodes
+              makePinSvg('huwei', 216, 48, 9, '#0F4C5C', '虎尾出發／返家', (route.isEarly ? '06:00 早發' : '07:45 出發') + ' · 天黑前到家', { anchor: 'start', dx: 15, dy: 2 }) +
+              makePinSvg('chiayi', 188, 112, 8.5, '#C86D51', '嘉義國華街停車場', '西市場/停6會合 · D3 錯峰午餐', { anchor: 'start', dx: 15, dy: -6 }) +
+              makePinSvg('dongshan', 180, 178, 7.5, '#0F4C5C', '東山服務區', cfg.partyCar === '4p-2car' ? '小憩＆2車會合站' : '咖啡伸展 20 分', { anchor: 'end', dx: -14, dy: 2, opacity: d1Op }) +
+              makePinSvg('fangshan', 204, 250, 7.5, route.isEarly ? '#7A8C94' : '#C86D51', route.isEarly ? '枋山沿岸（直奔略過）' : lunchLabel, lunchSub, { anchor: 'end', dx: -14, dy: 2, opacity: route.isEarly ? Math.min(d1Op, 0.45) : d1Op }) +
+              makePinSvg('guishan', 226, 304, 7.5, '#0F4C5C', route.isEarly ? '龍水踏水巡田' : '龜山步道／看海美術館', route.isEarly ? '13:00 報到體驗' : '距海生館 4 分', { anchor: 'end', dx: -14, dy: 2, opacity: d1Op }) +
+              makePinSvg('nmmba', 258, 354, 11.5, '#0A3844', '🐠 屏東海生館＋恆春圈', 'Day 1 夜宿 · Day 2 慢旅', { anchor: 'start', dx: 18, dy: 2, badgeNum: '★' }) +
+              makePinSvg('pt_1936', 324, 272, 7.5, route.isRouteA ? '#2E6F5E' : '#8A989F', '屏東 屏菸1936/勝利星村', route.isRouteA ? '方案 A 看展點' : '方案 A 支線（未選）', { anchor: 'start', dx: 14, dy: 2, opacity: routeAOp }) +
+              makePinSvg('guanmiao', 322, 184, 7.5, '#2E6F5E', '關廟服務區北站', 'D3 補眠伸展 20 分', { anchor: 'start', dx: 14, dy: 2, opacity: d3Op }) +
+
+              // Legend bar
+              '<g transform="translate(14, 344)">' +
+                '<rect width="176" height="44" rx="10" fill="rgba(255,255,255,0.92)" stroke="#C8DDE2" stroke-width="1" />' +
+                '<line x1="10" y1="15" x2="34" y2="15" stroke="#0F4C5C" stroke-width="3.5" stroke-linecap="round" />' +
+                '<text x="40" y="19" font-size="11" font-weight="700" fill="#17262E">Day 1 南下 (~' + formatDurationZh(route.d1Mins) + ')</text>' +
+                '<line x1="10" y1="31" x2="34" y2="31" stroke="#2E6F5E" stroke-width="3" stroke-dasharray="5 3" stroke-linecap="round" />' +
+                '<text x="40" y="35" font-size="11" font-weight="700" fill="#17262E">Day 3 北返 (~' + formatDurationZh(route.d3Mins) + ')</text>' +
+              '</g>' +
+            '</svg>';
+
+          svgWrap.innerHTML = svgHtml;
+        } else {
+          // HENGCHUN PENINSULA MICRO-MAP VIEW
+          var stayHub = route.stayMeta.hub;
+          var teaHub = route.teaMeta.hub;
+          var dinnerHub = route.dinnerMeta.hub;
+
+          // Build ordered Day 2 sequence of distinct hub transitions
+          var sequenceSteps = [
+            { hub: 'houwan', tag: '① 11:00 海生館離館' + (route.isHouwanEarly ? '＆後灣放行李' : '') },
+            { hub: 'hengchun', tag: '② 11:15 恆春午餐' },
+            { hub: teaHub, tag: '③ 13:15 ' + route.teaMeta.short },
+            { hub: stayHub, tag: '④ ' + (route.isHooope ? '17:00 ' : '15:00 ') + '入住 ' + route.stayMeta.short }
+          ];
+          if (!route.isWandering) {
+            sequenceSteps.push({ hub: dinnerHub, tag: '⑤ ' + (route.isPiccolo ? '18:00 ' : '18:30 ') + route.dinnerMeta.short });
+            sequenceSteps.push({ hub: stayHub, tag: '⑥ 20:30 回民宿好眠' });
+          }
+
+          var rawLegs = [];
+          var legNum = 0;
+          for (var si = 0; si < sequenceSteps.length - 1; si++) {
+            var fromH = sequenceSteps[si].hub;
+            var toH = sequenceSteps[si + 1].hub;
+            if (fromH === toH) continue;
+            legNum++;
+            rawLegs.push({
+              fromH: fromH,
+              toH: toH,
+              legNum: legNum,
+              mins: getHubDrive(fromH, toH),
+              isReturnLeg: (si === sequenceSteps.length - 2 && !route.isWandering)
+            });
+          }
+
+          var edgeGroups = [];
+          var edgeMap = {};
+          for (var li = 0; li < rawLegs.length; li++) {
+            var rl = rawLegs[li];
+            var dirKey = rl.fromH + '->' + rl.toH;
+            if (!edgeMap[dirKey]) {
+              edgeMap[dirKey] = {
+                fromH: rl.fromH,
+                toH: rl.toH,
+                mins: rl.mins,
+                nums: [rl.legNum],
+                isReturnLeg: rl.isReturnLeg
+              };
+              edgeGroups.push(edgeMap[dirKey]);
+            } else {
+              edgeMap[dirKey].nums.push(rl.legNum);
+              if (rl.isReturnLeg) edgeMap[dirKey].isReturnLeg = true;
+            }
+          }
+
+          var legPathsSvg = '';
+          var legPillsSvg = '';
+          var pairCounts = {};
+          var placedPills = [];
+
+          function pushPillCollisionFree(x, y, text, bg, stroke, color) {
+            var w = Math.max(48, text.length * 10.5 + 14);
+            var h = 22;
+            var bestX = Math.max(w / 2 + 8, Math.min(552 - w / 2, x));
+            var cy0 = Math.max(24, Math.min(330, y));
+            var bestY = cy0;
+            var offsets = [0, -28, 28, -56, 56, -84, 84];
+            for (var oi = 0; oi < offsets.length; oi++) {
+              var tryY = Math.max(24, Math.min(330, cy0 + offsets[oi]));
+              var hits = placedPills.some(function (b) {
+                return Math.abs(bestX - b.x) < (w + b.w) / 2 + 6 && Math.abs(tryY - b.y) < h + 5;
+              });
+              if (!hits) {
+                bestY = tryY;
+                break;
+              }
+            }
+            placedPills.push({ x: bestX, y: bestY, w: w, h: h });
+            return makeLegPillSvg(Math.round(bestX), Math.round(bestY), text, bg, stroke, color, 1);
+          }
+
+          for (var ei = 0; ei < edgeGroups.length; ei++) {
+            var eg = edgeGroups[ei];
+            var fromH = eg.fromH;
+            var toH = eg.toH;
+            var p1 = HENGCHUN_HUBS[fromH];
+            var p2 = HENGCHUN_HUBS[toH];
+            var mins = eg.mins;
+            var isReturnLeg = eg.isReturnLeg;
+            var isWarnLeg = mins >= 25;
+            var strokeCol = isWarnLeg ? '#B7791F' : (isReturnLeg ? '#C86D51' : '#0F4C5C');
+
+            var ha = fromH < toH ? fromH : toH;
+            var hb = fromH < toH ? toH : fromH;
+            var pa = HENGCHUN_HUBS[ha];
+            var pb = HENGCHUN_HUBS[hb];
+            var pairKey = ha + '|' + hb;
+            var occ = pairCounts[pairKey] || 0;
+            pairCounts[pairKey] = occ + 1;
+
+            var mx = (p1.x + p2.x) / 2;
+            var my = (p1.y + p2.y) / 2;
+            var dxv = pb.x - pa.x;
+            var dyv = pb.y - pa.y;
+            var len = Math.sqrt(dxv * dxv + dyv * dyv) || 1;
+            var nx = -dyv / len;
+            var ny = dxv / len;
+            var sign = (occ % 2 === 1) ? -1 : 1;
+            var mag = len < 90 ? 28 : 42;
+            var cx = mx + nx * (mag * sign);
+            var cy = my + ny * (mag * sign);
+            var px = (p1.x + 2 * cx + p2.x) / 4;
+            var py = (p1.y + 2 * cy + p2.y) / 4;
+
+            var legLabel = '第' + eg.nums.join('·') + '段 ' + mins + '分';
+            legPathsSvg += '<path d="M' + p1.x + ',' + p1.y + ' Q' + cx.toFixed(1) + ',' + cy.toFixed(1) + ' ' + p2.x + ',' + p2.y + '" fill="none" stroke="' + strokeCol + '" stroke-width="' + (isReturnLeg ? '3' : '3.6') + '"' + (isReturnLeg ? ' stroke-dasharray="7 5"' : '') + ' stroke-linecap="round" marker-end="url(#arrowHC' + (isWarnLeg ? 'Warn' : (isReturnLeg ? 'Ret' : 'Main')) + ')" />';
+            legPillsSvg += pushPillCollisionFree(px, py, legLabel, isWarnLeg ? '#FEF8EC' : '#FFFFFF', strokeCol, strokeCol);
+          }
+          if (!route.isWandering && stayHub === dinnerHub && route.d2ToDinnerMin > 0) {
+            var pStay = HENGCHUN_HUBS[stayHub];
+            var localOffX = stayHub === 'hengchun' ? -52 : 52;
+            var localOffY = stayHub === 'baisha' ? 20 : 28;
+            legPillsSvg += pushPillCollisionFree(pStay.x + localOffX, pStay.y + localOffY, '同區晚餐 ~' + route.d2ToDinnerMin + '分', '#EEF6F2', '#2E6F5E', '#2E6F5E');
+          }
+
+          nodeCatalog = {
+            'hub:houwan': {
+              badge: '車城後灣海岸圈' + (stayHub === 'houwan' ? '（★ 本次入住區）' : ''),
+              title: '🐠 海生館 ＆ 後灣 4 家安靜民宿',
+              meta: '包含發宅、一宅、住在 ZHUZAI、後面有灣；距海生館僅 2–5 分鐘，進恆春鎮內約 18 分、往南灣單趟約 25 分（夜風來回約 50 分）。',
+              mapQuery: stayHub === 'houwan' ? route.stayMeta.mapQuery : VENUE_MAPS.nmmba,
+              compareTab: true
+            },
+            'hub:tougou': {
+              badge: '頭溝山海高地' + (stayHub === 'tougou' ? '（★ 本次入住區）' : ''),
+              title: '⛰️ 頭溝高地・灣臥 Wandering Walls',
+              meta: '距海生館約 20–24 分、距恆春鎮約 17 分。⚠️ 最後 1.5 km 為狹窄無路燈林間道路，務必於 17:30 日落前一次開入不再外出！',
+              mapQuery: STAY_META['wandering-walls'].mapQuery,
+              compareTab: true
+            },
+            'hub:wanlitong': {
+              badge: '西海岸漁村潛點' + (stayHub === 'wanlitong' || teaHub === 'wanlitong' ? '（★ 本次停留區）' : ''),
+              title: '🐢 萬里桐海岸（聽著海聲 / 海龜 / Oct.Sun）',
+              meta: '距海生館約 20 分、距恆春鎮約 20 分。午後喝咖啡看夕陽超美；⚠️ Oct.Sun 每週三公休（Window A 勿選）。',
+              mapQuery: TEA_META.seaturtle_octsun.mapQuery,
+              compareTab: true
+            },
+            'hub:hongchai': {
+              badge: '紅柴坑夕陽海岸' + (stayHub === 'hongchai' || teaHub === 'hongchai' ? '（★ 本次停留區）' : ''),
+              title: '🌅 紅柴坑（泊思紅柴居 / 山男咖啡玻璃屋）',
+              meta: '距恆春鎮約 12 分、距白砂灣約 11 分。山男咖啡全室內玻璃屋與泊思海景房都適合避風賞落日（泊思須指名 2F/3F 深海區）。',
+              mapQuery: stayHub === 'hongchai' ? route.stayMeta.mapQuery : TEA_META.shannan_fatchun_eslite.mapQuery,
+              compareTab: true
+            },
+            'hub:hengchun': {
+              badge: 'Day 2 美食與避風核心',
+              title: '🏯 恆春古城中心（午餐・茶屋・誠品・鎮內晚餐）',
+              meta: '匯集虎炊稻 2.0、波波廚房、友時愛碧珠、海珍珠、恆。好蔬食、敍々茶空間、蒔嶼 Café 與恆春文化中心誠品；建議停「恆春立體停車場」或「西門俥亭」。',
+              mapQuery: VENUE_MAPS.hengchun_parking,
+              compareTab: true
+            },
+            'hub:baisha': {
+              badge: '南端白砂灣靜謐圈' + (stayHub === 'baisha' || dinnerHub === 'baisha' ? '（★ 本次停留區）' : ''),
+              title: '🌲 白砂灣（海灣森林 ＆ 森食堂＠嵐翎白砂）',
+              meta: '距海生館最遠約 35 分，但海灣森林與森食堂兩點僅隔 4 分鐘！大型免費平面車位＋EV 充電，抗強風最省心（森食堂週四休）。',
+              mapQuery: dinnerHub === 'baisha' ? DINNER_META.sen_kitchen.mapQuery : STAY_META['bay-forest'].mapQuery,
+              compareTab: true
+            },
+            'hub:nanwan': {
+              badge: '南灣海景第一排' + (dinnerHub === 'nanwan' ? '（★ 本次晚餐區）' : ''),
+              title: '🐙 南灣海岸（迷路小章魚餐酒館）',
+              meta: '推薦訂 18:00 室內靠窗席賞南灣餘暉！距恆春鎮約 12 分、距後灣約 25 分（來回約 50 分）；⚠️ 每週三固定公休。',
+              mapQuery: DINNER_META.piccolo_polpo.mapQuery,
+              compareTab: true
+            }
+          };
+
+          var defaultHubKey = 'hub:' + stayHub;
+          if (!state.selectedMapNode || !nodeCatalog[state.selectedMapNode]) {
+            state.selectedMapNode = defaultHubKey;
+          }
+
+          var hubsSvg = Object.keys(HENGCHUN_HUBS).map(function (hk) {
+            var h = HENGCHUN_HUBS[hk];
+            var isStay = hk === stayHub;
+            var isDinner = !route.isWandering && hk === dinnerHub;
+            var isTea = hk === teaHub;
+            var isCore = hk === 'houwan' || hk === 'hengchun';
+            var fill = isStay ? '#2E6F5E' : (isDinner ? '#C86D51' : (isTea || isCore ? '#0F4C5C' : '#7A8C94'));
+            var r = (isStay || isDinner || hk === 'houwan' || hk === 'hengchun') ? 11 : 8;
+            var roleTags = [];
+            if (hk === 'houwan') roleTags.push('出發');
+            if (hk === 'hengchun') roleTags.push('午餐');
+            if (isTea) roleTags.push('茶屋');
+            if (isStay) roleTags.push('宿');
+            if (isDinner) roleTags.push('晚餐');
+            var labelTxt = h.label + (roleTags.length ? (' [' + roleTags.join('·') + ']') : '');
+            return makePinSvg('hub:' + hk, h.x, h.y, r, fill, labelTxt, h.sub, {
+              anchor: h.anchor,
+              dx: h.dx,
+              dy: h.dy,
+              opacity: (roleTags.length || isCore) ? 1 : 0.72
+            });
+          }).join('');
+
+          var hcSvg =
+            '<svg class="route-svg" viewBox="0 0 560 400" role="img" aria-label="Day 2 恆春半島生活圈相對位置與車程路線圖">' +
+              '<defs>' +
+                '<linearGradient id="hcSea" x1="0" y1="0" x2="1" y2="1">' +
+                  '<stop offset="0%" stop-color="#D6EDF3" />' +
+                  '<stop offset="100%" stop-color="#EAF5F7" />' +
+                '</linearGradient>' +
+                '<marker id="arrowHCMain" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">' +
+                  '<path d="M 0 1 L 10 5 L 0 9 z" fill="#0F4C5C" />' +
+                '</marker>' +
+                '<marker id="arrowHCRet" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">' +
+                  '<path d="M 0 1 L 10 5 L 0 9 z" fill="#C86D51" />' +
+                '</marker>' +
+                '<marker id="arrowHCWarn" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">' +
+                  '<path d="M 0 1 L 10 5 L 0 9 z" fill="#B7791F" />' +
+                '</marker>' +
+              '</defs>' +
+              '<rect width="560" height="400" fill="url(#hcSea)" />' +
+              '<path d="M188,20 L485,20 L495,342 L436,368 L398,320 L358,312 L322,342 L260,368 L196,336 L170,282 L156,220 L146,162 L174,104 L182,58 Z" fill="#F5F0E4" stroke="#CFC6B2" stroke-width="2" />' +
+              '<text x="58" y="38" font-size="12" font-weight="700" fill="#52646E">台灣海峽（西海岸日落側）</text>' +
+              '<text x="415" y="385" text-anchor="middle" font-size="11.5" font-weight="700" fill="#52646E">南灣 / 巴士海峽</text>' +
+              '<g transform="translate(514, 34)">' +
+                '<circle cx="0" cy="0" r="16" fill="rgba(255,255,255,0.88)" stroke="#B8CCD1" stroke-width="1.2" />' +
+                '<path d="M0,-10 L4,3 L0,0 L-4,3 Z" fill="#0F4C5C" />' +
+                '<text x="0" y="12" text-anchor="middle" font-size="9" font-weight="800" fill="#0F4C5C">N</text>' +
+              '</g>' +
+              legPathsSvg +
+              hubsSvg +
+              legPillsSvg +
+              '<g transform="translate(14, 344)">' +
+                '<rect width="194" height="44" rx="10" fill="rgba(255,255,255,0.92)" stroke="#C8DDE2" stroke-width="1" />' +
+                '<circle cx="18" cy="15" r="5" fill="#2E6F5E" /><text x="28" y="19" font-size="11" font-weight="700" fill="#17262E">所選民宿</text>' +
+                '<circle cx="98" cy="15" r="5" fill="#C86D51" /><text x="108" y="19" font-size="11" font-weight="700" fill="#17262E">所選晚餐</text>' +
+                '<line x1="12" y1="32" x2="34" y2="32" stroke="#0F4C5C" stroke-width="3" />' +
+                '<text x="40" y="36" font-size="11" font-weight="700" fill="#17262E">Day 2 駕駛總計約 ' + route.d2Mins + ' 分</text>' +
+              '</g>' +
+            '</svg>';
+
+          svgWrap.innerHTML = hcSvg;
+        }
+
+        // Render Inspector for selectedMapNode
+        if (inspectorEl) {
+          var info = nodeCatalog[state.selectedMapNode] || nodeCatalog[Object.keys(nodeCatalog)[0]];
+          var extraBtn = '';
+          if (info.zoomHengchun) {
+            extraBtn = '<button type="button" class="mini-btn" data-map-view="hengchun">🌊 切到 Day 2 恆春微地圖 →</button>';
+          } else if (info.compareTab) {
+            extraBtn = '<button type="button" class="mini-btn" data-go-tab="compare">宿食比一比看詳細 →</button>';
+          }
+          inspectorEl.innerHTML =
+            '<div class="map-inspector-top">' +
+              '<div>' +
+                '<span class="badge badge-teal">' + escapeHtml(info.badge) + '</span>' +
+                '<h3 class="map-inspector-title" style="margin-top:6px;">' + escapeHtml(info.title) + '</h3>' +
+              '</div>' +
+              '<div class="map-inspector-actions">' +
+                extraBtn +
+                '<a class="link-chip link-chip-map" style="flex:0 0 auto;" href="' + buildGmapsSearchUrl(info.mapQuery) + '" target="_blank" rel="noopener noreferrer">📍 開啟 Google 地圖</a>' +
+              '</div>' +
+            '</div>' +
+            '<p class="map-inspector-meta">' + escapeHtml(info.meta) + '</p>';
+        }
+
+        // Render 3-Day Multi-Stop Google Maps Links
+        if (gmapsBarEl) {
+          gmapsBarEl.innerHTML =
+            '<a class="gmaps-day-chip" href="' + route.gmapsD1 + '" target="_blank" rel="noopener noreferrer"><span>🗺️ Day 1 完整路線導航</span><small>約 ' + formatDurationZh(route.d1Mins) + ' ↗</small></a>' +
+            '<a class="gmaps-day-chip" href="' + route.gmapsD2 + '" target="_blank" rel="noopener noreferrer"><span>🗺️ Day 2 恆春圈導航</span><small>約 ' + route.d2Mins + ' 分 ↗</small></a>' +
+            '<a class="gmaps-day-chip" href="' + route.gmapsD3 + '" target="_blank" rel="noopener noreferrer"><span>🗺️ Day 3 北返路線導航</span><small>約 ' + formatDurationZh(route.d3Mins) + ' ↗</small></a>';
+        }
+      }
+
       function syncBudgetAndOverview() {
         var b = computeCurrentBudget();
         var cfg = state.calcConfig;
@@ -4930,6 +6356,8 @@
         var zoneObj = ZONES_DATA.find(function (z) { return z.id === cfg.zone; }) || ZONES_DATA[0];
         var tierObj = STAY_TIERS[cfg.stayTier] || STAY_TIERS.mid_premium;
         var winObj = WINDOWS_DATA.find(function (w) { return w.id === cfg.window; }) || WINDOWS_DATA[0];
+        var sel = getEffectiveTripSelections(winObj);
+        var route = computeRouteMetrics(winObj, cfg, sel);
 
         var heroChipWin = document.getElementById('hero-window-chip');
         if (heroChipWin) heroChipWin.textContent = '📅 ' + winObj.short + (winObj.id === 'window_other' ? '（避開春節 2/4–2/10）' : '（避開春節）');
@@ -4952,6 +6380,54 @@
         });
         var ovCar2Row = document.getElementById('ov-car2-origin-row');
         if (ovCar2Row) ovCar2Row.classList.toggle('is-hidden', cfg.partyCar !== '4p-2car');
+
+        // Sync preview selects
+        var pStay = document.getElementById('ov-preview-stay');
+        if (pStay && pStay.value !== sel.stay) pStay.value = sel.stay;
+        var pTea = document.getElementById('ov-preview-tea');
+        if (pTea && pTea.value !== sel.d2_tea) pTea.value = sel.d2_tea;
+        var pDinner = document.getElementById('ov-preview-dinner');
+        if (pDinner && pDinner.value !== sel.d2_dinner) pDinner.value = sel.d2_dinner;
+        var pRet = document.getElementById('ov-preview-return');
+        if (pRet && pRet.value !== sel.d3_return) pRet.value = sel.d3_return;
+
+        // Sync KPI Strip
+        var kpiBudgetVal = document.getElementById('kpi-budget-val');
+        if (kpiBudgetVal) kpiBudgetVal.textContent = fmtRange(b.finalPerPerson);
+        var kpiBudgetSub = document.getElementById('kpi-budget-sub');
+        if (kpiBudgetSub) kpiBudgetSub.textContent = tc.shortTitle.split('（')[0] + '｜' + (b.cont === 0 ? '未含預備金' : '含 +' + b.cont + '% 預備金');
+        var kpiDriveVal = document.getElementById('kpi-drive-val');
+        if (kpiDriveVal) kpiDriveVal.textContent = '約 ' + formatDurationZh(route.totalMins) + '（~' + route.approxKm + ' km）';
+        var kpiDriveSub = document.getElementById('kpi-drive-sub');
+        if (kpiDriveSub) kpiDriveSub.textContent = 'D1 ' + formatDurationZh(route.d1Mins) + ' · D2 ' + route.d2Mins + '分 · D3 ' + formatDurationZh(route.d3Mins);
+
+        var zSt = getZoneStockInfo(winObj, cfg.zone, b.partySize);
+        var kpiStockCard = document.getElementById('kpi-stock-card');
+        var kpiStockVal = document.getElementById('kpi-stock-val');
+        var kpiStockSub = document.getElementById('kpi-stock-sub');
+        if (kpiStockCard && kpiStockVal && kpiStockSub) {
+          if (!winObj.zones) {
+            kpiStockCard.className = 'kpi-card is-amber';
+            kpiStockVal.textContent = '⏳ 依官網即時查詢';
+            kpiStockSub.textContent = zoneObj.name + '｜下訂前查餘額';
+          } else if (zSt.insufficient) {
+            kpiStockCard.className = 'kpi-card is-danger';
+            kpiStockVal.textContent = '⛔ 餘 ' + zSt.rem + ' 名（不足 ' + b.partySize + ' 人）';
+            kpiStockSub.textContent = zoneObj.name + '｜建議換展區或梯次';
+          } else if (zSt.rem !== null && zSt.rem <= 7) {
+            kpiStockCard.className = 'kpi-card is-danger';
+            kpiStockVal.textContent = '🔴 僅餘 ' + zSt.rem + ' 名（' + (zSt.formed ? '已成行' : '待成行') + '）';
+            kpiStockSub.textContent = zoneObj.name + '｜12/18 前務必鎖位';
+          } else if (!zSt.formed) {
+            kpiStockCard.className = 'kpi-card is-amber';
+            kpiStockVal.textContent = '⏳ 餘 ' + zSt.rem + ' 名（待成行）';
+            kpiStockSub.textContent = zoneObj.name + '｜下訂前確認成行狀態';
+          } else {
+            kpiStockCard.className = 'kpi-card is-sage';
+            kpiStockVal.textContent = '🟢 餘 ' + zSt.rem + ' 名（已成行）';
+            kpiStockSub.textContent = zoneObj.name + '｜' + b.partySize + ' 人同行充裕';
+          }
+        }
 
         document.querySelectorAll('[data-contingency]').forEach(function (btn) {
           btn.classList.toggle('is-active', Number(btn.getAttribute('data-contingency')) === cfg.contingency);
@@ -4991,7 +6467,6 @@
         // Dynamic Overview Alert (#ov-dynamic-alert)
         var dynAlert = document.getElementById('ov-dynamic-alert');
         if (dynAlert) {
-          var zSt = getZoneStockInfo(winObj, cfg.zone, b.partySize);
           var alertCls = 'alert-box is-sage';
           var alertHtml = '';
           if (!winObj.zones) {
@@ -5027,11 +6502,12 @@
 
         // Vote live budget pill
         var vTags = document.getElementById('vote-budget-tags');
-        if (vTags) vTags.textContent = tc.shortTitle + car2Txt + '・' + winObj.short + '・' + zoneObj.name + '・' + tierObj.title;
+        if (vTags) vTags.textContent = tc.shortTitle + car2Txt + '・' + winObj.short + '・' + zoneObj.name + '・' + route.stayMeta.short;
         var vFig = document.getElementById('vote-budget-figure');
         if (vFig) vFig.textContent = fmtRange(b.finalPerPerson);
 
-        renderTimeline();
+        renderRouteMap(winObj, cfg, sel, route);
+        renderTimeline(winObj, cfg, sel, route);
         renderSmartChecklist();
       }
 
@@ -5080,182 +6556,383 @@
           (d3Day === 'sun' ? ' ⚠️ 週日建議 14:00 前過水底寮北返避塞' : '');
       }
 
-      function renderTimeline() {
-        var cfg = state.calcConfig;
-        var winObj = WINDOWS_DATA.find(function (w) { return w.id === cfg.window; }) || WINDOWS_DATA[0];
-        var isEarly = cfg.zone === 'undersea_tunnel' || cfg.zone === 'beluga';
+      function renderTimeline(winObjArg, cfgArg, selArg, routeArg) {
+        var cfg = cfgArg || state.calcConfig;
+        var winObj = winObjArg || WINDOWS_DATA.find(function (w) { return w.id === cfg.window; }) || WINDOWS_DATA[0];
+        var sel = selArg || getEffectiveTripSelections(winObj);
+        var route = routeArg || computeRouteMetrics(winObj, cfg, sel);
+
+        var isEarly = route.isEarly;
         var zoneName = (ZONES_DATA.find(function (z) { return z.id === cfg.zone; }) || ZONES_DATA[0]).name;
-        var activeVotes = state.votes[state.activeVoter] || {};
-        var activeStay = activeVotes.stay || state.votes.voter1.stay || '';
-        var activeDinner = activeVotes.d2_dinner || state.votes.voter1.d2_dinner || '';
-        var activeRet = activeVotes.d3_return || state.votes.voter1.d3_return || 'route_b_chiayi';
-        var retLabel = activeRet === 'route_a_pingtung' ? '方案 A 恆春／屏東看展' : '方案 B 嘉義錯峰午餐';
-        var winLabel = winObj.short;
-        var isHouwanEarly = activeStay === 'fahaus' || activeStay === 'onehome' || activeStay === 'zhuzai';
-        var isHouwanAny = isHouwanEarly || activeStay === 'hooope-inn';
-        var isHooope = activeStay === 'hooope-inn';
-        var isWandering = activeStay === 'wandering-walls';
-        var isPiccolo = activeDinner === 'piccolo_polpo';
+        var retLabel = route.isRouteA ? '方案 A 恆春／屏東看展' : '方案 B 嘉義錯峰午餐';
+        var d1Day = route.d1Day;
+        var d2Day = route.d2Day;
+        var d3Day = route.d3Day;
+
+        document.querySelectorAll('[data-tl-day]').forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-tl-day') === state.timelineDayFilter);
+        });
 
         document.getElementById('ov-timeline-desc').textContent =
-          '目前顯示：' + winLabel + ' × ' + zoneName + '（' + (isEarly ? '12:30 踏水巡田' : '16:00 標準報到') + '）× ' + retLabel;
-
-        var d1Day = winObj.d1Day;
-        var d2Day = winObj.d2Day;
-        var d3Day = winObj.d3Day;
+          '目前顯示：' + winObj.short + ' × ' + zoneName + ' × ' + route.stayMeta.short + ' × ' + route.dinnerMeta.short + ' × ' + retLabel;
 
         var d1Date = d1Day ? ('Day 1｜' + winObj.d1Date + '（' + WEEKDAY_ZH[d1Day] + '）') : 'Day 1｜出發日';
         var d2Date = d2Day ? ('Day 2｜' + winObj.d2Date + '（' + WEEKDAY_ZH[d2Day] + '）') : 'Day 2｜看海放空日';
         var d3Date = d3Day ? ('Day 3｜' + winObj.d3Date + '（' + WEEKDAY_ZH[d3Day] + '）') : 'Day 3｜悠閒北返';
 
-        var d1LunchText = (d1Day === 'tue' || d1Day === 'wed')
-          ? ('東山服務區小憩 → 過水底寮 → <strong>枋寮椰們海景餐廳</strong>熱食午餐（' + WEEKDAY_ZH[d1Day] + '珈琲朗公休；備案：車城福安宮周邊熱食）')
-          : '東山服務區小憩 → 過水底寮 → <strong>枋山珈琲朗</strong>看海熱食午餐（行前先確認營業與熱食供應；首選備案：<strong>枋寮椰們</strong>或<strong>車城福安宮周邊熱食</strong>）';
-        var d1StopText = (d1Day === 'tue')
-          ? '車城龜山步道散步（週二看海美術館休；若強風 ≥8 級提前進海生館吹暖）'
-          : '車城龜山步道散步（若強風 ≥8 級改進室內《看海美術館》）';
-
-        var d1Steps = isEarly ? [
-          ['06:00–07:00', '配合 12:30 報到早發：虎尾出發 → 嘉義「西市場／文化公園停6」接女友 → 東山服務區買超商餐（無時間吃熱食）'],
-          ['09:30–12:15', '國 3 直奔車城屏東海生館（先於大廳寄放夜宿過夜包，車停館內 NT$50/次）'],
-          ['12:30–16:00', '雙櫃台報到（遲到視同放棄）→ <strong>龍水社區踏水巡田體驗</strong>（記得多帶 1 套換洗衣）'],
-          ['16:30–23:00', '展示館導覽 → 18:00 晚餐 → 19:00 秘密花園後場 → 20:00 盥洗＋紀念品 DIY → 21:00 夜探＋宵夜 → <strong>21:45 靜音看魚</strong> → 22:30 熄燈（' + escapeHtml(zoneName) + '）']
-        ] : [
-          ['07:45–08:40', '雲林虎尾出發 → 嘉義「西市場大樓」或「文化公園停6」接女友（不在文化路門前臨停）'],
-          ['09:30–13:15', d1LunchText],
-          ['13:50–15:35', d1StopText],
-          ['16:00–23:00', '海藻森林報到 → 展示館導覽 → 18:00 晚餐 → 19:00 秘密花園後場 → 20:00 盥洗＋紀念品 DIY → 21:00 夜探＋宵夜 → <strong>21:45 靜音看魚</strong> → 22:30 熄燈']
+        // Night 1 subchips
+        var nightSubChips = [
+          { t: isEarly ? '16:30' : '16:00', txt: '報到＋行前說明' },
+          { t: '17:00', txt: '展示館生態導覽' },
+          { t: '18:00', txt: '海生館晚餐' },
+          { t: '19:00', txt: '秘密花園後場' },
+          { t: '20:00', txt: '盥洗＋紀念品 DIY' },
+          { t: '21:00', txt: '夜探＋暖胃宵夜' },
+          { t: '21:45', txt: '★ 零拍照靜音看魚', hi: true },
+          { t: '22:30', txt: '鋪床熄燈就寢' }
         ];
 
-        var d2MorningTail = isHooope
-          ? '約 11:00 離館（後面有灣 17:00 才入住，可先用<strong>兩日入館門票 11:00–13:00 室內續逛</strong>或從容進恆春吃午餐＋誠品＋茶屋）'
-          : (isHouwanEarly
-            ? '約 11:00 離館 → <strong>11:10 先順路寄放行李</strong>（後灣民宿距館僅 3–5 分），輕裝進恆春午餐'
-            : '約 11:00 繳停車費離館（若選後灣民宿可先 <strong>11:10 順路寄放行李</strong>）');
+        var d1LunchIsYemen = (d1Day === 'tue' || d1Day === 'wed');
+        var d1LunchTitle = d1LunchIsYemen ? '東山 SA 小憩 → 枋寮椰們海景餐廳午餐' : '東山 SA 小憩 → 枋山珈琲朗看海熱食午餐';
+        var d1LunchSummary = d1LunchIsYemen
+          ? ('過水底寮後先停 <strong>枋寮椰們海景餐廳</strong> 吃熱食（' + WEEKDAY_ZH[d1Day] + '珈琲朗公休）。')
+          : '東山服務區小憩 20 分 → 過水底寮後於 <strong>枋山珈琲朗</strong> 吹冷氣看海吃熱食午餐。';
+        var d1LunchMore = '備案餐廳：<strong>' + (d1LunchIsYemen ? '車城福安宮周邊熱食' : '枋寮椰們海景餐廳 / 車城福安宮周邊熱食') + '</strong>（出發前先確認珈琲朗當日營業與熱食供應）。' +
+          (cfg.partyCar === '4p-2car' ? '｜🚙 4 人 2 車請於東山服務區會合後各自安全行駛。' : '');
 
-        var d2Lunch, d2Tea, d2DinnerStatus;
+        var d1Steps = isEarly ? [
+          {
+            time: '06:00–07:00',
+            kind: 'drive',
+            title: '虎尾早發 → 嘉義國華街會合接人',
+            summary: '配合 12:30 報到早發：虎尾出發 → 停嘉義「西市場大樓」或「文化公園停6」接人（嚴禁文化路門前臨停）。',
+            mapQuery: VENUE_MAPS.chiayi_xishichang,
+            legAfter: '國 3 直奔南下（東山 SA 買超商餐，無時間吃熱食）· 約 2 時 43 分'
+          },
+          {
+            time: '12:15–16:00',
+            kind: 'food',
+            title: '屏東海生館報到 → 龍水社區踏水巡田',
+            summary: '12:30 前雙櫃台報到（遲到視同放棄且不含午餐）→ 13:00 專車體驗拔／醃蘿蔔，多帶 1 套換洗衣與涼鞋。',
+            mapQuery: VENUE_MAPS.nmmba,
+            badge: '<span class="badge badge-amber">12:30 準時報到</span>',
+            legAfter: '專車返抵海生館展開夜間體驗'
+          },
+          {
+            time: '16:30–22:30',
+            kind: 'aquarium',
+            title: '屏東海生館 Night 1｜' + escapeHtml(zoneName) + '夜宿',
+            summary: '車停夜宿專屬停車場（NT$50/次），就寢區無插座請帶長線行動電源。',
+            mapQuery: VENUE_MAPS.nmmba,
+            subChips: nightSubChips
+          }
+        ] : [
+          {
+            time: '07:45–08:40',
+            kind: 'drive',
+            title: '雲林虎尾出發 → 嘉義停國華街會合',
+            summary: '停「西市場大樓」（前 15 分免費）或「文化公園停6」（1 分短停）接女友，不在文化路門前臨停。',
+            mapQuery: VENUE_MAPS.chiayi_xishichang,
+            legAfter: '國 3 南下經東山 SA（小憩 20 分）→ 過水底寮 · 約 2 時 13 分'
+          },
+          {
+            time: '09:30–13:15',
+            kind: 'food',
+            title: d1LunchTitle,
+            summary: d1LunchSummary,
+            mapQuery: d1LunchIsYemen ? VENUE_MAPS.yemen : VENUE_MAPS.coffee_lang,
+            more: d1LunchMore,
+            legAfter: '沿台 1 / 台 26 線南下至車城 · 約 35 分'
+          },
+          {
+            time: '13:50–15:35',
+            kind: 'drive',
+            title: '車城龜山步道散步看海',
+            summary: (d1Day === 'tue')
+              ? '輕鬆俯瞰後灣海岸線（週二看海美術館休；若落山風 ≥8 級提前進海生館大廳吹暖）。'
+              : '輕鬆俯瞰後灣海岸線；若落山風 ≥8 級改逛全室內《看海美術館》。',
+            mapQuery: VENUE_MAPS.guishan,
+            more: '強風 ≥8 級室內備案：<a href="' + buildGmapsSearchUrl(VENUE_MAPS.seaview_museum) + '" target="_blank" rel="noopener noreferrer">看海美術館</a>（週二休）或提前進海生館。',
+            legAfter: '龜山 → 屏東海生館大廳卸過夜包 · 僅 4 分鐘'
+          },
+          {
+            time: '16:00–22:30',
+            kind: 'aquarium',
+            title: '屏東海生館 Night 1｜' + escapeHtml(zoneName) + '夜宿',
+            summary: '車停專屬停車場（NT$50/次）；含 1 泊 3 食、兩日門票與專屬「21:45 靜音看魚」儀式。',
+            mapQuery: VENUE_MAPS.nmmba,
+            subChips: nightSubChips
+          }
+        ];
+
+        // Day 2 step generation (fully reactive to stay, tea, dinner, weekday)
+        var d2MorningSummary = route.isHooope
+          ? '07:00 海洋早餐 → 大洋池餵食＆潮間帶 → 11:00 離館（後面有灣 17:00 才入住，可用<strong>兩日門票 11:00–13:00 室內續逛</strong>或從容進恆春）。'
+          : (route.isHouwanEarly
+            ? '07:00 海洋早餐 → 大洋池餵食＆潮間帶 → 11:00 離館，<strong>11:10 先順路寄放行李於「' + escapeHtml(route.stayMeta.short) + '」</strong>（距館 3–5 分），輕裝進恆春。'
+            : '07:00 海洋早餐 → 大洋池餵食＆潮間帶 → 11:00 繳停車費 NT$50 離館，直奔恆春鎮內慢食。');
+
+        var d2LunchTitle = '恆春慢食午餐（停恆春立體停車場／西門俥亭）';
+        var d2LunchSummary, d2LunchMore;
         if (!d2Day) {
-          d2Lunch = '恆春午餐：<strong>虎炊稻 2.0</strong>／<strong>恆。好蔬食</strong>／<strong>波波廚房</strong>／<strong>藍色海遇</strong>（依週二～週四公休表錯開）';
-          d2Tea = '午後茶屋：<strong>敍々茶空間</strong>（週四休）／<strong>蒔嶼 Café</strong>＋誠品（週一休）／萬里桐海景／<strong>山男玻璃屋</strong>';
-          d2DinnerStatus = '恆春晚餐 6 強（避開迷路小章魚週三休、波波／森食堂週四休）';
+          d2LunchSummary = '推薦：<strong>虎炊稻 2.0</strong>／<strong>恆。好蔬食</strong>／<strong>波波廚房</strong>／<strong>藍色海遇</strong>（依週二～週四公休表錯開）。';
         } else {
           var wd2 = WEEKDAY_ZH[d2Day];
           if (d2Day === 'wed') {
-            d2Lunch = '恆春午餐：<strong>虎炊稻 2.0</strong>、<strong>波波廚房</strong>或<strong>藍色海遇</strong>（❌ 週三恆。好蔬食公休）';
+            d2LunchSummary = '推薦：<strong>虎炊稻 2.0</strong>、<strong>波波廚房</strong>或<strong>藍色海遇</strong>（❌ 週三恆。好蔬食公休）。';
           } else if (d2Day === 'thu') {
-            d2Lunch = '恆春午餐：<strong>虎炊稻 2.0</strong>、<strong>恆。好蔬食＆畫廊</strong>或<strong>藍色海遇</strong>（❌ 週四波波廚房公休）';
+            d2LunchSummary = '推薦：<strong>虎炊稻 2.0</strong>、<strong>恆。好蔬食＆畫廊</strong>或<strong>藍色海遇</strong>（❌ 週四波波廚房公休）。';
           } else if (d2Day === 'tue') {
-            d2Lunch = '恆春午餐：<strong>恆。好蔬食＆畫廊</strong>、<strong>虎炊稻 2.0</strong>或<strong>波波廚房</strong>（週二藍色海遇休，三強皆開）';
-          } else if (d2Day === 'sat' || d2Day === 'sun') {
-            d2Lunch = '恆春午餐：<strong>恆。好蔬食＆畫廊</strong>、<strong>虎炊稻 2.0（假日先訂）</strong>或<strong>波波廚房</strong>（' + wd2 + '全開）';
+            d2LunchSummary = '推薦：<strong>恆。好蔬食＆畫廊</strong>、<strong>虎炊稻 2.0</strong>或<strong>波波廚房</strong>（週二三強皆開；藍色海遇休）。';
           } else {
-            d2Lunch = '恆春午餐：<strong>恆。好蔬食＆畫廊</strong>、<strong>虎炊稻 2.0</strong>或<strong>波波廚房</strong>（' + wd2 + '三強全開）';
-          }
-
-          if (d2Day === 'mon') {
-            d2Tea = '午後茶屋：<strong>敍々茶空間</strong>／<strong>蒔嶼 Café</strong>，或萬里桐雙店／<strong>山男玻璃屋</strong>（⚠️ 週一恆春文化中心誠品休館）';
-          } else if (d2Day === 'wed') {
-            d2Tea = '午後茶屋：<strong>敍々茶空間</strong>／<strong>蒔嶼 Café</strong>＋誠品，或<strong>海龜咖啡</strong>／<strong>山男玻璃屋</strong>（⚠️ 週三 Oct.Sun 休）';
-          } else if (d2Day === 'thu') {
-            d2Tea = '午後茶屋：<strong>蒔嶼 Café</strong>＋誠品，或萬里桐雙店／<strong>山男玻璃屋</strong>（❌ 週四敍々茶空間公休）';
-          } else {
-            d2Tea = '午後茶屋：<strong>敍々茶空間</strong>／<strong>蒔嶼 Café</strong>＋誠品，或萬里桐雙店／<strong>山男玻璃屋</strong>（' + wd2 + '皆開）';
-          }
-
-          if (d2Day === 'wed') {
-            d2DinnerStatus = '<strong>週三晚餐避開迷路小章魚</strong>（改虎炊稻／波波廚房／森食堂／友時／海珍珠）';
-          } else if (d2Day === 'thu') {
-            d2DinnerStatus = '<strong>週四推薦迷路小章魚／虎炊稻／海珍珠</strong>（❌ 波波／森食堂／友時／肥貓週四休）';
-          } else if (d2Day === 'fri') {
-            d2DinnerStatus = '<strong>週五晚餐 5 強營業</strong>（❌ 友時愛碧珠週五休；小週末房價較高）';
-          } else if (d2Day === 'sat' || d2Day === 'sun') {
-            d2DinnerStatus = '<strong>' + wd2 + '恆春 6 強全開</strong>（⚠️ 虎炊稻假日需先預付訂金）';
-          } else {
-            d2DinnerStatus = '<strong>' + wd2 + '晚餐 6 強全開（含迷路小章魚）</strong>';
+            d2LunchSummary = '推薦：<strong>恆。好蔬食＆畫廊</strong>、<strong>虎炊稻 2.0' + ((d2Day === 'sat' || d2Day === 'sun') ? '（假日先訂）' : '') + '</strong>或<strong>波波廚房</strong>（' + wd2 + '全開）。';
           }
         }
+        d2LunchMore = '恆春立體停車場（NT$20/時・平日上限 NT$100・231 格避風）近波波廚房／蒔嶼；西門俥亭走 2–5 分可達虎炊稻 2.0。';
 
-        var d2CheckinText;
-        if (isHooope) {
-          d2CheckinText = '續逛恆春文化中心誠品／喝茶至 <strong>17:00 入住後面有灣</strong>（17:00 才開放入住，進房剛好接夕陽尾聲）';
-        } else if (isWandering) {
-          d2CheckinText = '15:00 入住<strong>灣臥</strong>休息（⚠️ 最後 1.5 km 無路燈窄路，務必於 <strong>17:30 日落前一次開入</strong>，勿天黑兩趟進出！）';
-        } else if (activeStay === 'onehome' || activeStay === 'zhuzai') {
-          d2CheckinText = '<strong>15:00 入住後灣民宿補眠休息</strong>（⚠️ 提醒：一宅／住在 ZHUZAI <strong>櫃檯僅至 17:00</strong>，請準時進房領鑰）';
-        } else if (activeStay === 'fahaus') {
-          d2CheckinText = '<strong>15:00 入住後灣發宅補眠休息</strong>（上午已放行李，回房沖澡小睡 60–90 分補回夜宿體力）';
+        var d2TeaBadge = route.d2TeaClosed
+          ? '<span class="badge badge-danger">❌ ' + escapeHtml(WEEKDAY_ZH[d2Day]) + '公休勿選</span>'
+          : (route.d2OctSunClosed
+            ? '<span class="badge badge-amber">⚠️ Oct.Sun 週三休（改海龜）</span>'
+            : ((d2Day === 'mon' && sel.d2_tea === 'shannan_fatchun_eslite')
+              ? '<span class="badge badge-amber">⚠️ 週一誠品休（走山男）</span>'
+              : '<span class="badge badge-sage">✅ 已選茶屋</span>'));
+        var d2TeaSummary = '<strong>' + escapeHtml(route.teaObj.title) + '</strong>：' + escapeHtml(route.teaMeta.tip) + '。';
+        var d2TeaMore = '若遇落山風 ≥8 級，可立即切換全室內：<a href="' + buildGmapsSearchUrl(TEA_META.makushima.mapQuery) + '" target="_blank" rel="noopener noreferrer">蒔嶼 Café</a>' +
+          (d2Day === 'mon' ? ' 或 <a href="' + buildGmapsSearchUrl(TEA_META.shannan_fatchun_eslite.mapQuery) + '" target="_blank" rel="noopener noreferrer">山男咖啡玻璃屋</a>（週一誠品休）' : ' 或 恆春文化中心誠品書店（至 20:00）') + '。';
+
+        var d2CheckinTime = route.isHooope ? '17:00–17:45' : '15:00–17:45';
+        var d2CheckinSummary = '<strong>' + escapeHtml(route.stayMeta.short) + '</strong>（' + escapeHtml(route.stayMeta.checkin) + '）→ 補眠小睡＋<strong>16:45–17:45 夕陽黃金時段</strong>海景放空（1 月底–2 月初日落約 17:40–17:48）。';
+
+        var d2DinnerBadge = route.d2DinnerClosed
+          ? '<span class="badge badge-danger">❌ ' + escapeHtml(WEEKDAY_ZH[d2Day]) + '公休勿選</span>'
+          : (route.isWandering
+            ? '<span class="badge badge-amber">⚠️ 勿天黑進出山路</span>'
+            : ((d2Day === 'sat' || d2Day === 'sun') && sel.d2_dinner === 'hootriptown'
+              ? '<span class="badge badge-amber">⚠️ 假日先預付訂金</span>'
+              : (route.dinnerObj.irregularCheck
+                ? '<span class="badge badge-amber">⚠️ 25 日查不定休</span>'
+                : '<span class="badge badge-sage">✅ 已選晚餐</span>')));
+        var d2DinnerTime = route.isPiccolo ? '18:00–20:30' : '18:30–20:30';
+        var d2DinnerSummary;
+        if (route.isWandering) {
+          d2DinnerSummary = '⚠️ 已選<strong>灣臥</strong>：建議訂館內晚餐或自備輕食（或 16:00 先吃早晚餐後於 <strong>17:30 前一次開入</strong>）；原選晚餐「<strong>' + escapeHtml(route.dinnerMeta.short) + '</strong>」' + (route.d2DinnerClosed ? '當日亦公休' : '若欲前往切勿天黑再回山路') + '。';
         } else {
-          d2CheckinText = '入住後灣／西海岸海景民宿補眠休息（一宅／住在 ZHUZAI 櫃檯僅至 17:00；後面有灣 17:00 起入住）';
-        }
-
-        var d2SunsetText = isWandering
-          ? '<strong>夕陽黃金時段</strong>賞山海日落（1 月底–2 月初約 17:40–17:48）— <strong>務必於 17:30 前入園完畢</strong>，晚餐建議館內用餐或自備輕食'
-          : '<strong>夕陽黃金時段</strong>海景放空（1 月底–2 月初墾丁日落約 17:40–17:48，色溫最美；若住灣臥務必 <strong>17:30 日落前</strong> 一次開入窄路）';
-
-        var d2DinnerTimeSlot = isPiccolo ? '18:00–20:30' : '18:30–20:30';
-        var d2DinnerText;
-        if (isWandering) {
-          d2DinnerText = '⚠️ <strong>灣臥夜路防護：</strong>切勿天黑後兩趟進出無路燈窄路！建議訂館內晚餐／自備輕食，或 16:00 先吃早晚餐並在 17:30 前一次開入（參考：' + d2DinnerStatus + '）';
-        } else if (isPiccolo) {
-          d2DinnerText = '推薦訂 <strong>18:00 室內靠窗席</strong>賞南灣日落餘暉（避風望海）｜' + d2DinnerStatus + (isHouwanAny ? '（⚠️ 後灣往返南灣夜風車程約 50 分）' : '');
-        } else {
-          d2DinnerText = '推薦 <strong>18:30–19:00</strong> 入席享從容晚餐（接續夕陽時段不趕場）｜' + d2DinnerStatus + '（若選迷路小章魚可訂 18:00 室內靠窗席）';
+          d2DinnerSummary = '<strong>' + escapeHtml(route.dinnerMeta.short) + '</strong>：' +
+            (route.isPiccolo ? '推薦訂 <strong>18:00 室內靠窗席</strong>賞南灣日落餘暉（避風望海）。' : '推薦 <strong>18:30–19:00</strong> 入席享從容晚餐，接續夕陽時段不趕場。');
         }
 
         var d2Steps = [
-          ['07:00–11:15', '海洋早餐 → <strong>大洋池餵食秀＋潮間帶／生態課程</strong> → ' + d2MorningTail],
-          ['11:15–13:15', d2Lunch],
-          ['13:15–15:00', d2Tea],
-          ['15:00–16:45', d2CheckinText],
-          ['16:45–17:45', d2SunsetText],
-          [d2DinnerTimeSlot, d2DinnerText]
+          {
+            time: '07:00–11:00',
+            kind: 'aquarium',
+            title: '海洋早餐 → 大洋池餵食＆潮間帶課程',
+            summary: d2MorningSummary,
+            mapQuery: VENUE_MAPS.nmmba,
+            legAfter: (route.isHouwanEarly ? '後灣放行李 4 分 → ' : '') + '往恆春鎮中心 · 約 ' + (route.d2DropLuggageMin + route.d2ToLunchMin) + ' 分'
+          },
+          {
+            time: '11:15–13:15',
+            kind: 'food',
+            title: d2LunchTitle,
+            summary: d2LunchSummary,
+            mapQuery: VENUE_MAPS.hengchun_parking,
+            more: d2LunchMore,
+            legAfter: route.teaMeta.hub === 'hengchun' ? ('同在恆春鎮內 · 車程僅約 ' + route.d2ToTeaMin + ' 分') : ('往 ' + HENGCHUN_HUBS[route.teaMeta.hub].label + ' · 約 ' + route.d2ToTeaMin + ' 分')
+          },
+          {
+            time: '13:15–15:00',
+            kind: 'food',
+            title: '午後茶屋｜' + escapeHtml(route.teaMeta.short),
+            summary: d2TeaSummary,
+            mapQuery: route.teaMeta.mapQuery,
+            badge: d2TeaBadge,
+            warn: route.d2TeaClosed,
+            more: d2TeaMore,
+            legAfter: '前往「' + route.stayMeta.short + '」 · 約 ' + route.d2ToStayMin + ' 分'
+          },
+          {
+            time: d2CheckinTime,
+            kind: 'sunset',
+            title: '入住海景民宿｜' + escapeHtml(route.stayMeta.short) + ' ＋ 夕陽黃金時段',
+            summary: d2CheckinSummary,
+            mapQuery: route.stayMeta.mapQuery,
+            badge: route.isWandering ? '<span class="badge badge-danger">⚠️ 17:30 日落前入園</span>' : '<span class="badge badge-sage">' + escapeHtml(route.stayMeta.checkin) + '</span>',
+            warn: route.isWandering,
+            more: escapeHtml(route.stayMeta.note),
+            legAfter: route.isWandering ? '灣臥夜路防護：傍晚不二次外出（或 16:00 先吃早晚餐）' : ('往「' + route.dinnerMeta.short + '」 · 單趟約 ' + route.d2ToDinnerMin + ' 分' + (route.isHouwanAny && route.isPiccolo ? '（來回約 50 分）' : '')),
+            legWarn: route.isWandering || (route.isHouwanAny && route.isPiccolo)
+          },
+          {
+            time: d2DinnerTime,
+            kind: 'food',
+            title: 'Day 2 晚餐｜' + escapeHtml(route.dinnerMeta.short),
+            summary: d2DinnerSummary,
+            mapQuery: route.dinnerMeta.mapQuery,
+            badge: d2DinnerBadge,
+            warn: route.d2DinnerClosed,
+            more: escapeHtml(route.dinnerMeta.parking) + (route.isWandering ? '' : ('｜餐後返回「' + escapeHtml(route.stayMeta.short) + '」約 ' + route.d2BackStayMin + ' 分。'))
+          }
         ];
 
-        var d3RouteBCheckout = isHooope
-          ? '海景早餐 → ⚠️ <strong>已選後面有灣（14:00 晚退房）與方案 B 衝突</strong>：若 14:00 退房將 17:30–18:00 才抵嘉義且天黑返虎尾，建議改 <strong>11:00 退房</strong>或改恆春吃早午餐'
-          : '海景早餐 → 10:30–11:00 退房（後面有灣雖可睡至 14:00，但搭方案 B 建議 11:00 前退房）→ 恆春農會禾滿糧廚／洋蔥田買伴手禮';
+        // Day 3 steps (no overlapping 14:30/14:15 times!)
+        var d3CheckoutSummary = (route.isHooope && !route.isRouteA)
+          ? '海景早餐 → ⚠️ <strong>後面有灣（14:00 退房）與方案 B 衝突</strong>：若 14:00 退房將 17:30–18:00 才抵嘉義且天黑回虎尾，建議改 <strong>11:00 退房</strong>或改恆春吃早午餐。'
+          : ('海景早餐 → ' + (route.isHooope ? '14:00 晚退房（或 11:00 退房）' : route.stayMeta.checkout) + ' → 順買恆春農會禾滿糧廚／洋蔥田常溫伴手禮。');
 
-        var d3Steps = activeRet === 'route_a_pingtung' ? [
-          ['08:30–11:00', '海景早餐 → 10:30–11:00 退房 → 恆春農會禾滿糧廚／洋蔥田買常溫伴手禮'],
-          ['11:15–14:30', d3Day ? getDay3PingtungText(d3Day) : '恆春午餐或上午過水底寮進屏東《屏菸 1936（週一休）＋勝利星村》'],
-          ['14:30–16:30', '關廟服務區小憩 20 分 → 16:30 嘉義西市場／文化公園(停6)送下車道別'],
-          ['16:30–17:30', d3Day === 'fri' ? '單人返抵虎尾，⚠️ 週五「野餐，日。」公休改買「樂包子」收尾' : '單人返抵虎尾，順取「野餐，日。」或「樂包子」輕鬆收尾']
+        var d3Steps = route.isRouteA ? [
+          {
+            time: '08:30–11:00',
+            kind: 'stay',
+            title: '海景早餐退房 → 恆春常溫伴手禮',
+            summary: d3CheckoutSummary,
+            mapQuery: VENUE_MAPS.hengchun_farmers,
+            legAfter: '恆春午餐或北上進入屏東市區 · 約 1 時 25 分'
+          },
+          {
+            time: '11:15–14:30',
+            kind: 'food',
+            title: '方案 A｜恆春午餐 或 屏東《屏菸 1936＋勝利星村》',
+            summary: d3Day ? getDay3PingtungText(d3Day) : '恆春午餐或上午過水底寮進屏東《屏菸 1936（週一休）＋勝利星村》',
+            mapQuery: d3Day === 'mon' ? VENUE_MAPS.pt_victory : VENUE_MAPS.pt_1936,
+            badge: d3Day === 'mon' ? '<span class="badge badge-amber">⚠️ 週一屏菸休館</span>' : '<span class="badge badge-sage">室內停車塔好停</span>',
+            legAfter: '屏東 → 關廟 SA 小憩 20 分 → 嘉義 · 約 1 時 40 分'
+          },
+          {
+            time: '14:30–16:30',
+            kind: 'drive',
+            title: '關廟 SA 小憩 → 16:30 嘉義國華街下客道別',
+            summary: '停國華街「文化公園停6」或「西市場大樓」送女友下車道別（不在文化路門前臨停）。',
+            mapQuery: VENUE_MAPS.chiayi_wenhua6,
+            legAfter: '嘉義 → 雲林虎尾 · 約 40 分'
+          },
+          {
+            time: '16:30–17:20',
+            kind: 'drive',
+            title: '單人返抵虎尾（順取外帶晚餐）',
+            summary: d3Day ? getDay3HuweiTail(d3Day) : '順取「野餐，日。」或「樂包子」，輕鬆收尾。',
+            mapQuery: d3Day === 'fri' ? VENUE_MAPS.huwei_lebaozi : VENUE_MAPS.huwei_picnic
+          }
         ] : [
-          ['08:30–11:00', d3RouteBCheckout],
-          ['11:00–14:30', '上午過水底寮 → 關廟服務區北站防疲勞咖啡＋伸展 15–20 分'],
-          ['14:15–16:00', d3Day ? getDay3ChiayiText(d3Day) : '約 14:15–14:55 抵嘉義停西市場大樓 → 首推民主火雞肉飯（至 20:40 最穩）＋霜空／起風（⚠️ 穀谷 15:00／八八鹿 14:30 易錯過最後點餐，欲吃須 09:45 退房並於 Day 2 買完伴手禮）'],
-          ['16:00–17:00', '國華街停車場下客道別 → ' + (d3Day ? getDay3HuweiTail(d3Day) : '返虎尾順取「野餐，日。」（週五休）或「樂包子」，天黑前到家')]
+          {
+            time: '08:30–11:00',
+            kind: 'stay',
+            title: '海景早餐退房 → 恆春常溫伴手禮',
+            summary: d3CheckoutSummary,
+            mapQuery: VENUE_MAPS.hengchun_farmers,
+            warn: route.isHooope,
+            legAfter: '上午順過水底寮 → 國 3 關廟 SA 北站 · 約 ' + formatDurationZh(route.d3StayToGuanmiao)
+          },
+          {
+            time: '11:00–14:15',
+            kind: 'drive',
+            title: '上午過水底寮 → 關廟 SA 北站咖啡伸展 → 北上嘉義',
+            summary: '上午提早過水底寮避車潮，於國 3 關廟服務區北站喝咖啡＋伸展 15–20 分後直奔嘉義（關廟至嘉義約 60 分）。',
+            mapQuery: VENUE_MAPS.guanmiao_sa,
+            legAfter: '關廟 SA → 嘉義西市場大樓停車場 · 約 60 分'
+          },
+          {
+            time: '14:15–16:00',
+            kind: 'food',
+            title: '方案 B｜嘉義錯峰午餐＆咖啡（停西市場大樓）',
+            summary: d3Day ? getDay3ChiayiText(d3Day) : '首推 <strong>民主火雞肉飯</strong>（至 20:40 最穩）＋霜空／起風（想吃穀谷 15:00／八八鹿 14:30 須 09:45 退房）。',
+            mapQuery: VENUE_MAPS.chiayi_minzhu,
+            more: '停西市場大樓（國華街 245 號，入場前 15 分免費・平日 NT$10/半時），散步買新台灣餅舖／福義軒伴手禮最順路。',
+            legAfter: '送下車道別後返虎尾 · 約 40 分'
+          },
+          {
+            time: '16:00–17:00',
+            kind: 'drive',
+            title: '國華街停車場下客道別 → 天黑前返抵虎尾',
+            summary: d3Day ? getDay3HuweiTail(d3Day) : '返虎尾順取「野餐，日。」（週五休）或「樂包子」，天黑前輕鬆到家。',
+            mapQuery: d3Day === 'fri' ? VENUE_MAPS.huwei_lebaozi : VENUE_MAPS.huwei_picnic
+          }
         ];
 
         var smartAlerts = [];
-        if (isWandering) {
+        if (route.d2DinnerClosed) {
+          smartAlerts.push('<div class="alert-box is-danger"><strong>❌ Day 2 晚餐公休衝突：</strong>' + escapeHtml(winObj.d2Date) + '（' + escapeHtml(WEEKDAY_ZH[d2Day]) + '）「' + escapeHtml(route.dinnerMeta.short) + '」固定公休！請切換營業中晚餐或改選其他梯次。</div>');
+        }
+        if (route.d2TeaClosed) {
+          smartAlerts.push('<div class="alert-box is-danger"><strong>❌ Day 2 茶屋公休衝突：</strong>' + escapeHtml(winObj.d2Date) + '（' + escapeHtml(WEEKDAY_ZH[d2Day]) + '）「' + escapeHtml(route.teaMeta.short) + '」固定公休，建議改選「蒔嶼 Café」或「山男咖啡」。</div>');
+        }
+        if (route.isWandering) {
           smartAlerts.push('<div class="alert-box is-danger"><strong>🌙 灣臥（Wandering Walls）夜間山路防護：</strong>最後 1.5 km 為狹窄無路燈林間道路，<strong>切勿天黑後開車進出兩趟</strong>！建議預訂館內晚餐／自備輕食，或 16:00 先吃早晚餐並在日落前（約 17:30）一次開入園區不再外出。</div>');
         }
-        if (isHouwanAny && isPiccolo) {
+        if (route.isHouwanAny && route.isPiccolo) {
           smartAlerts.push('<div class="alert-box is-amber"><strong>🚗 後灣住宿 × 南灣「迷路小章魚」夜風車程提醒：</strong>夜間落山風中往返南灣約需 <strong>50 分鐘</strong>；若想減少夜間駕駛，改選恆春鎮內晚餐（<strong>虎炊稻 2.0／波波廚房／友時愛碧珠</strong>）可省下 15–20 分車程（自然順路搭配參考：海灣森林 ↔ 森食堂）。</div>');
-        } else if (activeStay === 'bay-forest' && activeDinner === 'sen_kitchen') {
-          smartAlerts.push('<div class="alert-box is-sage"><strong>✨ 順路黃金搭配（海灣森林 ↔ 森食堂）：</strong>同位於白砂灣／嵐翎白砂生活圈，晚餐往返距離最短、免長途夜駕，抗強風停車最輕鬆。</div>');
+        } else if (sel.stay === 'bay-forest' && sel.d2_dinner === 'sen_kitchen') {
+          smartAlerts.push('<div class="alert-box is-sage"><strong>✨ 順路黃金搭配（海灣森林 ↔ 森食堂）：</strong>同位於白砂灣／嵐翎白砂生活圈，晚餐往返僅約 4 分鐘、免長途夜駕，抗強風停車最輕鬆。</div>');
         }
-        if (isHouwanEarly) {
-          var deskMsg = (activeStay === 'onehome' || activeStay === 'zhuzai') ? '（⚠️ <strong>一宅／住在 ZHUZAI 櫃檯僅至 17:00</strong>，請於 17:00 前完成進房）' : '';
+        if (route.isHouwanEarly) {
+          var deskMsg = (sel.stay === 'onehome' || sel.stay === 'zhuzai') ? '（⚠️ <strong>一宅／住在 ZHUZAI 櫃檯僅至 17:00</strong>，請於 17:00 前完成進房）' : '';
           smartAlerts.push('<div class="alert-box is-sage"><strong>🧳 Day 2 後灣行李與補眠節奏：</strong>所選後灣民宿距海生館僅 3–5 分，建議 <strong>11:10 午餐前先順路寄放行李</strong>，15:00 入住補眠後再迎接 16:45–17:45 夕陽黃金時段' + deskMsg + '。</div>');
-        } else if (isHooope) {
+        } else if (route.isHooope) {
           smartAlerts.push('<div class="alert-box is-sage"><strong>🎟️ 後面有灣 17:00 晚入住動線建議：</strong>11:00 離館後距離 17:00 入住還有 6 小時，可善用夜宿內含的<strong>海生館兩日門票（11:00–13:00 室內續逛）</strong>，或安排從容的恆春午餐＋誠品＋午後茶屋後再進房。</div>');
         }
-        if (isHooope && activeRet === 'route_b_chiayi') {
+        if (route.isHooope && !route.isRouteA) {
           smartAlerts.push('<div class="alert-box is-danger"><strong>⛔ Day 3 晚退房 × 方案 B 衝突警示：</strong>已選「後面有灣（14:00 晚退房）」＋「方案 B 嘉義錯峰午餐」——若 14:00 才退房，抵達嘉義將延後至 <strong>17:30–18:00</strong> 且須天黑後開回虎尾！建議改為 <strong>11:00 正常退房</strong>，或改走恆春早午餐後直接北返。</div>');
         }
 
-        function buildDay(title, steps) {
-          return '<article class="day-card"><div class="day-card-head"><span class="day-pill">' + title.split('｜')[0] + '</span><strong>' + title.split('｜')[1] + '</strong></div><ol class="timeline-list">' +
-            steps.map(function (st) { return '<li><span class="tl-time">' + st[0] + '</span><span>' + st[1] + '</span></li>'; }).join('') +
-            '</ol></article>';
+        function buildJourneyDay(dayKey, fullTitle, driveMins, gmapsUrl, steps) {
+          if (state.timelineDayFilter !== 'all' && state.timelineDayFilter !== dayKey) return '';
+          var parts = fullTitle.split('｜');
+          var dayPillTxt = parts[0] + '｜' + parts[1];
+          var themeTxt = parts[2] || '';
+          var railHtml = steps.map(function (st, idx) {
+            var isLast = idx === steps.length - 1;
+            var dotCls = 'tl-dot' + (st.kind ? (' kind-' + st.kind) : '');
+            var subGridHtml = (Array.isArray(st.subChips) && st.subChips.length)
+              ? ('<div class="tl-subgrid">' + st.subChips.map(function (c) {
+                  return '<div class="tl-subchip' + (c.hi ? ' is-highlight' : '') + '"><strong>' + escapeHtml(c.t) + '</strong>' + escapeHtml(c.txt) + '</div>';
+                }).join('') + '</div>')
+              : '';
+            var moreHtml = st.more
+              ? ('<details class="tl-more"><summary>備案與細節 ▾</summary><div class="tl-more-body">' + st.more + '</div></details>')
+              : '';
+            var mapChip = st.mapQuery
+              ? ('<a class="tl-map-link" href="' + buildGmapsSearchUrl(st.mapQuery) + '" target="_blank" rel="noopener noreferrer">📍 地圖</a>')
+              : '';
+            var stopLi = '<li class="tl-stop">' +
+              '<div class="tl-rail-col"><span class="' + dotCls + '"></span>' + (isLast && !st.legAfter ? '' : '<span class="tl-stem"></span>') + '</div>' +
+              '<div class="tl-stop-card' + (st.warn ? ' is-warn' : '') + '">' +
+                '<div class="tl-stop-top">' +
+                  '<div class="tl-stop-top-left">' +
+                    '<span class="tl-time">' + escapeHtml(st.time) + '</span>' +
+                    '<span class="tl-title">' + st.title + '</span>' +
+                    (st.badge || '') +
+                  '</div>' +
+                  mapChip +
+                '</div>' +
+                '<p class="tl-summary">' + st.summary + '</p>' +
+                subGridHtml +
+                moreHtml +
+              '</div>' +
+            '</li>';
+
+            var legLi = (!isLast && st.legAfter)
+              ? ('<li class="tl-drive-leg"><div class="tl-leg-rail"><span class="tl-leg-stem"></span></div><span class="tl-leg-pill' + (st.legWarn ? ' is-warn' : '') + '">🚗 ' + escapeHtml(st.legAfter) + '</span></li>')
+              : '';
+            return stopLi + legLi;
+          }).join('');
+
+          return '<article class="day-card">' +
+            '<div class="day-card-head">' +
+              '<div class="day-head-left"><span class="day-pill">' + escapeHtml(dayPillTxt) + '</span><strong>' + escapeHtml(themeTxt) + '</strong></div>' +
+              '<div class="day-head-right">' +
+                '<span class="day-drive-chip">🚗 開車約 ' + escapeHtml(formatDurationZh(driveMins)) + '</span>' +
+                '<a class="day-map-btn" href="' + gmapsUrl + '" target="_blank" rel="noopener noreferrer">🗺️ 當日導航 ↗</a>' +
+              '</div>' +
+            '</div>' +
+            '<ol class="journey-rail">' + railHtml + '</ol>' +
+          '</article>';
         }
+
         document.getElementById('ov-timeline-container').innerHTML =
           '<div class="timeline-grid">' +
-            buildDay(d1Date + '｜南下海生館夜宿', d1Steps) +
-            buildDay(d2Date + '｜恆春慢食・夕陽放空・海景好眠', d2Steps) +
-            buildDay(d3Date + '｜' + (winObj.id === 'window_b' ? '避春節前錯峰北返' : '悠閒北返嘉義虎尾'), d3Steps) +
+            buildJourneyDay('d1', d1Date + '｜南下海生館夜宿', route.d1Mins, route.gmapsD1, d1Steps) +
+            buildJourneyDay('d2', d2Date + '｜恆春慢食・夕陽放空・海景好眠', route.d2Mins, route.gmapsD2, d2Steps) +
+            buildJourneyDay('d3', d3Date + '｜' + (winObj.id === 'window_b' ? '避春節前錯峰北返' : '悠閒北返嘉義虎尾'), route.d3Mins, route.gmapsD3, d3Steps) +
           '</div>' +
           (smartAlerts.length ? ('<div class="alerts-grid" id="ov-timeline-smart-alerts" style="margin-top:12px;">' + smartAlerts.join('') + '</div>') : '');
       }
@@ -6101,6 +7778,10 @@
           if (group === 'party_car' && TRANSPORT_CONFIGS[val]) state.calcConfig.partyCar = val;
           if (group === 'window' && WINDOWS_DATA.some(function (w) { return w.id === val; })) state.calcConfig.window = val;
           if (group === 'zone' && ZONES_DATA.some(function (z) { return z.id === val; })) state.calcConfig.zone = val;
+          if (['stay', 'd2_dinner', 'd2_tea', 'd3_return'].indexOf(group) !== -1) {
+            state.preview = state.preview || {};
+            state.preview[group] = val;
+          }
           if (group === 'stay') {
             var sObj = VERIFIED_STAYS.find(function (s) { return s.id === val; });
             if (sObj && sObj.tiers.length && sObj.tiers.indexOf(state.calcConfig.stayTier) === -1) {
@@ -6202,6 +7883,10 @@
         if (group === 'party_car' && TRANSPORT_CONFIGS[val]) state.calcConfig.partyCar = val;
         if (group === 'window') state.calcConfig.window = val;
         if (group === 'zone') state.calcConfig.zone = val;
+        if (['stay', 'd2_dinner', 'd2_tea', 'd3_return'].indexOf(group) !== -1) {
+          state.preview = state.preview || {};
+          state.preview[group] = val;
+        }
         if (group === 'stay') {
           var sObj = VERIFIED_STAYS.find(function (s) { return s.id === val; });
           if (sObj && sObj.tiers.length && sObj.tiers.indexOf(state.calcConfig.stayTier) === -1) {
@@ -6221,11 +7906,11 @@
         var winObj = WINDOWS_DATA.find(function (w) { return w.id === cfg.window; }) || WINDOWS_DATA[0];
         var zoneObj = ZONES_DATA.find(function (z) { return z.id === cfg.zone; }) || ZONES_DATA[0];
         var tc = TRANSPORT_CONFIGS[cfg.partyCar] || TRANSPORT_CONFIGS['2p-1car'];
-        var activeVotes = state.votes[state.activeVoter] || {};
-        var stayId = activeVotes.stay || state.votes.voter1.stay || 'fahaus';
-        var dinnerId = activeVotes.d2_dinner || state.votes.voter1.d2_dinner || 'piccolo_polpo';
-        var teaId = activeVotes.d2_tea || state.votes.voter1.d2_tea || 'jyojyo';
-        var returnId = activeVotes.d3_return || state.votes.voter1.d3_return || 'route_b_chiayi';
+        var sel = getEffectiveTripSelections(winObj);
+        var stayId = sel.stay;
+        var dinnerId = sel.d2_dinner;
+        var teaId = sel.d2_tea;
+        var returnId = sel.d3_return;
         var sObj = VERIFIED_STAYS.find(function (s) { return s.id === stayId; });
         var dObj = DINNER_OPTIONS.find(function (d) { return d.id === dinnerId; });
         var tObj = TEA_OPTIONS.find(function (t) { return t.id === teaId; });
@@ -6377,6 +8062,23 @@
           }
           return;
         }
+        if (t && t.matches('[data-preview-select]')) {
+          var pKey = t.getAttribute('data-preview-select');
+          if (['stay', 'd2_dinner', 'd2_tea', 'd3_return'].indexOf(pKey) !== -1 && isValidChoice(pKey, t.value)) {
+            state.preview = state.preview || {};
+            state.preview[pKey] = t.value;
+            if (pKey === 'stay') {
+              var sObj = VERIFIED_STAYS.find(function (s) { return s.id === t.value; });
+              if (sObj && sObj.tiers.length && sObj.tiers.indexOf(state.calcConfig.stayTier) === -1) {
+                state.calcConfig.stayTier = sObj.tiers[0];
+              }
+            }
+            saveState();
+            renderAll();
+            showToast('已切換預覽：' + findShortLabel(pKey, t.value) + '（僅預覽，不影響隊友投票）');
+          }
+          return;
+        }
         if (t && t.matches('input.choice-radio')) {
           var grp = t.getAttribute('data-vote-group');
           if (grp) applyChoice(grp, t.value);
@@ -6512,6 +8214,56 @@
           return;
         }
 
+        var mapViewBtn = target.closest('[data-map-view]');
+        if (mapViewBtn) {
+          var mv = mapViewBtn.getAttribute('data-map-view');
+          if (mv === 'macro' || mv === 'hengchun') {
+            state.mapView = mv;
+            state.selectedMapNode = '';
+            saveState();
+            renderAll();
+          }
+          return;
+        }
+
+        var mapDayBtn = target.closest('[data-map-day]');
+        if (mapDayBtn) {
+          var md = mapDayBtn.getAttribute('data-map-day');
+          if (['all', 'd1', 'd2', 'd3'].indexOf(md) !== -1) {
+            state.mapDayFilter = md;
+            renderAll();
+          }
+          return;
+        }
+
+        var mapNodeEl = target.closest('[data-map-node]');
+        if (mapNodeEl) {
+          state.selectedMapNode = mapNodeEl.getAttribute('data-map-node') || '';
+          renderAll();
+          return;
+        }
+
+        var tlDayBtn = target.closest('[data-tl-day]');
+        if (tlDayBtn) {
+          var td = tlDayBtn.getAttribute('data-tl-day');
+          if (['all', 'd1', 'd2', 'd3'].indexOf(td) !== -1) {
+            state.timelineDayFilter = td;
+            saveState();
+            renderAll();
+          }
+          return;
+        }
+
+        var jumpBtn = target.closest('[data-jump-to]');
+        if (jumpBtn) {
+          var jumpId = jumpBtn.getAttribute('data-jump-to');
+          var jumpTarget = jumpId ? document.getElementById(jumpId) : null;
+          if (jumpTarget && typeof jumpTarget.scrollIntoView === 'function') {
+            jumpTarget.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          return;
+        }
+
         var cmpFilter = target.closest('[data-cmp-stay-filter]');
         if (cmpFilter) {
           state.compareStayFilter = cmpFilter.getAttribute('data-cmp-stay-filter');
@@ -6583,6 +8335,7 @@
             }
             state.votes[activeId] = {};
             state.multiPicks[activeId] = {};
+            state.preview = { stay: '', d2_dinner: '', d2_tea: '', d3_return: '' };
             bumpVoterUpdatedAt(activeId);
             saveState();
             renderAll();
@@ -6618,6 +8371,12 @@
             state.calcConfig.zone = 'kelp_forest';
             state.calcConfig.stayTier = 'mid_premium';
             state.stayFilterMode = 'all';
+            state.preview = {
+              stay: base.stay,
+              d2_dinner: base.d2_dinner,
+              d2_tea: base.d2_tea,
+              d3_return: base.d3_return
+            };
             saveState();
             renderAll();
             VOTERS.forEach(function (v) { pushVoterSync(v); });
@@ -6630,6 +8389,7 @@
             state.multiPicks = { voter1: {}, voter2: {}, voter3: {}, voter4: {} };
             VOTERS.forEach(bumpVoterUpdatedAt);
             state.stayFilterMode = 'all';
+            state.preview = { stay: '', d2_dinner: '', d2_tea: '', d3_return: '' };
             saveState();
             renderAll();
             VOTERS.forEach(function (v) { pushVoterSync(v); });
@@ -6741,6 +8501,18 @@
           syncVoteTabInPlace();
           syncResultsTab();
           pushVoterSync(vid);
+        }
+      });
+
+      document.addEventListener('keydown', function (ev) {
+        if (ev.key !== 'Enter' && ev.key !== ' ') return;
+        var target = ev.target;
+        if (!target || typeof target.closest !== 'function') return;
+        var mapNodeEl = target.closest('[data-map-node]');
+        if (mapNodeEl) {
+          ev.preventDefault();
+          state.selectedMapNode = mapNodeEl.getAttribute('data-map-node') || '';
+          renderAll();
         }
       });
 
