@@ -18,6 +18,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <script>document.documentElement.classList.add('js-ready');</script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     :root {
@@ -608,15 +609,150 @@
       color: #FFFFFF;
     }
     .route-day-pills { display: flex; flex-wrap: wrap; gap: 6px; }
-    .route-svg-stage {
+    .route-basemap-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .route-map-stage {
+      position: relative;
       border-radius: var(--radius-md);
       overflow: hidden;
       border: 1px solid var(--border);
-      background: #E9F3F6;
+      background: #DFECEF;
     }
-    .route-svg { display: block; width: 100%; height: auto; }
-    .map-node { cursor: pointer; }
-    .map-node:focus-visible { outline: 2px solid var(--primary); }
+    .route-leaflet-canvas {
+      width: 100%;
+      height: 440px;
+      z-index: 1;
+      background: #DFECEF;
+    }
+    .leaflet-container {
+      font-family: "PingFang TC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", sans-serif;
+    }
+    .route-map-fit-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 420;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 6px 12px;
+      min-block-size: 34px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--primary);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+    .route-map-fit-btn:hover { background: var(--primary-soft); border-color: var(--primary); }
+    .route-map-legend {
+      position: absolute;
+      left: 10px;
+      bottom: 26px;
+      z-index: 420;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text);
+      pointer-events: none;
+      max-width: calc(100% - 20px);
+    }
+    .legend-item { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .legend-line {
+      display: inline-block;
+      width: 16px;
+      height: 3.5px;
+      border-radius: 2px;
+    }
+    .legend-line.is-dashed {
+      background: transparent !important;
+      border-top: 3px dashed currentColor;
+      height: 0;
+    }
+    .trip-pin-icon { background: transparent; border: none; }
+    .trip-pin {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transform: translate(-10px, -50%);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .trip-pin.is-left { flex-direction: row-reverse; transform: translate(calc(-100% + 10px), -50%); }
+    .trip-pin-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 800;
+      color: #FFFFFF;
+      flex-shrink: 0;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .trip-pin.is-major .trip-pin-dot { width: 22px; height: 22px; font-size: 11px; }
+    .trip-pin.is-selected .trip-pin-dot {
+      transform: scale(1.18);
+      box-shadow: 0 0 0 5px rgba(15, 76, 92, 0.25), 0 3px 10px rgba(15, 23, 42, 0.4);
+    }
+    .trip-pin-label {
+      display: inline-flex;
+      flex-direction: column;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(201, 192, 176, 0.9);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+      line-height: 1.25;
+    }
+    .trip-pin.is-selected .trip-pin-label {
+      border-color: var(--primary);
+      background: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(15, 76, 92, 0.22);
+    }
+    .trip-pin-title { font-size: 0.77rem; font-weight: 800; color: var(--text); }
+    .trip-pin-sub { font-size: 0.67rem; font-weight: 600; color: var(--text-muted); }
+    .trip-leg-icon { background: transparent; border: none; pointer-events: none; }
+    .trip-leg-badge {
+      display: inline-block;
+      transform: translate(-50%, -50%);
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.95);
+      border: 1.5px solid var(--primary);
+      font-size: 0.7rem;
+      font-weight: 800;
+      white-space: nowrap;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.16);
+    }
+    .route-map-fallback {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      gap: 8px;
+    }
     .map-verdict-banner {
       margin-top: 12px;
       padding: 12px 14px;
@@ -1507,6 +1643,11 @@
       .voter-bar { top: 48px; padding: 12px; }
       .mini-btn, .pill-btn, .jump-chip, .link-chip { min-block-size: 44px; }
     }
+    @media (max-width: 640px) {
+      .route-leaflet-canvas { height: 360px; }
+      .route-map-legend { bottom: 22px; gap: 7px; padding: 5px 9px; font-size: 0.7rem; }
+      .trip-pin-sub { display: none; }
+    }
     @media (max-width: 480px) {
       .tab-nav { padding: 0 6px; gap: 2px; }
       .tab-btn { padding: 10px 6px; font-size: 0.79rem; gap: 4px; }
@@ -1707,8 +1848,8 @@
           <div class="section-head">
             <div>
               <span class="section-eyebrow">02 · Route Map</span>
-              <h2 class="section-title">3 天路線總覽與恆春生活圈微地圖</h2>
-              <p class="section-desc" id="route-map-subtitle">各地自駕南下並於服務區或屏東海生館會合，Day 2 專注恆春西海岸與古城慢旅；點擊圖上站點看車程與地圖。</p>
+              <h2 class="section-title">3 天真實地圖總覽與恆春半島動線</h2>
+              <p class="section-desc" id="route-map-subtitle">真實台灣地圖與恆春西海岸動線，支援縮放與切換衛星實景；點擊圖上地標看車程與 Google 地圖導航。</p>
             </div>
           </div>
 
@@ -1725,7 +1866,19 @@
             </div>
           </div>
 
-          <div class="route-svg-stage" id="route-svg-wrap"></div>
+          <div class="route-basemap-row js-only-flex">
+            <div class="route-segmented" role="group" aria-label="切換底圖樣式">
+              <button type="button" class="seg-btn is-active" data-map-base="nlsc_emap">台灣地圖</button>
+              <button type="button" class="seg-btn" data-map-base="nlsc_photo">衛星實景</button>
+              <button type="button" class="seg-btn" data-map-base="carto">簡潔底圖</button>
+            </div>
+          </div>
+
+          <div class="route-map-stage" id="route-map-stage">
+            <div id="route-leaflet-map" class="route-leaflet-canvas" role="region" aria-label="屏東海生館與恆春半島真實互動地圖"></div>
+            <button type="button" class="route-map-fit-btn js-only" id="route-map-fit-btn" data-map-fit="1">重置視野</button>
+            <div class="route-map-legend" id="route-map-legend" aria-hidden="true"></div>
+          </div>
           <div id="route-verdict-wrap" class="map-verdict-banner is-sage">
             <strong>順路節奏總覽：</strong>Day 1 沿途海線午餐看海，Day 2 專注恆春半島慢遊與夕陽放空，Day 3 中午前過水底寮避車潮再悠閒北返。
           </div>
@@ -4343,6 +4496,7 @@
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script>
     (function () {
       'use strict';
@@ -4387,6 +4541,18 @@
       var RETURN_OPTIONS = [{"id": "route_b_chiayi", "badge": "悠閒北返推薦", "badgeClass": "badge-teal", "title": "方案 B｜悠閒早退房北返（關廟小憩 → 嘉義市區午餐）", "meta": "10:30–11:00 退房 → 恆春買伴手禮 → 上午過水底寮 → 關廟服務區小憩喝咖啡 → 中途停嘉義市區午餐後各自北返", "noteA": "若 Day 3 遇週四：嘉義推薦民主火雞肉飯（營業至 20:40 最從容）＋霜空珈琲或起風；14:15 後抵嘉義多數午茶點心仍開。", "noteB": "若 Day 3 遇週三：嘉義推薦民主火雞肉飯＋起風或西瓜珈琲外帶（週三霜空與八八鹿休）。", "tail": "停嘉義西市場大樓停車場（前 15 分免費、平日 NT$10/半時）步行吃火雞肉飯與咖啡，餐後各自安全返家。"}, {"id": "route_a_pingtung", "badge": "南國多玩半天", "badgeClass": "badge-sage", "title": "方案 A｜南國加碼慢玩（恆春午餐或屏東屏菸 1936＋勝利星村）", "meta": "11:00 退房 → 恆春先吃午餐（務必 14:30 前過水底寮）或 上午先過水底寮進屏東《屏菸 1936（室內停車塔 NT$20/hr）》＋《勝利星村》看展", "noteA": "Window A（01/28 週四）：恆春午餐可選 虎炊稻 2.0／恆。好蔬食／藍色海遇（❌ 波波廚房週四休）；屏菸 1936 與勝利星村週四皆開！", "noteB": "Window B（02/03 週三）：恆春午餐可選 虎炊稻 2.0／波波廚房／藍色海遇（❌ 恆。好蔬食週三休）；屏菸 1936 與勝利星村週三皆開！", "tail": "關廟服務區小憩 20 分後北上，可依同行夥伴所在地各自返家或中途嘉義聚餐。"}];
       var BUDGET_MATRIX = [{"combo_id": "2p-1car__kelp_forest__budget_boutique", "party_car": "2p-1car", "party_size": 2, "cars": 1, "aquarium_zone": "kelp_forest", "stay_tier": "budget_boutique", "components_total_twd": {"aquarium": 5360, "stay": [3500, 4600], "transport": [1480, 1880], "dining": [3700, 7100]}, "group_total_twd": [14040, 18940], "per_person_total_twd": [7020, 9470], "with_10pct_contingency_group_twd": [15440, 20830], "with_10pct_contingency_per_person_twd": [7720, 10415], "with_15pct_contingency_group_twd": [16150, 21780], "with_15pct_contingency_per_person_twd": [8075, 10890]}, {"combo_id": "2p-1car__kelp_forest__mid_premium", "party_car": "2p-1car", "party_size": 2, "cars": 1, "aquarium_zone": "kelp_forest", "stay_tier": "mid_premium", "components_total_twd": {"aquarium": 5360, "stay": [4800, 6500], "transport": [1480, 1880], "dining": [3700, 7100]}, "group_total_twd": [15340, 20840], "per_person_total_twd": [7670, 10420], "with_10pct_contingency_group_twd": [16870, 22920], "with_10pct_contingency_per_person_twd": [8435, 11460], "with_15pct_contingency_group_twd": [17640, 23970], "with_15pct_contingency_per_person_twd": [8820, 11985]}, {"combo_id": "2p-1car__kelp_forest__flagship_seaview", "party_car": "2p-1car", "party_size": 2, "cars": 1, "aquarium_zone": "kelp_forest", "stay_tier": "flagship_seaview", "components_total_twd": {"aquarium": 5360, "stay": [7000, 14000], "transport": [1480, 1880], "dining": [3700, 7100]}, "group_total_twd": [17540, 28340], "per_person_total_twd": [8770, 14170], "with_10pct_contingency_group_twd": [19290, 31170], "with_10pct_contingency_per_person_twd": [9645, 15585], "with_15pct_contingency_group_twd": [20170, 32590], "with_15pct_contingency_per_person_twd": [10085, 16295]}, {"combo_id": "2p-1car__undersea_tunnel__budget_boutique", "party_car": "2p-1car", "party_size": 2, "cars": 1, "aquarium_zone": "undersea_tunnel", "stay_tier": "budget_boutique", "components_total_twd": {"aquarium": 6760, "stay": [3500, 4600], "transport": [1480, 1880], "dining": [3340, 6700]}, "group_total_twd": [15080, 19940], "per_person_total_twd": [7540, 9970], "with_10pct_contingency_group_twd": [16590, 21930], "with_10pct_contingency_per_person_twd": [8295, 10965], "with_15pct_contingency_group_twd": [17340, 22930], "with_15pct_contingency_per_person_twd": [8670, 11465]}, {"combo_id": "2p-1car__undersea_tunnel__mid_premium", "party_car": "2p-1car", "party_size": 2, "cars": 1, "aquarium_zone": "undersea_tunnel", "stay_tier": "mid_premium", "components_total_twd": {"aquarium": 6760, "stay": [4800, 6500], "transport": [1480, 1880], "dining": [3340, 6700]}, "group_total_twd": [16380, 21840], "per_person_total_twd": [8190, 10920], "with_10pct_contingency_group_twd": [18020, 24020], "with_10pct_contingency_per_person_twd": [9010, 12010], "with_15pct_contingency_group_twd": [18840, 25120], "with_15pct_contingency_per_person_twd": [9420, 12560]}, {"combo_id": "2p-1car__undersea_tunnel__flagship_seaview", "party_car": "2p-1car", "party_size": 2, "cars": 1, "aquarium_zone": "undersea_tunnel", "stay_tier": "flagship_seaview", "components_total_twd": {"aquarium": 6760, "stay": [7000, 14000], "transport": [1480, 1880], "dining": [3340, 6700]}, "group_total_twd": [18580, 29340], "per_person_total_twd": [9290, 14670], "with_10pct_contingency_group_twd": [20440, 32270], "with_10pct_contingency_per_person_twd": [10220, 16135], "with_15pct_contingency_group_twd": [21370, 33740], "with_15pct_contingency_per_person_twd": [10685, 16870]}, {"combo_id": "4p-1car__kelp_forest__budget_boutique", "party_car": "4p-1car", "party_size": 4, "cars": 1, "aquarium_zone": "kelp_forest", "stay_tier": "budget_boutique", "components_total_twd": {"aquarium": 10720, "stay": [7200, 9200], "transport": [1560, 1940], "dining": [7400, 14200]}, "group_total_twd": [26880, 36060], "per_person_total_twd": [6720, 9015], "with_10pct_contingency_group_twd": [29570, 39670], "with_10pct_contingency_per_person_twd": [7392, 9918], "with_15pct_contingency_group_twd": [30910, 41470], "with_15pct_contingency_per_person_twd": [7728, 10368]}, {"combo_id": "4p-1car__kelp_forest__mid_premium", "party_car": "4p-1car", "party_size": 4, "cars": 1, "aquarium_zone": "kelp_forest", "stay_tier": "mid_premium", "components_total_twd": {"aquarium": 10720, "stay": [9500, 13000], "transport": [1560, 1940], "dining": [7400, 14200]}, "group_total_twd": [29180, 39860], "per_person_total_twd": [7295, 9965], "with_10pct_contingency_group_twd": [32100, 43850], "with_10pct_contingency_per_person_twd": [8025, 10962], "with_15pct_contingency_group_twd": [33560, 45840], "with_15pct_contingency_per_person_twd": [8390, 11460]}, {"combo_id": "4p-1car__kelp_forest__flagship_seaview", "party_car": "4p-1car", "party_size": 4, "cars": 1, "aquarium_zone": "kelp_forest", "stay_tier": "flagship_seaview", "components_total_twd": {"aquarium": 10720, "stay": [13000, 25000], "transport": [1560, 1940], "dining": [7400, 14200]}, "group_total_twd": [32680, 51860], "per_person_total_twd": [8170, 12965], "with_10pct_contingency_group_twd": [35950, 57050], "with_10pct_contingency_per_person_twd": [8988, 14262], "with_15pct_contingency_group_twd": [37580, 59640], "with_15pct_contingency_per_person_twd": [9395, 14910]}, {"combo_id": "4p-1car__undersea_tunnel__budget_boutique", "party_car": "4p-1car", "party_size": 4, "cars": 1, "aquarium_zone": "undersea_tunnel", "stay_tier": "budget_boutique", "components_total_twd": {"aquarium": 13520, "stay": [7200, 9200], "transport": [1560, 1940], "dining": [6680, 13400]}, "group_total_twd": [28960, 38060], "per_person_total_twd": [7240, 9515], "with_10pct_contingency_group_twd": [31860, 41870], "with_10pct_contingency_per_person_twd": [7965, 10468], "with_15pct_contingency_group_twd": [33300, 43770], "with_15pct_contingency_per_person_twd": [8325, 10942]}, {"combo_id": "4p-1car__undersea_tunnel__mid_premium", "party_car": "4p-1car", "party_size": 4, "cars": 1, "aquarium_zone": "undersea_tunnel", "stay_tier": "mid_premium", "components_total_twd": {"aquarium": 13520, "stay": [9500, 13000], "transport": [1560, 1940], "dining": [6680, 13400]}, "group_total_twd": [31260, 41860], "per_person_total_twd": [7815, 10465], "with_10pct_contingency_group_twd": [34390, 46050], "with_10pct_contingency_per_person_twd": [8598, 11512], "with_15pct_contingency_group_twd": [35950, 48140], "with_15pct_contingency_per_person_twd": [8988, 12035]}, {"combo_id": "4p-1car__undersea_tunnel__flagship_seaview", "party_car": "4p-1car", "party_size": 4, "cars": 1, "aquarium_zone": "undersea_tunnel", "stay_tier": "flagship_seaview", "components_total_twd": {"aquarium": 13520, "stay": [13000, 25000], "transport": [1560, 1940], "dining": [6680, 13400]}, "group_total_twd": [34760, 53860], "per_person_total_twd": [8690, 13465], "with_10pct_contingency_group_twd": [38240, 59250], "with_10pct_contingency_per_person_twd": [9560, 14812], "with_15pct_contingency_group_twd": [39970, 61940], "with_15pct_contingency_per_person_twd": [9992, 15485]}, {"combo_id": "4p-2car__kelp_forest__budget_boutique", "party_car": "4p-2car", "party_size": 4, "cars": 2, "aquarium_zone": "kelp_forest", "stay_tier": "budget_boutique", "components_total_twd": {"aquarium": 10720, "stay": [7200, 9200], "transport": [2840, 3760], "dining": [7400, 14200]}, "group_total_twd": [28160, 37880], "per_person_total_twd": [7040, 9470], "with_10pct_contingency_group_twd": [30980, 41670], "with_10pct_contingency_per_person_twd": [7745, 10418], "with_15pct_contingency_group_twd": [32380, 43560], "with_15pct_contingency_per_person_twd": [8095, 10890], "car2_origin_variants": {"yunchia": {"group_total_twd": [28160, 37880], "per_person_total_twd": [7040, 9470]}, "tainan": {"group_total_twd": [27780, 37310], "per_person_total_twd": [6945, 9328]}, "kaohsiung": {"group_total_twd": [27350, 36820], "per_person_total_twd": [6838, 9205]}}}, {"combo_id": "4p-2car__kelp_forest__mid_premium", "party_car": "4p-2car", "party_size": 4, "cars": 2, "aquarium_zone": "kelp_forest", "stay_tier": "mid_premium", "components_total_twd": {"aquarium": 10720, "stay": [9500, 13000], "transport": [2840, 3760], "dining": [7400, 14200]}, "group_total_twd": [30460, 41680], "per_person_total_twd": [7615, 10420], "with_10pct_contingency_group_twd": [33510, 45850], "with_10pct_contingency_per_person_twd": [8378, 11462], "with_15pct_contingency_group_twd": [35030, 47930], "with_15pct_contingency_per_person_twd": [8758, 11982], "car2_origin_variants": {"yunchia": {"group_total_twd": [30460, 41680], "per_person_total_twd": [7615, 10420]}, "tainan": {"group_total_twd": [30080, 41110], "per_person_total_twd": [7520, 10278]}, "kaohsiung": {"group_total_twd": [29650, 40620], "per_person_total_twd": [7412, 10155]}}}, {"combo_id": "4p-2car__kelp_forest__flagship_seaview", "party_car": "4p-2car", "party_size": 4, "cars": 2, "aquarium_zone": "kelp_forest", "stay_tier": "flagship_seaview", "components_total_twd": {"aquarium": 10720, "stay": [13000, 25000], "transport": [2840, 3760], "dining": [7400, 14200]}, "group_total_twd": [33960, 53680], "per_person_total_twd": [8490, 13420], "with_10pct_contingency_group_twd": [37360, 59050], "with_10pct_contingency_per_person_twd": [9340, 14762], "with_15pct_contingency_group_twd": [39050, 61730], "with_15pct_contingency_per_person_twd": [9762, 15432], "car2_origin_variants": {"yunchia": {"group_total_twd": [33960, 53680], "per_person_total_twd": [8490, 13420]}, "tainan": {"group_total_twd": [33580, 53110], "per_person_total_twd": [8395, 13278]}, "kaohsiung": {"group_total_twd": [33150, 52620], "per_person_total_twd": [8288, 13155]}}}, {"combo_id": "4p-2car__undersea_tunnel__budget_boutique", "party_car": "4p-2car", "party_size": 4, "cars": 2, "aquarium_zone": "undersea_tunnel", "stay_tier": "budget_boutique", "components_total_twd": {"aquarium": 13520, "stay": [7200, 9200], "transport": [2840, 3760], "dining": [6680, 13400]}, "group_total_twd": [30240, 39880], "per_person_total_twd": [7560, 9970], "with_10pct_contingency_group_twd": [33260, 43870], "with_10pct_contingency_per_person_twd": [8315, 10968], "with_15pct_contingency_group_twd": [34780, 45860], "with_15pct_contingency_per_person_twd": [8695, 11465], "car2_origin_variants": {"yunchia": {"group_total_twd": [30240, 39880], "per_person_total_twd": [7560, 9970]}, "tainan": {"group_total_twd": [29860, 39310], "per_person_total_twd": [7465, 9828]}, "kaohsiung": {"group_total_twd": [29430, 38820], "per_person_total_twd": [7358, 9705]}}}, {"combo_id": "4p-2car__undersea_tunnel__mid_premium", "party_car": "4p-2car", "party_size": 4, "cars": 2, "aquarium_zone": "undersea_tunnel", "stay_tier": "mid_premium", "components_total_twd": {"aquarium": 13520, "stay": [9500, 13000], "transport": [2840, 3760], "dining": [6680, 13400]}, "group_total_twd": [32540, 43680], "per_person_total_twd": [8135, 10920], "with_10pct_contingency_group_twd": [35790, 48050], "with_10pct_contingency_per_person_twd": [8948, 12012], "with_15pct_contingency_group_twd": [37420, 50230], "with_15pct_contingency_per_person_twd": [9355, 12558], "car2_origin_variants": {"yunchia": {"group_total_twd": [32540, 43680], "per_person_total_twd": [8135, 10920]}, "tainan": {"group_total_twd": [32160, 43110], "per_person_total_twd": [8040, 10778]}, "kaohsiung": {"group_total_twd": [31730, 42620], "per_person_total_twd": [7932, 10655]}}}, {"combo_id": "4p-2car__undersea_tunnel__flagship_seaview", "party_car": "4p-2car", "party_size": 4, "cars": 2, "aquarium_zone": "undersea_tunnel", "stay_tier": "flagship_seaview", "components_total_twd": {"aquarium": 13520, "stay": [13000, 25000], "transport": [2840, 3760], "dining": [6680, 13400]}, "group_total_twd": [36040, 55680], "per_person_total_twd": [9010, 13920], "with_10pct_contingency_group_twd": [39640, 61250], "with_10pct_contingency_per_person_twd": [9910, 15312], "with_15pct_contingency_group_twd": [41450, 64030], "with_15pct_contingency_per_person_twd": [10362, 16008], "car2_origin_variants": {"yunchia": {"group_total_twd": [36040, 55680], "per_person_total_twd": [9010, 13920]}, "tainan": {"group_total_twd": [35660, 55110], "per_person_total_twd": [8915, 13778]}, "kaohsiung": {"group_total_twd": [35230, 54620], "per_person_total_twd": [8808, 13655]}}}];
       var INTENTION_OPTIONS = [{"id": "interested_sure", "badge": "確定想跟", "badgeClass": "badge-teal", "title": "有興趣，時間對得上就一起去", "meta": "先加入統計人數，等大家喬出交集日期再一起訂房", "note": "可再搭配下方「可以的寒假日期」複選你有空的區間，或先選「時間都還在喬」。"}, {"id": "interested_maybe", "badge": "觀望中", "badgeClass": "badge-stone", "title": "有興趣但要看最後日期與預算", "meta": "視最後敲定的天數、展區與分攤預算再決定", "note": "一樣歡迎先投下你偏好的民宿與晚餐，讓大家知道你的口味。"}, {"id": "with_plus1", "badge": "預計 +1", "badgeClass": "badge-sage", "title": "預計帶伴侶或朋友一起（+1）", "meta": "評估人數與海景雙人房配房時會多抓 1 個名額", "note": "若同行者也想自己挑民宿或餐廳，可以點「＋ 新增一位朋友」分開填或直接由你代表。"}, {"id": "can_drive", "badge": "可出車共乘", "badgeClass": "badge-amber", "title": "我可以開車，歡迎一起共乘分攤油資", "meta": "依實際出發地於國道服務區或屏東海生館會合", "note": "行前會再依人數確認車位與軟式行李容量，大家分攤油資與過路費超省。"}];
+      var ROUTE_GEOMETRIES = {"macro": {"north_feeder": [[23.47874, 120.4416], [23.47524, 120.44119], [23.47631, 120.45359], [23.46521, 120.45483], [23.45179, 120.46054], [23.4353, 120.45121], [23.43134, 120.45027], [23.43327, 120.45996], [23.42978, 120.46596], [23.42782, 120.46681], [23.41978, 120.46247], [23.41523, 120.4583], [23.41239, 120.45306], [23.40878, 120.43974], [23.4057, 120.43562], [23.40112, 120.43243], [23.39298, 120.42996], [23.38521, 120.42975], [23.35237, 120.43889], [23.34439, 120.43901], [23.3284, 120.43137], [23.31031, 120.42541], [23.30514, 120.42002], [23.29583, 120.403], [23.28788, 120.3969], [23.28849, 120.39592], [23.28844, 120.39972], [23.28738, 120.40036], [23.28629, 120.39905]], "d1_early": [[23.28629, 120.39905], [23.27051, 120.37834], [23.23979, 120.36372], [23.17059, 120.35343], [23.11555, 120.32818], [22.98561, 120.32032], [22.95197, 120.35389], [22.91445, 120.3494], [22.87018, 120.36286], [22.82197, 120.41902], [22.77654, 120.42991], [22.75275, 120.49287], [22.68772, 120.56182], [22.59216, 120.52489], [22.50329, 120.52521], [22.42, 120.58305], [22.34799, 120.60856], [22.30787, 120.64176], [22.25841, 120.653], [22.19467, 120.69205], [22.09305, 120.71839], [22.04575, 120.69933]], "d1_coffee_lang": [[23.28629, 120.39905], [23.27051, 120.37834], [23.23979, 120.36372], [23.17059, 120.35343], [23.11555, 120.32818], [22.98561, 120.32032], [22.95197, 120.35389], [22.91445, 120.3494], [22.87018, 120.36286], [22.82197, 120.41902], [22.77654, 120.42991], [22.75275, 120.49287], [22.68878, 120.56138], [22.59216, 120.52489], [22.50329, 120.52521], [22.42, 120.58305], [22.33508, 120.61506], [22.30744, 120.64198], [22.26382, 120.65238], [22.19467, 120.69205], [22.10632, 120.71668], [22.0703, 120.71377], [22.05117, 120.69894], [22.04575, 120.69933]], "d1_yemen": [[23.28629, 120.39905], [23.27051, 120.37834], [23.23979, 120.36372], [23.17059, 120.35343], [23.11555, 120.32818], [22.98664, 120.32009], [22.95197, 120.35389], [22.91445, 120.3494], [22.87018, 120.36286], [22.82197, 120.41902], [22.77654, 120.42991], [22.75275, 120.49287], [22.68878, 120.56138], [22.66945, 120.56029], [22.63013, 120.5342], [22.53533, 120.51888], [22.49178, 120.52912], [22.49217, 120.53888], [22.45686, 120.55109], [22.41916, 120.58348], [22.36366, 120.59417], [22.30787, 120.64176], [22.25841, 120.653], [22.19467, 120.69205], [22.09305, 120.71839], [22.05117, 120.69894], [22.04575, 120.69933]], "d3_route_a": [[22.04575, 120.69933], [22.09305, 120.71847], [22.19477, 120.69211], [22.25857, 120.65304], [22.30793, 120.64189], [22.34819, 120.60859], [22.4198, 120.58329], [22.49861, 120.52676], [22.54066, 120.51884], [22.63758, 120.53855], [22.66393, 120.505], [22.66922, 120.4945], [22.69253, 120.50229], [22.71528, 120.52916], [22.75284, 120.49294], [22.77675, 120.42991], [22.8206, 120.42031], [22.87021, 120.36298], [22.92947, 120.3528], [22.95346, 120.35337], [22.98682, 120.32021], [23.11276, 120.32776], [23.16953, 120.35326], [23.21431, 120.35638], [23.26787, 120.37706], [23.30892, 120.42454], [23.34201, 120.43843], [23.39947, 120.43189], [23.42858, 120.46895], [23.43205, 120.45058], [23.45179, 120.46054], [23.47631, 120.45359], [23.47874, 120.4416]], "d3_route_b": [[22.04575, 120.69933], [22.09305, 120.71847], [22.19477, 120.69211], [22.25857, 120.65304], [22.30793, 120.64189], [22.34819, 120.60859], [22.4198, 120.58329], [22.50331, 120.5253], [22.59213, 120.525], [22.68722, 120.56215], [22.75211, 120.49406], [22.77675, 120.42991], [22.8206, 120.42031], [22.87021, 120.36298], [22.92947, 120.3528], [22.95346, 120.35337], [22.98682, 120.32021], [23.11276, 120.32776], [23.16953, 120.35326], [23.21431, 120.35638], [23.26787, 120.37706], [23.30892, 120.42454], [23.34201, 120.43843], [23.39947, 120.43189], [23.42858, 120.46895], [23.43205, 120.45058], [23.45179, 120.46054], [23.47631, 120.45359], [23.47874, 120.4416]]}, "hengchun": {"baisha|hengchun": [[21.95123, 120.71883], [21.95407, 120.71781], [21.95426, 120.7171], [21.95335, 120.71643], [21.95623, 120.71578], [21.95578, 120.71319], [21.96616, 120.71475], [21.97098, 120.71761], [21.9736, 120.71813], [21.97611, 120.72121], [21.97218, 120.7271], [21.97234, 120.72875], [21.97412, 120.7311], [21.97582, 120.73106], [21.97976, 120.72922], [21.98136, 120.7303], [21.98434, 120.72898], [21.98728, 120.73407], [21.98849, 120.73855], [21.99358, 120.74644], [21.999, 120.74434], [22.00239, 120.74522]], "baisha|hongchai": [[21.95123, 120.71883], [21.95175, 120.71891], [21.95257, 120.71816], [21.95407, 120.71781], [21.95426, 120.7171], [21.95319, 120.71673], [21.95335, 120.71643], [21.9545, 120.71655], [21.95498, 120.71631], [21.95544, 120.71636], [21.95556, 120.71603], [21.95623, 120.71578], [21.95637, 120.71542], [21.95634, 120.71446], [21.95578, 120.71319], [21.96016, 120.71351], [21.96377, 120.71438], [21.96573, 120.71466], [21.96677, 120.715], [21.96858, 120.71618], [21.96881, 120.71601], [21.96949, 120.71611], [21.97117, 120.717], [21.97162, 120.71688], [21.97181, 120.71661]], "baisha|houwan": [[21.95123, 120.71883], [21.95407, 120.71781], [21.95426, 120.7171], [21.95335, 120.71643], [21.95623, 120.71578], [21.95578, 120.71319], [21.96616, 120.71475], [21.97098, 120.71761], [21.97387, 120.71829], [21.976, 120.7208], [21.97595, 120.72193], [21.97218, 120.7271], [21.97234, 120.72875], [21.97412, 120.7311], [21.97582, 120.73106], [21.97985, 120.72921], [21.98136, 120.7303], [21.98425, 120.72897], [21.98647, 120.73265], [21.99365, 120.73227], [21.99988, 120.72975], [22.00558, 120.72644], [22.00963, 120.72546], [22.01187, 120.72566], [22.01869, 120.72238], [22.02379, 120.72099], [22.02825, 120.71823], [22.03034, 120.71839], [22.03443, 120.71654], [22.0385, 120.71603], [22.04466, 120.71272], [22.0465, 120.71315], [22.04888, 120.71125], [22.05079, 120.71136], [22.04848, 120.70415], [22.04632, 120.70264], [22.04659, 120.70142], [22.04575, 120.69933]], "baisha|nanwan": [[21.95123, 120.71883], [21.94854, 120.71801], [21.947, 120.71817], [21.94676, 120.71789], [21.94569, 120.7179], [21.9437, 120.7187], [21.94233, 120.71969], [21.94389, 120.72083], [21.94674, 120.72077], [21.94789, 120.72167], [21.94879, 120.72125], [21.95146, 120.72164], [21.95151, 120.7237], [21.95361, 120.72853], [21.95399, 120.73099], [21.95682, 120.73542], [21.95713, 120.73642], [21.95891, 120.73799], [21.95993, 120.73989], [21.96288, 120.74068], [21.96497, 120.74052], [21.96681, 120.74376], [21.96932, 120.74979], [21.96911, 120.75323], [21.97007, 120.756], [21.966, 120.75795], [21.96241, 120.76075], [21.96108, 120.76308], [21.96054, 120.7629]], "baisha|tougou": [[21.95123, 120.71883], [21.95407, 120.71781], [21.95426, 120.7171], [21.95335, 120.71643], [21.95623, 120.71578], [21.95578, 120.71319], [21.96616, 120.71475], [21.97098, 120.71761], [21.97387, 120.71829], [21.976, 120.7208], [21.97595, 120.72193], [21.97218, 120.7271], [21.97234, 120.72875], [21.97412, 120.7311], [21.97582, 120.73106], [21.97985, 120.72921], [21.98136, 120.7303], [21.98425, 120.72897], [21.98647, 120.73265], [21.99365, 120.73227], [21.99988, 120.72975], [22.00558, 120.72644], [22.00963, 120.72546], [22.01187, 120.72566], [22.01869, 120.72238], [22.02423, 120.72075], [22.02346, 120.71871], [22.02038, 120.71497], [22.01857, 120.70845], [22.0202, 120.70753], [22.02152, 120.70839], [22.02332, 120.7077], [22.02491, 120.70653], [22.02457, 120.70557], [22.02601, 120.70392], [22.02806, 120.70273], [22.02683, 120.6999], [22.02372, 120.70089]], "baisha|wanlitong": [[21.95123, 120.71883], [21.95175, 120.71891], [21.95257, 120.71816], [21.95407, 120.71781], [21.95426, 120.7171], [21.95319, 120.71673], [21.95335, 120.71643], [21.95544, 120.71636], [21.95623, 120.71578], [21.95634, 120.71446], [21.95578, 120.71319], [21.96016, 120.71351], [21.96616, 120.71475], [21.97098, 120.71761], [21.9736, 120.71813], [21.97475, 120.71937], [21.97551, 120.71784], [21.9766, 120.71704], [21.98226, 120.71634], [21.98369, 120.71585], [21.98523, 120.71464], [21.98695, 120.71391], [21.98829, 120.71105], [21.99564, 120.70684], [21.9966, 120.70525], [21.99751, 120.70459]], "hengchun|hongchai": [[22.00239, 120.74522], [21.999, 120.74434], [21.99358, 120.74644], [21.98849, 120.73855], [21.98728, 120.73407], [21.98434, 120.72898], [21.98136, 120.7303], [21.97976, 120.72922], [21.97592, 120.73103], [21.97486, 120.73072], [21.97412, 120.7311], [21.97234, 120.72875], [21.97218, 120.7271], [21.97595, 120.72193], [21.97611, 120.72121], [21.97386, 120.71802], [21.97162, 120.71688], [21.97181, 120.71661]], "hengchun|houwan": [[22.00239, 120.74522], [22.00657, 120.74318], [22.01235, 120.74447], [22.02225, 120.74366], [22.03732, 120.7379], [22.0535, 120.72189], [22.05225, 120.71867], [22.05208, 120.71358], [22.05079, 120.71136], [22.04848, 120.70415], [22.04632, 120.70264], [22.04659, 120.70142], [22.04575, 120.69933]], "hengchun|nanwan": [[22.00239, 120.74522], [22.00089, 120.74463], [21.99877, 120.74438], [21.99144, 120.74728], [21.99103, 120.7472], [21.97159, 120.75533], [21.966, 120.75795], [21.96241, 120.76075], [21.96108, 120.76308], [21.96054, 120.7629]], "hengchun|tougou": [[22.00239, 120.74522], [22.00386, 120.74416], [22.00585, 120.74389], [22.00657, 120.74318], [22.00601, 120.7414], [22.00896, 120.73925], [22.0124, 120.73591], [22.01395, 120.73381], [22.01613, 120.73222], [22.02093, 120.72711], [22.02115, 120.72465], [22.02181, 120.72281], [22.02128, 120.72169], [22.02423, 120.72075], [22.02346, 120.71871], [22.02276, 120.71846], [22.02038, 120.71497], [22.02042, 120.71389], [22.01959, 120.7121], [22.01946, 120.71024], [22.01857, 120.70845], [22.0202, 120.70753], [22.02074, 120.70821], [22.02152, 120.70839], [22.02332, 120.7077], [22.02491, 120.70653], [22.02457, 120.70557], [22.02537, 120.70521], [22.02601, 120.70392], [22.02806, 120.70273], [22.02721, 120.70025], [22.02683, 120.6999], [22.02527, 120.70002], [22.02429, 120.70054], [22.02405, 120.70107], [22.02372, 120.70089]], "hengchun|wanlitong": [[22.00239, 120.74522], [21.999, 120.74434], [21.99358, 120.74644], [21.98849, 120.73855], [21.98728, 120.73407], [21.98434, 120.72898], [21.98136, 120.7303], [21.97976, 120.72922], [21.97592, 120.73103], [21.97486, 120.73072], [21.97412, 120.7311], [21.97253, 120.72913], [21.97215, 120.72805], [21.97247, 120.72638], [21.97395, 120.7248], [21.97609, 120.7216], [21.97594, 120.72068], [21.97494, 120.71949], [21.97573, 120.71759], [21.97684, 120.71694], [21.98226, 120.71634], [21.9866, 120.71414], [21.98738, 120.71332], [21.98783, 120.71161], [21.9888, 120.7106], [21.99137, 120.70951], [21.99434, 120.70739], [21.99564, 120.70684], [21.9966, 120.70525], [21.99751, 120.70459]], "hongchai|houwan": [[21.97181, 120.71661], [21.97386, 120.71802], [21.97611, 120.72121], [21.97218, 120.7271], [21.97234, 120.72875], [21.97412, 120.7311], [21.97582, 120.73106], [21.97985, 120.72921], [21.98136, 120.7303], [21.98425, 120.72897], [21.98647, 120.73265], [21.99365, 120.73227], [21.99988, 120.72975], [22.00558, 120.72644], [22.00963, 120.72546], [22.01187, 120.72566], [22.01869, 120.72238], [22.02379, 120.72099], [22.02825, 120.71823], [22.03034, 120.71839], [22.03443, 120.71654], [22.0385, 120.71603], [22.04466, 120.71272], [22.0465, 120.71315], [22.04888, 120.71125], [22.05079, 120.71136], [22.04848, 120.70415], [22.04632, 120.70264], [22.04659, 120.70142], [22.04575, 120.69933]], "hongchai|nanwan": [[21.97181, 120.71661], [21.97162, 120.71688], [21.97386, 120.71802], [21.97608, 120.721], [21.97595, 120.72193], [21.97247, 120.72638], [21.97212, 120.72771], [21.97253, 120.72913], [21.97496, 120.73234], [21.97519, 120.73351], [21.97496, 120.73493], [21.97415, 120.73614], [21.97149, 120.73841], [21.96497, 120.74052], [21.96681, 120.74376], [21.96926, 120.74959], [21.96911, 120.75323], [21.97007, 120.756], [21.966, 120.75795], [21.96241, 120.76075], [21.96108, 120.76308], [21.96054, 120.7629]], "hongchai|tougou": [[21.97181, 120.71661], [21.97386, 120.71802], [21.97611, 120.72121], [21.97218, 120.7271], [21.97234, 120.72875], [21.97412, 120.7311], [21.97582, 120.73106], [21.97985, 120.72921], [21.98136, 120.7303], [21.98425, 120.72897], [21.98647, 120.73265], [21.99403, 120.73217], [22.00023, 120.72958], [22.00558, 120.72644], [22.00963, 120.72546], [22.01187, 120.72566], [22.01869, 120.72238], [22.02423, 120.72075], [22.02346, 120.71871], [22.02038, 120.71497], [22.01857, 120.70845], [22.0202, 120.70753], [22.02152, 120.70839], [22.02332, 120.7077], [22.02491, 120.70653], [22.02457, 120.70557], [22.02601, 120.70392], [22.02806, 120.70273], [22.02683, 120.6999], [22.02372, 120.70089]], "hongchai|wanlitong": [[21.97181, 120.71661], [21.97162, 120.71688], [21.97386, 120.71802], [21.97475, 120.71937], [21.97551, 120.71784], [21.97684, 120.71694], [21.98192, 120.71644], [21.98369, 120.71585], [21.98523, 120.71464], [21.98695, 120.71391], [21.98783, 120.71161], [21.9888, 120.7106], [21.99137, 120.70951], [21.99434, 120.70739], [21.99564, 120.70684], [21.9966, 120.70525], [21.99751, 120.70459]], "houwan|nanwan": [[22.04575, 120.69933], [22.04579, 120.69792], [22.04397, 120.69798], [22.04401, 120.70168], [22.04839, 120.704], [22.05079, 120.71136], [22.04888, 120.71125], [22.0465, 120.71315], [22.04466, 120.71272], [22.0385, 120.71603], [22.03443, 120.71654], [22.03034, 120.71839], [22.02825, 120.71823], [22.02379, 120.72099], [22.02128, 120.72169], [22.02181, 120.72281], [22.02093, 120.72711], [22.00797, 120.74009], [22.00645, 120.73961], [22.00045, 120.74008], [21.99291, 120.74516], [21.99041, 120.74764], [21.96658, 120.75756], [21.96241, 120.76075], [21.96108, 120.76308], [21.96054, 120.7629]], "houwan|tougou": [[22.04575, 120.69933], [22.04598, 120.69846], [22.04579, 120.69792], [22.04397, 120.69798], [22.04401, 120.70168], [22.04745, 120.70315], [22.04839, 120.704], [22.05079, 120.71136], [22.04888, 120.71125], [22.0465, 120.71315], [22.04466, 120.71272], [22.0385, 120.71603], [22.03443, 120.71654], [22.03034, 120.71839], [22.02825, 120.71823], [22.02423, 120.72075], [22.02346, 120.71871], [22.02276, 120.71846], [22.02038, 120.71497], [22.02042, 120.71389], [22.01959, 120.7121], [22.01946, 120.71024], [22.01857, 120.70845], [22.0202, 120.70753], [22.02074, 120.70821], [22.02152, 120.70839], [22.02332, 120.7077], [22.02491, 120.70653], [22.02457, 120.70557], [22.02537, 120.70521], [22.02601, 120.70392], [22.02806, 120.70273], [22.02721, 120.70025], [22.02683, 120.6999], [22.02527, 120.70002], [22.02429, 120.70054], [22.02405, 120.70107], [22.02372, 120.70089]], "houwan|wanlitong": [[22.04575, 120.69933], [22.04598, 120.69846], [22.04579, 120.69792], [22.04397, 120.69798], [22.04401, 120.70168], [22.0431, 120.70127], [22.04186, 120.69877], [22.03985, 120.69674], [22.03956, 120.69513], [22.0361, 120.6904], [22.0291, 120.68743], [22.02526, 120.68726], [22.02169, 120.6884], [22.01215, 120.69408], [22.00894, 120.69411], [22.0058, 120.69503], [22.00257, 120.69712], [22.00129, 120.69844], [22.00003, 120.7007], [21.99973, 120.70214], [21.99879, 120.70358], [21.99751, 120.70459]], "nanwan|tougou": [[21.96054, 120.7629], [21.96108, 120.76324], [21.96246, 120.76079], [21.96661, 120.75762], [21.99044, 120.74773], [21.99309, 120.74514], [22.0005, 120.74015], [22.00615, 120.7397], [22.00787, 120.74017], [22.0124, 120.73591], [22.02104, 120.72694], [22.02181, 120.72281], [22.02128, 120.72169], [22.02423, 120.72075], [22.02346, 120.71871], [22.02038, 120.71497], [22.01857, 120.70845], [22.0202, 120.70753], [22.02152, 120.70839], [22.02332, 120.7077], [22.02491, 120.70653], [22.02457, 120.70557], [22.02601, 120.70392], [22.02806, 120.70273], [22.02683, 120.6999], [22.02372, 120.70089]], "nanwan|wanlitong": [[21.96054, 120.7629], [21.96108, 120.76324], [21.96246, 120.76079], [21.96603, 120.758], [21.97021, 120.75603], [21.96924, 120.75339], [21.96934, 120.74953], [21.96689, 120.74372], [21.96497, 120.74052], [21.97149, 120.73841], [21.97415, 120.73614], [21.97496, 120.73493], [21.97519, 120.73351], [21.97496, 120.73234], [21.97253, 120.72913], [21.97212, 120.72771], [21.97247, 120.72638], [21.97395, 120.7248], [21.97609, 120.7216], [21.97594, 120.72068], [21.97494, 120.71949], [21.97551, 120.71784], [21.97684, 120.71694], [21.98192, 120.71644], [21.98349, 120.71594], [21.98523, 120.71464], [21.9866, 120.71414], [21.98738, 120.71332], [21.98783, 120.71161], [21.9888, 120.7106], [21.99137, 120.70951], [21.99434, 120.70739], [21.99564, 120.70684], [21.9966, 120.70525], [21.99751, 120.70459]], "tougou|wanlitong": [[22.02372, 120.70089], [22.02683, 120.6999], [22.02806, 120.70273], [22.02601, 120.70392], [22.02457, 120.70557], [22.02491, 120.70653], [22.02332, 120.7077], [22.02152, 120.70839], [22.0202, 120.70753], [22.01857, 120.70845], [22.02038, 120.71497], [22.02346, 120.71871], [22.02423, 120.72075], [22.01869, 120.72238], [22.01187, 120.72566], [22.00963, 120.72546], [22.00558, 120.72644], [21.99988, 120.72975], [21.99365, 120.73227], [21.98647, 120.73265], [21.98425, 120.72897], [21.98136, 120.7303], [21.97985, 120.72921], [21.97592, 120.73103], [21.97412, 120.7311], [21.97234, 120.72875], [21.97218, 120.7271], [21.97609, 120.7216], [21.97494, 120.71949], [21.97551, 120.71784], [21.97684, 120.71694], [21.98349, 120.71594], [21.9866, 120.71414], [21.9888, 120.7106], [21.99564, 120.70684], [21.99751, 120.70459]]}};
+
+      var MACRO_COORDS = {
+        chiayi: [23.47877, 120.44156],
+        dongshan: [23.28644, 120.39851],
+        guanmiao: [22.92948, 120.35256],
+        pt_1936: [22.66380, 120.50541],
+        yemen: [22.36364, 120.59412],
+        coffee_lang: [22.26386, 120.65240],
+        guishan: [22.05118, 120.70098],
+        nmmba: [22.04575, 120.69933]
+      };
 
       var COLOR_PALETTE = [
         '#0F4C5C', '#B6524A', '#2E6F5E', '#6B5B45',
@@ -4447,13 +4613,13 @@
       };
 
       var HENGCHUN_HUBS = {
-        houwan:    { x: 184, y: 86,  label: '後灣＆海生館', sub: 'Night 1 夜宿 · 4 家後灣民宿', anchor: 'end',   dx: -15, dy: -4 },
-        tougou:    { x: 358, y: 82,  label: '頭溝高地',     sub: '灣臥（1.5km 無燈窄路）',      anchor: 'start', dx: 15,  dy: -4 },
-        wanlitong: { x: 162, y: 168, label: '萬里桐',       sub: '海龜／Oct.Sun／聽著海聲',     anchor: 'end',   dx: -13, dy: 4 },
-        hongchai:  { x: 164, y: 236, label: '紅柴坑',       sub: '泊思紅柴居 / 山男玻璃屋',     anchor: 'end',   dx: -15, dy: 4 },
-        hengchun:  { x: 326, y: 196, label: '恆春鎮中心',   sub: '午餐・誠品・鎮內茶屋與晚餐',   anchor: 'start', dx: 15,  dy: -2 },
-        baisha:    { x: 202, y: 306, label: '白砂灣',       sub: '海灣森林 / 森食堂（嵐翎）',   anchor: 'end',   dx: -15, dy: -4 },
-        nanwan:    { x: 372, y: 304, label: '南灣海岸',     sub: '迷路小章魚（18:00 靠窗）',    anchor: 'start', dx: 15,  dy: 4 }
+        houwan:    { lat: 22.04575, lng: 120.69933, label: '後灣＆海生館', sub: 'Night 1 夜宿 · 4 家後灣民宿', side: 'left' },
+        tougou:    { lat: 22.02372, lng: 120.70089, label: '頭溝高地',     sub: '灣臥（1.5km 無燈窄路）',      side: 'right' },
+        wanlitong: { lat: 21.99755, lng: 120.70466, label: '萬里桐',       sub: '海龜／Oct.Sun／聽著海聲',     side: 'left' },
+        hongchai:  { lat: 21.97194, lng: 120.71667, label: '紅柴坑',       sub: '泊思紅柴居 / 山男玻璃屋',     side: 'left' },
+        hengchun:  { lat: 22.00246, lng: 120.74531, label: '恆春鎮中心',   sub: '午餐・誠品・鎮內茶屋與晚餐',   side: 'right' },
+        baisha:    { lat: 21.95123, lng: 120.71883, label: '白砂灣',       sub: '海灣森林 / 森食堂（嵐翎）',   side: 'left' },
+        nanwan:    { lat: 21.95984, lng: 120.76302, label: '南灣海岸',     sub: '迷路小章魚（18:00 靠窗）',    side: 'right' }
       };
 
       var HUB_DRIVE_MIN = {
@@ -4564,6 +4730,7 @@
         stayFilterMode: 'all',
         compareStayFilter: 'all',
         mapView: 'macro',
+        mapBase: 'nlsc_emap',
         mapDayFilter: 'all',
         selectedMapNode: '',
         timelineDayFilter: 'all',
@@ -4957,6 +5124,7 @@
               if (parsed.windowFilter && ['recommended', 'all', 'weekday', 'weekend'].indexOf(parsed.windowFilter) !== -1) state.windowFilter = parsed.windowFilter;
               if (parsed.stayFilterMode === 'tier' || parsed.stayFilterMode === 'all') state.stayFilterMode = parsed.stayFilterMode;
               if (parsed.mapView === 'macro' || parsed.mapView === 'hengchun') state.mapView = parsed.mapView;
+              if (['nlsc_emap', 'nlsc_photo', 'carto'].indexOf(parsed.mapBase) !== -1) state.mapBase = parsed.mapBase;
               if (['all', 'd1', 'd2', 'd3'].indexOf(parsed.timelineDayFilter) !== -1) state.timelineDayFilter = parsed.timelineDayFilter;
               if (parsed.preview && typeof parsed.preview === 'object') {
                 ['stay', 'd2_dinner', 'd2_tea', 'd3_return'].forEach(function (pk) {
@@ -5216,6 +5384,9 @@
         document.querySelectorAll('[data-tab-panel]').forEach(function (panel) {
           panel.classList.toggle('is-active', panel.getAttribute('data-tab-panel') === state.activeTab);
         });
+        if (state.activeTab === 'overview' && routeMap && typeof requestAnimationFrame === 'function') {
+          requestAnimationFrame(function () { if (routeMap) routeMap.invalidateSize(); });
+        }
       }
 
       function renderSmartChecklist() {
@@ -5331,14 +5502,178 @@
         };
       }
 
+      var routeMap = null;
+      var routeOverlayGroup = null;
+      var routeBaseLayer = null;
+      var currentBaseKey = '';
+      var lastMapFitKey = '';
+      var lastFittedBounds = null;
+      var baseTileErrors = 0;
+
+      var BASEMAP_DEFS = {
+        nlsc_emap: {
+          url: 'https://wmts.nlsc.gov.tw/wmts/EMAP/default/GoogleMapsCompatible/{z}/{y}/{x}',
+          maxZoom: 18,
+          attribution: '底圖 © 內政部國土測繪中心'
+        },
+        nlsc_photo: {
+          url: 'https://wmts.nlsc.gov.tw/wmts/PHOTO_MIX/default/GoogleMapsCompatible/{z}/{y}/{x}',
+          maxZoom: 18,
+          attribution: '衛星影像 © 內政部國土測繪中心'
+        },
+        carto: {
+          url: 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',
+          maxZoom: 19,
+          subdomains: 'abcd',
+          attribution: '© OpenStreetMap · © CARTO'
+        },
+        osm_fallback: {
+          url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+          maxZoom: 19,
+          attribution: '© OpenStreetMap contributors'
+        }
+      };
+
+      function createSizedTileLayer(key) {
+        var Lref = window.L;
+        var def = BASEMAP_DEFS[key] || BASEMAP_DEFS.nlsc_emap;
+        var SizedTileLayer = Lref.TileLayer.extend({
+          createTile: function (coords, done) {
+            var tile = Lref.TileLayer.prototype.createTile.call(this, coords, done);
+            tile.setAttribute('width', '256');
+            tile.setAttribute('height', '256');
+            tile.setAttribute('loading', 'lazy');
+            return tile;
+          }
+        });
+        var opts = { maxZoom: def.maxZoom || 18, attribution: def.attribution || '', keepBuffer: 1 };
+        if (def.subdomains) opts.subdomains = def.subdomains;
+        var layer = new SizedTileLayer(def.url, opts);
+        baseTileErrors = 0;
+        layer.on('tileerror', function () {
+          baseTileErrors++;
+          if (key !== 'osm_fallback' && baseTileErrors >= 4 && routeMap && currentBaseKey === key) {
+            applyBaseLayer('osm_fallback');
+          }
+        });
+        return layer;
+      }
+
+      function applyBaseLayer(key) {
+        if (!routeMap || !window.L) return;
+        if (currentBaseKey === key && routeBaseLayer) return;
+        if (routeBaseLayer && routeMap.hasLayer(routeBaseLayer)) {
+          routeMap.removeLayer(routeBaseLayer);
+        }
+        routeBaseLayer = createSizedTileLayer(key);
+        routeBaseLayer.addTo(routeMap);
+        currentBaseKey = key;
+      }
+
+      function initRouteMapIfNeeded() {
+        var mapEl = document.getElementById('route-leaflet-map');
+        if (!mapEl || !window.L) return false;
+        if (!routeMap) {
+          mapEl.innerHTML = '';
+          routeMap = window.L.map(mapEl, {
+            zoomControl: true,
+            scrollWheelZoom: false,
+            preferCanvas: false
+          });
+          routeOverlayGroup = window.L.featureGroup().addTo(routeMap);
+        }
+        applyBaseLayer(state.mapBase || 'nlsc_emap');
+        return true;
+      }
+
+      function addStyledRouteLine(pts, color, weight, opacity, dashArray) {
+        if (!Array.isArray(pts) || pts.length < 2 || !routeOverlayGroup || !window.L) return;
+        if (opacity >= 0.45) {
+          window.L.polyline(pts, {
+            color: '#FFFFFF',
+            weight: weight + 3.5,
+            opacity: Math.min(0.85, opacity * 0.9),
+            lineCap: 'round',
+            lineJoin: 'round',
+            interactive: false
+          }).addTo(routeOverlayGroup);
+        }
+        var lineOpts = {
+          color: color,
+          weight: weight,
+          opacity: opacity,
+          lineCap: 'round',
+          lineJoin: 'round',
+          interactive: false
+        };
+        if (dashArray) lineOpts.dashArray = dashArray;
+        window.L.polyline(pts, lineOpts).addTo(routeOverlayGroup);
+      }
+
+      function addTripMarker(id, latlng, fill, title, subtitle, opts) {
+        if (!routeOverlayGroup || !window.L || !Array.isArray(latlng)) return;
+        var o = opts || {};
+        var isSel = state.selectedMapNode === id;
+        var isLeft = o.side === 'left';
+        var isMajor = Boolean(o.major);
+        var isCompact = Boolean(o.compact);
+        var op = typeof o.opacity === 'number' ? o.opacity : 1;
+        var badgeChar = o.badgeChar ? escapeHtml(o.badgeChar) : '';
+        var labelHtml = isCompact
+          ? ''
+          : ('<span class="trip-pin-label">' +
+              '<span class="trip-pin-title">' + escapeHtml(title) + '</span>' +
+              (subtitle ? '<span class="trip-pin-sub">' + escapeHtml(subtitle) + '</span>' : '') +
+            '</span>');
+        var html =
+          '<div class="trip-pin' + (isLeft ? ' is-left' : '') + (isMajor ? ' is-major' : '') + (isSel ? ' is-selected' : '') + '"' +
+          ' data-map-node="' + escapeHtml(id) + '" tabindex="0" role="button"' +
+          ' title="' + escapeHtml(title + (subtitle ? ' — ' + subtitle : '')) + '"' +
+          ' aria-label="' + escapeHtml(title + (subtitle ? ' ' + subtitle : '')) + '"' +
+          ' style="opacity:' + op + '">' +
+            '<span class="trip-pin-dot" style="background:' + fill + '">' + badgeChar + '</span>' +
+            labelHtml +
+          '</div>';
+        var icon = window.L.divIcon({
+          className: 'trip-pin-icon',
+          html: html,
+          iconSize: null,
+          iconAnchor: [0, 0]
+        });
+        var marker = window.L.marker(latlng, {
+          icon: icon,
+          zIndexOffset: isSel ? 900 : (isMajor ? 500 : 150)
+        });
+        marker.on('click', function (ev) {
+          if (ev && ev.originalEvent && typeof ev.originalEvent.stopPropagation === 'function') {
+            ev.originalEvent.stopPropagation();
+          }
+          state.selectedMapNode = id;
+          renderAll();
+        });
+        marker.addTo(routeOverlayGroup);
+      }
+
+      function addLegBadgeMarker(latlng, text, borderColor) {
+        if (!routeOverlayGroup || !window.L || !Array.isArray(latlng)) return;
+        var icon = window.L.divIcon({
+          className: 'trip-leg-icon',
+          html: '<span class="trip-leg-badge" style="border-color:' + borderColor + ';color:' + borderColor + '">' + escapeHtml(text) + '</span>',
+          iconSize: null,
+          iconAnchor: [0, 0]
+        });
+        window.L.marker(latlng, { icon: icon, interactive: false, zIndexOffset: 260 }).addTo(routeOverlayGroup);
+      }
+
       function renderRouteMap(winObj, cfg, sel, route) {
         var subEl = document.getElementById('route-map-subtitle');
-        var svgWrap = document.getElementById('route-svg-wrap');
+        var mapEl = document.getElementById('route-leaflet-map');
+        var legendEl = document.getElementById('route-map-legend');
         var verdictEl = document.getElementById('route-verdict-wrap');
         var inspectorEl = document.getElementById('route-inspector');
         var gmapsBarEl = document.getElementById('route-gmaps-bar');
         var dayFilterRow = document.getElementById('route-day-filter-row');
-        if (!svgWrap) return;
+        if (!mapEl) return;
 
         var isHengchunView = state.mapView === 'hengchun';
         document.querySelectorAll('[data-map-view]').forEach(function (btn) {
@@ -5347,12 +5682,15 @@
         document.querySelectorAll('[data-map-day]').forEach(function (btn) {
           btn.classList.toggle('is-active', btn.getAttribute('data-map-day') === state.mapDayFilter);
         });
+        document.querySelectorAll('[data-map-base]').forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-map-base') === state.mapBase);
+        });
         if (dayFilterRow) dayFilterRow.classList.toggle('is-hidden', isHengchunView);
 
         if (subEl) {
           subEl.textContent = isHengchunView
-            ? ('Day 2 恆春半島微地圖｜海生館 → 恆春午餐 → ' + route.teaMeta.short + ' → ' + route.stayMeta.short + ' → ' + (route.isWandering ? '17:30 前入園' : route.dinnerMeta.short))
-            : ('各地自駕於東山服務區或海生館會合，點擊圖上任一站點可看車程與地圖連結');
+            ? ('Day 2 恆春半島真實地圖｜海生館 → 恆春午餐 → ' + route.teaMeta.short + ' → ' + route.stayMeta.short + ' → ' + (route.isWandering ? '17:30 前入園' : route.dinnerMeta.short))
+            : ('真實台灣地圖 × 國道省道實路線（可縮放／切換衛星實景），點擊圖上地標看車程與導航');
         }
         if (verdictEl) {
           verdictEl.className = 'map-verdict-banner ' + route.verdictType;
@@ -5360,52 +5698,17 @@
         }
 
         var nodeCatalog = {};
-        function makePinSvg(id, x, y, r, fill, title, subtitle, opts) {
-          var o = opts || {};
-          var isSel = state.selectedMapNode === id;
-          var anchor = o.anchor || 'start';
-          var dx = typeof o.dx === 'number' ? o.dx : (anchor === 'end' ? -(r + 8) : (r + 8));
-          var dy = typeof o.dy === 'number' ? o.dy : 4;
-          var opacity = typeof o.opacity === 'number' ? o.opacity : 1;
-          var badgeNum = o.badgeNum ? ('<text x="' + x + '" y="' + (y + 3.5) + '" text-anchor="middle" font-size="10.5" font-weight="800" fill="#FFFFFF">' + escapeHtml(o.badgeNum) + '</text>') : '';
-          var labelX = x + dx;
-          var labelY = y + dy;
-          var subHtml = subtitle
-            ? '<text x="' + labelX + '" y="' + (labelY + 14) + '" text-anchor="' + anchor + '" font-size="11" font-weight="600" fill="#52646E" paint-order="stroke" stroke="#FFFFFF" stroke-width="3.5" stroke-linejoin="round">' + escapeHtml(subtitle) + '</text>'
-            : '';
-          return '<g class="map-node' + (isSel ? ' is-selected' : '') + '" data-map-node="' + escapeHtml(id) + '" tabindex="0" role="button" aria-label="' + escapeHtml(title + (subtitle ? ' ' + subtitle : '')) + '" opacity="' + opacity + '">' +
-            '<circle cx="' + x + '" cy="' + y + '" r="' + (r + 9) + '" fill="transparent" />' +
-            '<circle cx="' + x + '" cy="' + y + '" r="' + (r + 6) + '" fill="' + fill + '" opacity="' + (isSel ? '0.28' : '0') + '" />' +
-            '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + fill + '" stroke="#FFFFFF" stroke-width="2.5" />' +
-            badgeNum +
-            '<text x="' + labelX + '" y="' + labelY + '" text-anchor="' + anchor + '" font-size="13" font-weight="800" fill="#17262E" paint-order="stroke" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round">' + escapeHtml(title) + '</text>' +
-            subHtml + '</g>';
-        }
-
-        function makeLegPillSvg(x, y, text, colorBg, colorStroke, colorText, opacity) {
-          var w = Math.max(48, text.length * 10.5 + 14);
-          return '<g opacity="' + (typeof opacity === 'number' ? opacity : 1) + '">' +
-            '<rect x="' + (x - w / 2) + '" y="' + (y - 11) + '" width="' + w + '" height="22" rx="11" fill="' + (colorBg || '#FFFFFF') + '" stroke="' + (colorStroke || '#9CC0C9') + '" stroke-width="1.3" />' +
-            '<text x="' + x + '" y="' + (y + 4) + '" text-anchor="middle" font-size="11" font-weight="800" fill="' + (colorText || '#0F4C5C') + '">' + escapeHtml(text) + '</text>' +
-          '</g>';
-        }
+        var lunchLabel = route.isEarly ? '直奔海生館（略過熱食）' : ((route.d1Day === 'tue' || route.d1Day === 'wed') ? '枋寮椰們看海午餐' : '枋山珈琲朗看海午餐');
+        var lunchQuery = (route.d1Day === 'tue' || route.d1Day === 'wed') ? VENUE_MAPS.yemen : VENUE_MAPS.coffee_lang;
+        var lunchSub = route.isEarly ? '12:30 報到直奔' : ((route.d1Day === 'tue' || route.d1Day === 'wed') ? '珈琲朗休・改椰們' : '室內吹冷氣看海');
 
         if (!isHengchunView) {
-          var d1Op = (state.mapDayFilter === 'all' || state.mapDayFilter === 'd1') ? 1 : 0.18;
-          var d2Op = (state.mapDayFilter === 'all' || state.mapDayFilter === 'd2') ? 1 : 0.22;
-          var d3Op = (state.mapDayFilter === 'all' || state.mapDayFilter === 'd3') ? 1 : 0.18;
-          var routeAOp = route.isRouteA ? d3Op : Math.min(d3Op, 0.24);
-          var routeBOp = !route.isRouteA ? d3Op : Math.min(d3Op, 0.24);
-          var lunchLabel = route.isEarly ? '直奔海生館（略過熱食）' : ((route.d1Day === 'tue' || route.d1Day === 'wed') ? '枋寮椰們看海午餐' : '枋山珈琲朗看海午餐');
-          var lunchQuery = (route.d1Day === 'tue' || route.d1Day === 'wed') ? VENUE_MAPS.yemen : VENUE_MAPS.coffee_lang;
-          var lunchSub = route.isEarly ? '12:30 報到直奔' : ((route.d1Day === 'tue' || route.d1Day === 'wed') ? '珈琲朗休・改椰們' : '室內吹冷氣看海');
-
           nodeCatalog = {
-            origin_south: {
-              badge: 'Day 1 各地會合出發',
-              title: '各地自駕南下（中南部／高鐵轉乘自由配）',
-              meta: '北中南朋友可各自開車或共乘出發，中北部朋友可約東山服務區小憩會合，南部朋友可直接約屏東海生館大廳碰面。',
-              mapQuery: VENUE_MAPS.dongshan_sa
+            chiayi: {
+              badge: '北中南出發・方案 B 中停',
+              title: '嘉義市區（各地出發集結 / D3 方案 B 午餐）',
+              meta: '北中南朋友可各自開車或高鐵接駁南下；Day 3 若選方案 B，推薦回程順停嘉義「西市場大樓停車場」吃火雞肉飯＋喝咖啡。',
+              mapQuery: VENUE_MAPS.chiayi_xishichang
             },
             dongshan: {
               badge: '國道 3 號中繼會合站',
@@ -5443,46 +5746,62 @@
               title: '關廟服務區北站（咖啡伸展 20 分）',
               meta: '上午過水底寮後於國 3 關廟北站休息喝咖啡再各自北返。',
               mapQuery: VENUE_MAPS.guanmiao_sa
-            },
-            chiayi: {
-              badge: 'Day 3 方案 B 中停聚餐',
-              title: '嘉義市區午餐＆咖啡（停西市場大樓）',
-              meta: '順路中停停「西市場大樓停車場」（前 15 分免費、平日 NT$10/半時），推薦民主火雞肉飯＋起風／霜空珈琲後各自返家。',
-              mapQuery: VENUE_MAPS.chiayi_xishichang
             }
           };
-
           if (!state.selectedMapNode || !nodeCatalog[state.selectedMapNode]) {
             state.selectedMapNode = 'nmmba';
           }
+          if (legendEl) {
+            legendEl.innerHTML =
+              '<span class="legend-item"><span class="legend-line" style="background:#0F4C5C"></span>Day 1 南下實路</span>' +
+              '<span class="legend-item"><span class="legend-line is-dashed" style="color:#2E6F5E"></span>Day 3 北返實路</span>' +
+              '<span class="legend-item"><span class="legend-line" style="background:#C86D51"></span>Day 2 恆春圈</span>';
+          }
 
-          svgWrap.innerHTML =
-            '<svg class="route-svg" viewBox="0 0 560 400" role="img" aria-label="南下屏東海生館與恆春 3 天 2 夜互動路線圖">' +
-              '<defs>' +
-                '<linearGradient id="macroOcean" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#D9EEF4" /><stop offset="100%" stop-color="#EEF6F8" /></linearGradient>' +
-                '<marker id="arrowD1" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0F4C5C" /></marker>' +
-                '<marker id="arrowD3" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#2E6F5E" /></marker>' +
-              '</defs>' +
-              '<rect width="560" height="400" fill="url(#macroOcean)" />' +
-              '<path d="M210,16 L362,12 L438,62 L416,158 L382,258 L350,352 L292,384 L264,376 L248,342 L212,282 L162,216 L152,140 L180,62 Z" fill="#F5F0E4" stroke="#D2C9B5" stroke-width="2" />' +
-              '<text x="38" y="34" font-size="11.5" font-weight="700" fill="#52646E">台灣海峽</text>' +
-              '<text x="372" y="138" font-size="11.5" font-weight="700" fill="#8C8370">中央山脈南段</text>' +
-              '<g opacity="' + d2Op + '"><circle cx="258" cy="354" r="34" fill="rgba(200, 109, 81, 0.14)" stroke="#C86D51" stroke-width="1.5" stroke-dasharray="4 3" /></g>' +
-              '<g opacity="' + d1Op + '"><path d="M216,48 Q196,80 188,112 Q178,145 180,178 Q182,215 204,250 Q216,278 226,304 Q240,330 258,354" fill="none" stroke="#0F4C5C" stroke-width="4.2" stroke-linecap="round" marker-end="url(#arrowD1)" /></g>' +
-              '<g opacity="' + routeBOp + '"><path d="M262,350 Q296,268 322,184 Q282,138 188,112" fill="none" stroke="#2E6F5E" stroke-width="' + (!route.isRouteA ? '4' : '2.2') + '" stroke-dasharray="8 5" stroke-linecap="round" marker-end="url(#arrowD3)" /></g>' +
-              '<g opacity="' + routeAOp + '"><path d="M264,352 Q314,316 324,272 Q334,228 322,184 Q282,138 188,112" fill="none" stroke="#2E6F5E" stroke-width="' + (route.isRouteA ? '4' : '2.2') + '" stroke-dasharray="' + (route.isRouteA ? '8 5' : '4 5') + '" stroke-linecap="round" marker-end="url(#arrowD3)" /></g>' +
-              makeLegPillSvg(154, 214, route.isEarly ? '直奔 ~125分' : '國3 ~95分', '#FFFFFF', '#0F4C5C', '#0F4C5C', d1Op) +
-              makeLegPillSvg(290, 148, '約 60 分', '#EDF6F2', '#2E6F5E', '#2E6F5E', d3Op) +
-              makeLegPillSvg(350, 226, route.isRouteA ? '看展 ~40分' : '北返 ~110分', '#EDF6F2', '#2E6F5E', '#2E6F5E', d3Op) +
-              makePinSvg('origin_south', 216, 48, 8.5, '#0F4C5C', '各地自駕出發', '北中南各自出發／共乘', { anchor: 'start', dx: 15, dy: 2 }) +
-              makePinSvg('chiayi', 188, 112, 8.5, '#C86D51', '嘉義市區午餐（備選）', 'D3 方案 B 中停吃飯', { anchor: 'start', dx: 15, dy: -6 }) +
-              makePinSvg('dongshan', 180, 178, 7.5, '#0F4C5C', '東山服務區', '國道中繼會合＆咖啡', { anchor: 'end', dx: -14, dy: 2, opacity: d1Op }) +
-              makePinSvg('fangshan', 204, 250, 7.5, route.isEarly ? '#7A8C94' : '#C86D51', route.isEarly ? '枋山沿岸（直奔略過）' : lunchLabel, lunchSub, { anchor: 'end', dx: -14, dy: 2, opacity: route.isEarly ? Math.min(d1Op, 0.45) : d1Op }) +
-              makePinSvg('guishan', 226, 304, 7.5, '#0F4C5C', route.isEarly ? '龍水踏水巡田' : '龜山步道／看海美術館', route.isEarly ? '13:00 報到體驗' : '距海生館 4 分', { anchor: 'end', dx: -14, dy: 2, opacity: d1Op }) +
-              makePinSvg('nmmba', 258, 354, 11.5, '#0A3844', '屏東海生館＋恆春圈', 'Day 1 夜宿 · Day 2 慢旅', { anchor: 'start', dx: 18, dy: 2, badgeNum: '★' }) +
-              makePinSvg('pt_1936', 324, 272, 7.5, route.isRouteA ? '#2E6F5E' : '#8A989F', '屏東 屏菸1936/勝利星村', route.isRouteA ? '方案 A 看展點' : '方案 A 支線', { anchor: 'start', dx: 14, dy: 2, opacity: routeAOp }) +
-              makePinSvg('guanmiao', 322, 184, 7.5, '#2E6F5E', '關廟服務區北站', 'D3 休息喝咖啡', { anchor: 'start', dx: 14, dy: 2, opacity: d3Op }) +
-            '</svg>';
+          if (initRouteMapIfNeeded()) {
+            routeOverlayGroup.clearLayers();
+            var d1Op = (state.mapDayFilter === 'all' || state.mapDayFilter === 'd1') ? 0.92 : 0.22;
+            var d2Op = (state.mapDayFilter === 'all' || state.mapDayFilter === 'd2') ? 1 : 0.25;
+            var d3Op = (state.mapDayFilter === 'all' || state.mapDayFilter === 'd3') ? 0.92 : 0.22;
+            var isYemenLunch = route.d1Day === 'tue' || route.d1Day === 'wed';
+            var d1GeomKey = route.isEarly ? 'd1_early' : (isYemenLunch ? 'd1_yemen' : 'd1_coffee_lang');
+            var macroGeom = (ROUTE_GEOMETRIES && ROUTE_GEOMETRIES.macro) || {};
+
+            addStyledRouteLine(macroGeom.north_feeder, '#52646E', 3, Math.max(0.22, d1Op * 0.65), '6 6');
+            addStyledRouteLine(macroGeom[d1GeomKey], '#0F4C5C', 4.5, d1Op, null);
+            addStyledRouteLine(macroGeom.d3_route_a, '#2E6F5E', route.isRouteA ? 4.2 : 2.5, route.isRouteA ? d3Op : Math.min(d3Op, 0.28), '8 6');
+            addStyledRouteLine(macroGeom.d3_route_b, '#2E6F5E', !route.isRouteA ? 4.2 : 2.5, !route.isRouteA ? d3Op : Math.min(d3Op, 0.28), '8 6');
+
+            window.L.circle([22.002, 120.725], {
+              radius: 9500,
+              color: '#C86D51',
+              weight: 1.8,
+              dashArray: '5 5',
+              fillColor: '#C86D51',
+              fillOpacity: 0.12 * d2Op,
+              opacity: d2Op,
+              interactive: false
+            }).addTo(routeOverlayGroup);
+
+            var lunchCoord = isYemenLunch ? MACRO_COORDS.yemen : MACRO_COORDS.coffee_lang;
+            addTripMarker('chiayi', MACRO_COORDS.chiayi, '#C86D51', '嘉義（D1出發 / D3方案B）', '中北部集結點＆回程午餐', { side: 'right' });
+            addTripMarker('dongshan', MACRO_COORDS.dongshan, '#0F4C5C', '東山服務區', '國 3 中繼會合咖啡', { side: 'left', opacity: d1Op });
+            addTripMarker('guanmiao', MACRO_COORDS.guanmiao, '#2E6F5E', '關廟服務區', 'Day 3 北返休息站', { side: 'left', opacity: d3Op });
+            addTripMarker('pt_1936', MACRO_COORDS.pt_1936, route.isRouteA ? '#2E6F5E' : '#7A8C94', '屏菸1936 / 勝利星村', route.isRouteA ? 'Day 3 方案 A 看展' : '方案 A 支線', { side: 'right', opacity: route.isRouteA ? d3Op : Math.min(d3Op, 0.45) });
+            addTripMarker('fangshan', lunchCoord, route.isEarly ? '#7A8C94' : '#C86D51', route.isEarly ? '枋山海岸（直奔略過）' : lunchLabel, lunchSub, { side: 'left', opacity: route.isEarly ? Math.min(d1Op, 0.5) : d1Op });
+            addTripMarker('guishan', MACRO_COORDS.guishan, '#0F4C5C', route.isEarly ? '龍水踏水巡田' : '龜山步道／看海美術館', '距海生館 4 分鐘', { side: 'left', compact: true, opacity: d1Op });
+            addTripMarker('nmmba', MACRO_COORDS.nmmba, '#0A3844', '屏東海生館＋恆春圈', 'Day 1 夜宿 · Day 2 慢旅', { side: 'right', major: true, badgeChar: '★' });
+
+            var fitKeyMacro = 'macro|' + state.mapDayFilter + '|' + route.isEarly + '|' + route.isRouteA;
+            if (lastMapFitKey !== fitKeyMacro) {
+              var macroBounds = window.L.latLngBounds([MACRO_COORDS.chiayi, MACRO_COORDS.nmmba, MACRO_COORDS.pt_1936, MACRO_COORDS.guanmiao]).pad(0.05);
+              lastFittedBounds = macroBounds;
+              routeMap.fitBounds(macroBounds, { padding: [22, 22], maxZoom: 10 });
+              lastMapFitKey = fitKeyMacro;
+            }
+          } else {
+            mapEl.innerHTML = '<div class="route-map-fallback"><strong>地圖元件載入中或離線狀態</strong><span>您仍可下方檢視各站點說明與直接開啟 Google 地圖導航。</span></div>';
+          }
         } else {
           var stayHub = route.stayMeta.hub;
           var teaHub = route.teaMeta.hub;
@@ -5497,79 +5816,94 @@
             sequenceSteps.push({ hub: dinnerHub, tag: '晚餐 ' + route.dinnerMeta.short });
             sequenceSteps.push({ hub: stayHub, tag: '回民宿' });
           }
-          var legPathsSvg = '';
-          var legPillsSvg = '';
-          var pairCounts = {};
-          var placedPills = [];
-          function pushPillCollisionFree(x, y, text, bg, stroke, color) {
-            var w = Math.max(48, text.length * 10.5 + 14);
-            var h = 22;
-            var bestX = Math.max(w / 2 + 8, Math.min(552 - w / 2, x));
-            var cy0 = Math.max(24, Math.min(330, y));
-            var bestY = cy0;
-            [0, -28, 28, -56, 56].some(function (off) {
-              var tryY = Math.max(24, Math.min(330, cy0 + off));
-              var hits = placedPills.some(function (b) {
-                return Math.abs(bestX - b.x) < (w + b.w) / 2 + 6 && Math.abs(tryY - b.y) < h + 5;
-              });
-              if (!hits) { bestY = tryY; return true; }
-              return false;
-            });
-            placedPills.push({ x: bestX, y: bestY, w: w, h: h });
-            return makeLegPillSvg(Math.round(bestX), Math.round(bestY), text, bg, stroke, color, 1);
-          }
-
-          var legNum = 0;
-          for (var si = 0; si < sequenceSteps.length - 1; si++) {
-            var fromH = sequenceSteps[si].hub;
-            var toH = sequenceSteps[si + 1].hub;
-            if (fromH === toH) continue;
-            legNum++;
-            var p1 = HENGCHUN_HUBS[fromH];
-            var p2 = HENGCHUN_HUBS[toH];
-            var mins = getHubDrive(fromH, toH);
-            var isRet = (si === sequenceSteps.length - 2 && !route.isWandering);
-            var strokeCol = mins >= 25 ? '#B7791F' : (isRet ? '#C86D51' : '#0F4C5C');
-            var pairKey = (fromH < toH ? fromH : toH) + '|' + (fromH < toH ? toH : fromH);
-            var occ = pairCounts[pairKey] || 0;
-            pairCounts[pairKey] = occ + 1;
-            var mx = (p1.x + p2.x) / 2, my = (p1.y + p2.y) / 2;
-            var dxv = p2.x - p1.x, dyv = p2.y - p1.y;
-            var len = Math.sqrt(dxv * dxv + dyv * dyv) || 1;
-            var cx = mx + (-dyv / len) * (32 * (occ % 2 ? -1 : 1));
-            var cy = my + (dxv / len) * (32 * (occ % 2 ? -1 : 1));
-            legPathsSvg += '<path d="M' + p1.x + ',' + p1.y + ' Q' + cx.toFixed(1) + ',' + cy.toFixed(1) + ' ' + p2.x + ',' + p2.y + '" fill="none" stroke="' + strokeCol + '" stroke-width="3.2"' + (isRet ? ' stroke-dasharray="7 5"' : '') + ' stroke-linecap="round" />';
-            legPillsSvg += pushPillCollisionFree((p1.x + 2 * cx + p2.x) / 4, (p1.y + 2 * cy + p2.y) / 4, '第' + legNum + '段 ' + mins + '分', '#FFFFFF', strokeCol, strokeCol);
-          }
 
           nodeCatalog = {
             'hub:houwan': { badge: '車城後灣海岸圈', title: '海生館 ＆ 後灣 4 家安靜民宿', meta: '發宅、一宅、住在 ZHUZAI、後面有灣；距海生館 2–5 分鐘，進恆春約 18 分。', mapQuery: stayHub === 'houwan' ? route.stayMeta.mapQuery : VENUE_MAPS.nmmba, compareTab: true },
             'hub:tougou': { badge: '頭溝山海高地', title: '頭溝高地・灣臥 Wandering Walls', meta: '距海生館 20–24 分；最後 1.5 km 無路燈窄路，務必於日落前一次開入。', mapQuery: STAY_META['wandering-walls'].mapQuery, compareTab: true },
             'hub:wanlitong': { badge: '西海岸漁村', title: '萬里桐（聽著海聲 / 海龜 / Oct.Sun）', meta: '午後看海咖啡聖地；Oct.Sun 每週三公休。', mapQuery: TEA_META.seaturtle_octsun.mapQuery, compareTab: true },
             'hub:hongchai': { badge: '紅柴坑夕陽海岸', title: '紅柴坑（泊思紅柴居 / 山男咖啡）', meta: '泊思須指名 2F/3F 深海區；山男玻璃屋全室內賞夕陽。', mapQuery: stayHub === 'hongchai' ? route.stayMeta.mapQuery : TEA_META.shannan_fatchun_eslite.mapQuery, compareTab: true },
-            'hub:hengchun': { badge: 'Day 2 美食核心', title: '恆春古城中心（午餐・茶屋・誠品・晚餐）', meta: '停恆春立體停車場或西門俥亭步行最方便。', mapQuery: VENUE_MAPS.hengchun_parking, compareTab: true },
+            'hub:hengchun': { badge: 'Day 2 美食核心', title: '恆春古城中心（午餐・茶屋・晚餐）', meta: '停恆春立體停車場或西門俥亭步行最方便。', mapQuery: VENUE_MAPS.hengchun_parking, compareTab: true },
             'hub:baisha': { badge: '南端白砂灣', title: '白砂灣（海灣森林 ＆ 森食堂＠嵐翎白砂）', meta: '大型免費平面車位＋EV 充電，抗強風最省心。', mapQuery: STAY_META['bay-forest'].mapQuery, compareTab: true },
             'hub:nanwan': { badge: '南灣海岸', title: '南灣（迷路小章魚餐酒館）', meta: '推薦訂 18:00 室內靠窗席賞日落餘暉；週三固定公休。', mapQuery: DINNER_META.piccolo_polpo.mapQuery, compareTab: true }
           };
           if (!state.selectedMapNode || !nodeCatalog[state.selectedMapNode]) {
             state.selectedMapNode = 'hub:' + stayHub;
           }
-          var hubsSvg = Object.keys(HENGCHUN_HUBS).map(function (hk) {
-            var h = HENGCHUN_HUBS[hk];
-            var isStay = hk === stayHub;
-            var isDinner = !route.isWandering && hk === dinnerHub;
-            var isTea = hk === teaHub;
-            var fill = isStay ? '#2E6F5E' : (isDinner ? '#C86D51' : (isTea || hk === 'houwan' || hk === 'hengchun' ? '#0F4C5C' : '#7A8C94'));
-            return makePinSvg('hub:' + hk, h.x, h.y, (isStay || isDinner) ? 11 : 8, fill, h.label, h.sub, { anchor: h.anchor, dx: h.dx, dy: h.dy });
-          }).join('');
+          if (legendEl) {
+            legendEl.innerHTML =
+              '<span class="legend-item"><span class="legend-line" style="background:#0F4C5C"></span>Day 2 串聯實路</span>' +
+              '<span class="legend-item"><span class="legend-line is-dashed" style="color:#C86D51"></span>晚餐回民宿</span>' +
+              '<span class="legend-item"><span class="legend-line" style="background:#2E6F5E"></span>Day 2 入住點</span>';
+          }
 
-          svgWrap.innerHTML =
-            '<svg class="route-svg" viewBox="0 0 560 400" role="img" aria-label="Day 2 恆春半島微地圖">' +
-              '<rect width="560" height="400" fill="#DFEFF4" />' +
-              '<path d="M188,20 L485,20 L495,342 L436,368 L398,320 L358,312 L322,342 L260,368 L196,336 L170,282 L156,220 L146,162 L174,104 L182,58 Z" fill="#F5F0E4" stroke="#CFC6B2" stroke-width="2" />' +
-              '<text x="58" y="38" font-size="12" font-weight="700" fill="#52646E">台灣海峽（西海岸日落側）</text>' +
-              legPathsSvg + hubsSvg + legPillsSvg +
-            '</svg>';
+          if (initRouteMapIfNeeded()) {
+            routeOverlayGroup.clearLayers();
+            var hcGeom = (ROUTE_GEOMETRIES && ROUTE_GEOMETRIES.hengchun) || {};
+            var legNum = 0;
+            var placedBadges = [];
+
+            for (var si = 0; si < sequenceSteps.length - 1; si++) {
+              var fromH = sequenceSteps[si].hub;
+              var toH = sequenceSteps[si + 1].hub;
+              if (fromH === toH) continue;
+              legNum++;
+              var p1 = HENGCHUN_HUBS[fromH];
+              var p2 = HENGCHUN_HUBS[toH];
+              var mins = getHubDrive(fromH, toH);
+              var isRet = (si === sequenceSteps.length - 2 && !route.isWandering);
+              var strokeCol = mins >= 25 ? '#B7791F' : (isRet ? '#C86D51' : '#0F4C5C');
+              var rev = fromH > toH;
+              var pairKey = rev ? (toH + '|' + fromH) : (fromH + '|' + toH);
+              var rawPts = hcGeom[pairKey] || [[p1.lat, p1.lng], [p2.lat, p2.lng]];
+              var legPts = rev ? rawPts.slice().reverse() : rawPts;
+
+              addStyledRouteLine(legPts, strokeCol, 4.2, 0.9, isRet ? '7 6' : null);
+
+              var fracs = isRet ? [0.68, 0.52, 0.35, 0.78, 0.25] : [0.46, 0.64, 0.32, 0.76, 0.22];
+              var chosenPt = null;
+              for (var fi = 0; fi < fracs.length; fi++) {
+                var cIdx = Math.max(1, Math.min(legPts.length - 2, Math.floor(legPts.length * fracs[fi])));
+                var cand = legPts[cIdx] || [(p1.lat + p2.lat) / 2, (p1.lng + p2.lng) / 2];
+                var collides = placedBadges.some(function (b) {
+                  return Math.abs(cand[0] - b[0]) < 0.0085 && Math.abs(cand[1] - b[1]) < 0.018;
+                });
+                if (!collides) { chosenPt = cand.slice(); break; }
+              }
+              if (!chosenPt) {
+                var fb = legPts[Math.floor(legPts.length * 0.5)] || [(p1.lat + p2.lat) / 2, (p1.lng + p2.lng) / 2];
+                chosenPt = [fb[0] - placedBadges.length * 0.007, fb[1] + placedBadges.length * 0.008];
+              }
+              placedBadges.push(chosenPt);
+              addLegBadgeMarker(chosenPt, '第' + legNum + '段 ' + mins + '分', strokeCol);
+            }
+
+            Object.keys(HENGCHUN_HUBS).forEach(function (hk) {
+              var h = HENGCHUN_HUBS[hk];
+              var isStay = hk === stayHub;
+              var isDinner = !route.isWandering && hk === dinnerHub;
+              var isTea = hk === teaHub;
+              var isOnRoute = isStay || isDinner || isTea || hk === 'houwan' || hk === 'hengchun';
+              var isSel = state.selectedMapNode === ('hub:' + hk);
+              var fill = isStay ? '#2E6F5E' : (isDinner ? '#C86D51' : (isOnRoute ? '#0F4C5C' : '#7A8C94'));
+              addTripMarker('hub:' + hk, [h.lat, h.lng], fill, h.label, h.sub, {
+                side: h.side,
+                major: isStay || isDinner,
+                compact: !isOnRoute && !isSel,
+                opacity: isOnRoute || isSel ? 1 : 0.72
+              });
+            });
+
+            var fitKeyHc = 'hengchun|' + stayHub + '|' + teaHub + '|' + dinnerHub + '|' + route.isWandering;
+            if (lastMapFitKey !== fitKeyHc) {
+              var hcCoords = Object.keys(HENGCHUN_HUBS).map(function (hk) { return [HENGCHUN_HUBS[hk].lat, HENGCHUN_HUBS[hk].lng]; });
+              var hcBounds = window.L.latLngBounds(hcCoords).pad(0.06);
+              lastFittedBounds = hcBounds;
+              routeMap.fitBounds(hcBounds, { padding: [24, 24], maxZoom: 13 });
+              lastMapFitKey = fitKeyHc;
+            }
+          } else {
+            mapEl.innerHTML = '<div class="route-map-fallback"><strong>地圖元件載入中或離線狀態</strong><span>您仍可檢視恆春半島各點車程與 Google 地圖導航。</span></div>';
+          }
         }
 
         if (inspectorEl) {
@@ -6570,6 +6904,18 @@
           state.mapView = mapViewBtn.getAttribute('data-map-view');
           state.selectedMapNode = '';
           saveState(); renderAll(); return;
+        }
+        var mapBaseBtn = target.closest('[data-map-base]');
+        if (mapBaseBtn) {
+          state.mapBase = mapBaseBtn.getAttribute('data-map-base');
+          saveState(); renderAll(); return;
+        }
+        var mapFitBtn = target.closest('[data-map-fit]');
+        if (mapFitBtn) {
+          if (routeMap && lastFittedBounds) {
+            routeMap.fitBounds(lastFittedBounds, { padding: [32, 32], maxZoom: state.mapView === 'hengchun' ? 13 : 10 });
+          }
+          return;
         }
         var mapDayBtn = target.closest('[data-map-day]');
         if (mapDayBtn) { state.mapDayFilter = mapDayBtn.getAttribute('data-map-day'); renderAll(); return; }
