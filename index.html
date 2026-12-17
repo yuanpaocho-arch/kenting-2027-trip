@@ -18,6 +18,10 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <script>document.documentElement.classList.add('js-ready');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&text=%E5%B1%8F%E6%9D%B1%E6%B5%B7%E7%94%9F%E9%A4%A83%E5%A4%A92%E5%A4%9C%E6%B5%B7%E6%99%AF%E6%85%A2%E6%97%85%E3%80%82&display=swap" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
   <style>
     *, *::before, *::after { box-sizing: border-box; }
@@ -61,7 +65,7 @@
     body {
       margin: 0;
       padding: 0;
-      font-family: "PingFang TC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", sans-serif;
+      font-family: "Plus Jakarta Sans", "PingFang TC", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Microsoft JhengHei", sans-serif;
       font-size: 0.95rem;
       line-height: 1.6;
       color: var(--text);
@@ -189,8 +193,9 @@
     }
     .hero-title {
       margin: 0 0 8px;
+      font-family: "Noto Serif TC", "Songti TC", "PingFang TC", "Microsoft JhengHei", serif;
       font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
-      font-weight: 800;
+      font-weight: 700;
       line-height: 1.18;
       letter-spacing: -0.02em;
       text-wrap: balance;
@@ -258,7 +263,7 @@
     }
     .hero-btn-ghost:hover { background: rgba(255, 255, 255, 0.22); }
 
-    /* Sticky Single-Row Tab Bar (MWG tabs pattern) */
+    /* Sticky Top Bar + Live Sync Pill */
     .tab-nav-wrap {
       position: sticky;
       top: 0;
@@ -268,15 +273,77 @@
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
+    .tab-nav-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-block-size: 48px;
+    }
+    .mobile-brand-title {
+      display: none;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
     .tab-nav {
       display: flex;
       overflow-x: auto;
       scrollbar-width: none;
-      max-width: 1040px;
-      margin: 0 auto;
-      padding: 0 12px;
+      padding: 0;
       gap: 4px;
       scroll-snap-type: inline proximity;
+    }
+    .nav-sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: var(--sage-soft);
+      border: 1px solid #B7DCD0;
+      color: #194A3D;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+      flex: 0 0 auto;
+    }
+    .nav-sync-pill.is-syncing { background: var(--primary-soft); border-color: #B4D3DC; color: var(--primary-dark); }
+    .nav-sync-pill.is-error { background: var(--amber-soft); border-color: #E7CF9B; color: #6B4408; }
+    .nav-sync-pill.is-offline { background: var(--surface-alt); border-color: var(--border); color: var(--text-muted); }
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sage);
+      flex: 0 0 auto;
+    }
+    .nav-sync-pill.is-syncing .sync-dot { background: var(--primary); }
+    .nav-sync-pill.is-error .sync-dot { background: var(--amber); }
+    .nav-sync-pill.is-offline .sync-dot { background: var(--text-muted); }
+    .rule-strip {
+      border-left: 3.5px solid var(--primary);
+      padding: 10px 14px;
+      margin: 16px 0 0;
+      background: rgba(255, 255, 255, 0.78);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-size: 0.87rem;
+      line-height: 1.65;
+      color: var(--text);
+    }
+    .rule-strip code {
+      font-family: inherit;
+      font-weight: 700;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--surface-alt);
+      color: var(--primary-dark);
     }
     .tab-nav::-webkit-scrollbar { display: none; }
     .tab-btn {
@@ -949,49 +1016,80 @@
     .tl-more summary { cursor: pointer; font-weight: 700; color: var(--primary); }
     .tl-more-body { margin-top: 4px; color: var(--text-muted); }
 
-    /* Budget Boxes */
-    .budget-top {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-    .budget-primary-box, .budget-secondary-box {
-      padding: 16px 18px;
+    /* Budget Hero & Clean Breakdown Table */
+    .budget-hero {
+      background: var(--primary-dark);
+      color: #FFFFFF;
       border-radius: var(--radius-md);
-      border: 1px solid var(--border);
+      padding: 20px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin: 14px 0 16px;
+      box-shadow: var(--shadow-sm);
     }
-    .budget-primary-box { background: var(--primary-soft); border-color: #BEDAE1; }
-    .budget-secondary-box { background: var(--surface-alt); }
-    .budget-k { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); }
-    .budget-v { font-size: 1.4rem; font-weight: 800; color: var(--primary-dark); margin: 4px 0; }
-    .budget-sub { font-size: 0.78rem; color: var(--text-muted); }
+    .budget-hero-main { flex: 1 1 280px; }
+    .budget-hero-side {
+      flex: 0 1 auto;
+      text-align: right;
+      padding-left: 16px;
+      border-left: 1px solid rgba(255, 255, 255, 0.18);
+    }
+    .budget-hero-k { font-size: 0.78rem; font-weight: 700; color: rgba(255, 255, 255, 0.78); }
+    .budget-hero-v {
+      font-size: clamp(1.38rem, 3.2vw, 1.9rem);
+      font-weight: 800;
+      color: #FFFFFF;
+      margin: 4px 0;
+      letter-spacing: -0.02em;
+    }
+    .budget-hero-sub { font-size: 0.78rem; color: rgba(255, 255, 255, 0.8); }
     .budget-wknd-badge {
       display: inline-block;
       margin-top: 8px;
       padding: 4px 10px;
       border-radius: 999px;
-      background: var(--amber-soft);
+      background: rgba(254, 248, 236, 0.96);
       border: 1px solid #E5C88B;
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: #7D4E09;
     }
-    .breakdown-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 12px;
-    }
-    .breakdown-item {
-      padding: 12px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-alt);
+    .budget-table-wrap {
+      overflow-x: auto;
       border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface-alt);
+      margin-bottom: 12px;
     }
-    .breakdown-item-k { font-size: 0.76rem; font-weight: 700; color: var(--text-muted); }
-    .breakdown-item-v { font-size: 1rem; font-weight: 800; color: var(--text); margin: 3px 0; }
-    .breakdown-item-n { font-size: 0.75rem; color: var(--text-muted); }
+    .budget-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+    }
+    .budget-table th, .budget-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    .budget-table tr:last-child td { border-bottom: none; }
+    .budget-table th {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.6);
+    }
+    .budget-table th:last-child, .budget-table td:last-child {
+      text-align: right;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+    }
+    .budget-table td.budget-col-name { font-weight: 700; color: var(--text); }
+    .budget-table td.budget-col-note { color: var(--text-muted); font-size: 0.8rem; }
 
     /* Accordion / Details (MWG accordion + reduced-motion) */
     .clean-details {
@@ -1142,9 +1240,28 @@
       font-weight: 700;
     }
     .link-chip:hover { background: var(--primary-soft); border-color: var(--primary); }
-    .cmp-actions { margin-top: auto; padding-top: 6px; }
+    .cmp-card.is-top3 { border-top: 3px solid var(--primary); }
+    .cmp-actions {
+      margin-top: auto;
+      padding-top: 6px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cmp-apply-btn {
+      flex: 1 1 110px;
+      min-block-size: 42px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-alt);
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .cmp-apply-btn:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-soft); }
     .cmp-pick-btn {
-      width: 100%;
+      flex: 1 1 110px;
       min-block-size: 42px;
       padding: 8px 12px;
       border-radius: var(--radius-sm);
@@ -1155,6 +1272,42 @@
       font-weight: 800;
     }
     .cmp-pick-btn.is-picked { background: var(--primary); color: #FFFFFF; }
+    .next-step-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      margin-top: 18px;
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .next-step-text { font-size: 0.88rem; font-weight: 600; color: var(--text-muted); }
+    .next-step-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .site-footer {
+      max-width: 1040px;
+      margin: 26px auto 0;
+      padding: 18px 16px 28px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 14px; }
+    .footer-link-btn {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .footer-link-btn:hover { color: var(--primary); }
+    .mobile-bottom-nav { display: none; }
 
     /* Buttons */
     .cta-row {
@@ -1642,6 +1795,66 @@
       .section-card, .sync-card { padding: 18px 15px; }
       .voter-bar { top: 48px; padding: 12px; }
       .mini-btn, .pill-btn, .jump-chip, .link-chip { min-block-size: 44px; }
+      .budget-hero-side {
+        text-align: left;
+        padding-left: 0;
+        border-left: none;
+        padding-top: 10px;
+        border-top: 1px solid rgba(255, 255, 255, 0.18);
+        width: 100%;
+      }
+    }
+    @media (max-width: 767px) {
+      .tab-nav { display: none; }
+      .mobile-brand-title { display: inline-flex; }
+      .page-shell { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+      .toast { bottom: calc(84px + env(safe-area-inset-bottom)); }
+      .js-ready .mobile-bottom-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 600;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 4px;
+        padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid var(--border);
+        box-shadow: 0 -4px 18px rgba(15, 23, 42, 0.08);
+      }
+      .mobile-nav-btn {
+        position: relative;
+        min-block-size: 46px;
+        border-radius: var(--radius-sm);
+        color: var(--text-muted);
+        font-size: 0.75rem;
+        font-weight: 700;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+      }
+      .mobile-nav-btn.is-active {
+        background: var(--primary-soft);
+        color: var(--primary-dark);
+        font-weight: 800;
+      }
+      .mobile-nav-badge {
+        position: absolute;
+        top: 3px;
+        right: 8px;
+        padding: 0 5px;
+        border-radius: 999px;
+        background: var(--primary);
+        color: #FFFFFF;
+        font-size: 0.64rem;
+        font-weight: 800;
+        line-height: 1.4;
+      }
     }
     @media (max-width: 640px) {
       .route-leaflet-canvas { height: 360px; }
@@ -1665,7 +1878,7 @@
         <div class="hero-scrim"></div>
         <div class="hero-content">
           <p class="hero-kicker">Winter 2027 · Pingtung Coastal Slow Travel</p>
-          <h1 class="hero-title">屏東海生館 3 天 2 夜海景慢旅</h1>
+          <h1 class="hero-title">屏東海生館 3 天 2 夜海景慢旅。</h1>
           <p class="hero-sub">避開春節人潮，第一晚和巨藻魚群一起入睡，第二晚住進後灣與恆春西海岸的安靜海景民宿。人數和日期還在揪團協調中，歡迎先看看行程再表態。</p>
           <div class="hero-meta-row">
             <span class="hero-chip" id="hero-window-chip"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg><span>日期彈性協調中（1/21–2/03 區間）</span></span>
@@ -1675,18 +1888,23 @@
           <div class="hero-cta-row js-only-flex">
             <button type="button" class="hero-btn-primary" data-go-tab="vote"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>我有興趣・5 秒加入表態</span></button>
             <button type="button" class="hero-btn-ghost" data-go-tab="results"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span>看看大家怎麼選</span></button>
+            <button type="button" class="hero-btn-ghost" data-action="copy-share-url"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>複製網址丟群組</span></button>
           </div>
         </div>
       </div>
     </header>
 
     <div class="tab-nav-wrap js-only" id="sticky-tab-nav">
-      <nav class="tab-nav" role="tablist" aria-label="頁面導覽">
-        <button type="button" class="tab-btn is-active" data-tab-btn="overview" role="tab" aria-selected="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span>旅程亮點</span></button>
-        <button type="button" class="tab-btn" data-tab-btn="compare" role="tab" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>宿食精選</span></button>
-        <button type="button" class="tab-btn" data-tab-btn="vote" role="tab" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>我要參加</span></button>
-        <button type="button" class="tab-btn" data-tab-btn="results" role="tab" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span>大家怎麼選</span> <span class="tab-badge" id="nav-consensus-badge">0人</span></button>
-      </nav>
+      <div class="tab-nav-inner">
+        <span class="mobile-brand-title">2027 屏東海生館慢旅</span>
+        <nav class="tab-nav" role="tablist" aria-label="頁面導覽">
+          <button type="button" class="tab-btn is-active" data-tab-btn="overview" role="tab" aria-selected="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span>旅程亮點</span></button>
+          <button type="button" class="tab-btn" data-tab-btn="compare" role="tab" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>宿食精選</span></button>
+          <button type="button" class="tab-btn" data-tab-btn="vote" role="tab" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>我要參加</span></button>
+          <button type="button" class="tab-btn" data-tab-btn="results" role="tab" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span>大家怎麼選</span> <span class="tab-badge" id="nav-consensus-badge">0人</span></button>
+        </nav>
+        <span class="nav-sync-pill is-syncing" id="nav-sync-pill"><span class="sync-dot" aria-hidden="true"></span><span id="nav-sync-text">連線中…</span></span>
+      </div>
     </div>
 
     <main class="container" id="main-content" tabindex="-1">
@@ -1713,6 +1931,10 @@
             <h3>日期和人數都還在喬・先表態就好</h3>
             <p>避開 2/4–2/10 春節連假與高房價，不管你已確定想跟、還在觀望或只方便某幾天，都能隨時進來勾選。</p>
           </article>
+        </div>
+
+        <div class="rule-strip">
+          <strong>這趟海景慢旅先幫大家做好的功課：</strong>① 刻意避開 <code>2/4–2/10</code> 春節連假與高房價；② 第 2 晚嚴選後灣、萬里桐、紅柴坑與頭溝高地 <strong>8 家實證營業海景民宿（全數零溫泉）</strong>；③ 各地朋友可彈性自駕於東山服務區或海生館會合，餐廳公休與落山風室內備案皆已內建。
         </div>
 
         <div class="section-card" id="scenario-control-card">
@@ -1872,6 +2094,10 @@
               <button type="button" class="seg-btn" data-map-base="nlsc_photo">衛星實景</button>
               <button type="button" class="seg-btn" data-map-base="carto">簡潔底圖</button>
             </div>
+            <div class="route-segmented" role="group" aria-label="切換晴雨備案模式">
+              <button type="button" class="seg-btn is-active" data-weather-mode="sunny">晴天慢遊</button>
+              <button type="button" class="seg-btn" data-weather-mode="windy">落山風／雨天備案</button>
+            </div>
           </div>
 
           <div class="route-map-stage" id="route-map-stage">
@@ -1927,21 +2153,21 @@
             </div>
           </div>
 
-          <div class="budget-top">
-            <div class="budget-primary-box">
-              <div class="budget-k" id="ov-per-person-label">每人預估總額（含 +10% 預備金）</div>
-              <div class="budget-v" id="ov-per-person-budget" data-budget-total>NT$8,435 – NT$11,460</div>
-              <div class="budget-sub" id="ov-per-person-sub">未含預備金核心區間：NT$7,670 – NT$10,420 / 人</div>
+          <div class="budget-hero">
+            <div class="budget-hero-main">
+              <div class="budget-hero-k" id="ov-per-person-label">每人預估總額（含 +10% 預備金）</div>
+              <div class="budget-hero-v" id="ov-per-person-budget" data-budget-total>NT$8,435 – NT$11,460</div>
+              <div class="budget-hero-sub" id="ov-per-person-sub">未含預備金核心區間：NT$7,670 – NT$10,420 / 人</div>
               <div class="budget-wknd-badge is-hidden" id="ov-weekend-badge">含週五／週六夜｜週末房價較高，成團後建議早點鎖房</div>
             </div>
-            <div class="budget-secondary-box">
-              <div class="budget-k" id="ov-group-label">整團參考總額（2 人 1 車基準）</div>
-              <div class="budget-v" id="ov-group-budget" style="color:var(--primary);">NT$16,870 – NT$22,920</div>
-              <div class="budget-sub" id="ov-group-sub">預備金（+10%）：NT$1,530 – NT$2,080｜伴手禮另計 NT$400–800/人</div>
+            <div class="budget-hero-side">
+              <div class="budget-hero-k" id="ov-group-label">整團參考總額（2 人 1 車基準）</div>
+              <div class="budget-hero-v" id="ov-group-budget" style="font-size:1.45rem;">NT$16,870 – NT$22,920</div>
+              <div class="budget-hero-sub" id="ov-group-sub">預備金（+10%）：NT$1,530 – NT$2,080｜伴手禮另計 NT$400–800/人</div>
             </div>
           </div>
 
-          <div class="breakdown-grid" id="ov-breakdown-grid"></div>
+          <div class="budget-table-wrap" id="ov-breakdown-grid"></div>
 
           <details class="clean-details" id="budget-matrix-details">
             <summary><span>展開查看：2人 / 4人 18 組預算矩陣與第 2 車出發地對照</span><svg class="ico ico-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></summary>
@@ -2026,6 +2252,14 @@
             </div>
           </details>
         </div>
+
+        <div class="next-step-bar js-only-flex">
+          <span class="next-step-text">對路線與預算有概念了？接著看看 8 家海景民宿或直接花 5 秒表態：</span>
+          <div class="next-step-actions">
+            <button type="button" class="secondary-btn" data-go-tab="compare"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>看宿食精選 Top 3</span></button>
+            <button type="button" class="primary-btn" data-go-tab="vote"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>我有興趣・5 秒加入表態 →</span></button>
+          </div>
+        </div>
       </section>
 
       <!-- TAB 2: COMPARE -->
@@ -2069,13 +2303,14 @@
               <p class="section-desc">整理電梯、停車、進退房與誠實提醒；點開每家的「房價參考與誠實提醒」可看詳細條件。</p>
             </div>
             <div class="pill-row js-only-flex">
-              <button type="button" class="pill-btn is-active" data-cmp-stay-filter="all">全部 8 家</button>
+              <button type="button" class="pill-btn is-active" data-cmp-stay-filter="top3">精選 Top 3</button>
+              <button type="button" class="pill-btn" data-cmp-stay-filter="all">全部 8 家</button>
               <button type="button" class="pill-btn" data-cmp-stay-filter="budget_boutique">質感經濟</button>
               <button type="button" class="pill-btn" data-cmp-stay-filter="mid_premium">中高質感</button>
               <button type="button" class="pill-btn" data-cmp-stay-filter="flagship_seaview">頂規海景</button>
             </div>
           </div>
-          <div class="cmp-grid-2" id="cmp-stay-grid"><article class="cmp-card rec-primary" data-cmp-stay-card="fahaus" data-tiers="mid_premium"><div class="cmp-head"><span class="badge badge-teal">建築師清水模</span><span class="badge badge-stone">中高質感</span></div><h3 class="cmp-title">後灣發宅清水模海景民宿（FaHaus）</h3><p class="cmp-sub"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>後灣（距海生館 3–5 分／恆春 16–20 分）</span></p><div class="cmp-tags"><span>有電梯</span><span>15:00–18:00 入住 / 11:00 退房</span><span>專屬免費車位（2 車先告知）</span></div><details class="cmp-details"><summary>房價參考、誠實提醒與入住規範</summary><div class="cmp-details-body"><p><strong>誠實提醒：</strong>1F「101」無海景且庭院易被看到，訂房務必選 202 或 302；含手作早餐 08:30–10:00。</p><p>2人：302/202 海景房（參考 NT$4,770–6,256，2027 實價待確認）</p><p>4人：202+302 雙房隱私約 NT$9,500–12,500（或 301 四人房參考 NT$7,300–9,500）</p><p>入住規範：2F+ 禁 12 歲以下・禁派對</p></div></details><div class="venue-links"><a class="link-chip link-chip-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%8F%E6%9D%B1%E7%B8%A3%E8%BB%8A%E5%9F%8E%E9%84%89%E5%BE%8C%E7%81%A3%E8%B7%AF161%E8%99%9F%20%E5%BE%8C%E7%81%A3%E7%99%BC%E5%AE%85%20FaHaus" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Google 地圖</span></a><a class="link-chip link-chip-tel" href="tel:088825682"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>08-882-5682</span></a><a class="link-chip link-chip-web" href="https://www.fa-haus.com/?p=23825" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>官網／訂房須知</span></a></div><div class="cmp-actions js-only"><button type="button" class="cmp-pick-btn" data-cmp-pick="stay" data-cmp-val="fahaus">我想住這家</button></div></article><article class="cmp-card" data-cmp-stay-card="onehome" data-tiers="budget_boutique,mid_premium"><div class="cmp-head"><span class="badge badge-teal">萬元內雙房</span><span class="badge badge-stone">質感經濟～中高質感</span></div><h3 class="cmp-title">一宅（OneHome）</h3><p class="cmp-sub"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>後灣（距海生館 3–5 分／恆春 16–20 分）</span></p><div class="cmp-tags"><span>有無障礙電梯</span><span>15:00–17:00 入住 / 11:00 退房</span><span>路邊白線停車（1 車佳 / 2 車尚可）</span></div><details class="cmp-details"><summary>房價參考、誠實提醒與入住規範</summary><div class="cmp-details-body"><p><strong>誠實提醒：</strong>乾濕分離無浴缸、無免治馬桶、無專屬車位；101 四人房僅限親子，4 成人請訂雙房。</p><p>2人：301/201 全海景房（參考 NT$3,900–4,300 起）</p><p>4人：201+301 雙全海景房約 NT$7,800–8,600（含早餐）</p><p>入住規範：6 房・禁菸禁寵・101 限親子</p></div></details><div class="venue-links"><a class="link-chip link-chip-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%8F%E6%9D%B1%E7%B8%A3%E8%BB%8A%E5%9F%8E%E9%84%89%E5%BE%8C%E7%81%A3%E6%9D%91%E5%BE%8C%E7%81%A3%E8%B7%AF58%E8%99%9F%20%E4%B8%80%E5%AE%85%20OneHome" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Google 地圖</span></a><a class="link-chip link-chip-tel" href="tel:0986658097"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>0986-658-097</span></a><a class="link-chip link-chip-web" href="https://www.booking-owlnest.com/onehome" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>官網／訂房須知</span></a></div><div class="cmp-actions js-only"><button type="button" class="cmp-pick-btn" data-cmp-pick="stay" data-cmp-val="onehome">我想住這家</button></div></article><article class="cmp-card" data-cmp-stay-card="zhuzai" data-tiers="budget_boutique,mid_premium"><div class="cmp-head"><span class="badge badge-sage">極致靜謐・18+</span><span class="badge badge-stone">質感經濟～中高質感</span></div><h3 class="cmp-title">住在 ZHUZAI 清水模海景民宿</h3><p class="cmp-sub"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>後灣（距海生館 3–5 分／恆春 16–20 分）</span></p><div class="cmp-tags"><span>3 層有電梯</span><span>櫃檯僅至 17:00 / 10:30–11:00 退房</span><span>門口空位與街道免費停（1–2 車佳）</span></div><details class="cmp-details"><summary>房價參考、誠實提醒與入住規範</summary><div class="cmp-details-body"><p><strong>誠實提醒：</strong>海景前方有電線略擋視線；櫃檯只到 17:00；部分平台僅現金付款，下單務必確認含早方案。</p><p>2人：OCEAN03/02 海景浴缸房（過往平日參考均價 NT$3,200–3,700+，2027 寒假依實價為準）</p><p>4人：OCEAN02+03 雙海景房推估 NT$7,600–10,400（寒假含早價待查）</p><p>入住規範：全館不接 12 歲以下 / 18+ 入住・21:00 靜音</p></div></details><div class="venue-links"><a class="link-chip link-chip-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%8F%E6%9D%B1%E7%B8%A3%E8%BB%8A%E5%9F%8E%E9%84%89%E5%BE%8C%E7%81%A3%E6%9D%91%E5%BE%8C%E7%81%A3%E8%B7%AF169%E8%99%9F%20%E4%BD%8F%E5%9C%A8%20ZHUZAI" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Google 地圖</span></a><a class="link-chip link-chip-tel" href="tel:0976565855"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>0976-565-855</span></a><a class="link-chip link-chip-web" href="https://www.booking-owlnest.com/d640a0c5-7b86-4381-b7f9-43ef12768320" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>官網／訂房須知</span></a></div><div class="cmp-actions js-only"><button type="button" class="cmp-pick-btn" data-cmp-pick="stay" data-cmp-val="zhuzai">我想住這家</button></div></article><article class="cmp-card" data-cmp-stay-card="hooope-inn" data-tiers="mid_premium,flagship_seaview"><div class="cmp-head"><span class="badge badge-sage">14:00 晚退房</span><span class="badge badge-stone">中高質感～頂規海景</span></div><h3 class="cmp-title">後面有灣（Hooope Inn）</h3><p class="cmp-sub"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>後灣（距海生館 2–4 分／恆春 16–20 分）</span></p><div class="cmp-tags"><span>無電梯（1F 泳池房免爬梯）</span><span>17:00 起入住（較晚進房） / 14:00 晚退房（早餐送房）</span><span>對面及周邊免費停車（1–2 車佳）</span></div><details class="cmp-details"><summary>房價參考、誠實提醒與入住規範</summary><div class="cmp-details-body"><p><strong>誠實提醒：</strong>17:00 才開始入住（適合先去恆春喝茶再進房）；Hooope 3 四人房為山景無海景；1F 泳池為冷水池冬季偏涼。</p><p>2人：Hooope 2 海景陽台（~NT$4,676–5,800）／Hooope 1 泳池（~NT$7,000–7,750）</p><p>4人：Hooope 1+2 雙房約 NT$11,000–13,550 或 3 房包棟約 NT$18,000–22,000</p><p>入住規範：僅 3 房・18+ 入住・20:00 靜音禁麻將</p></div></details><div class="venue-links"><a class="link-chip link-chip-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%8F%E6%9D%B1%E7%B8%A3%E8%BB%8A%E5%9F%8E%E9%84%89%E5%BE%8C%E7%81%A3%E8%B7%AF34%E8%99%9F%20%E5%BE%8C%E9%9D%A2%E6%9C%89%E7%81%A3%20Hooope%20Inn" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Google 地圖</span></a><a class="link-chip link-chip-tel" href="tel:0968165500"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>0968-165-500</span></a><a class="link-chip link-chip-web" href="https://www.booking-owlnest.com/hooopeinn" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>官網／訂房須知</span></a></div><div class="cmp-actions js-only"><button type="button" class="cmp-pick-btn" data-cmp-pick="stay" data-cmp-val="hooope-inn">我想住這家</button></div></article><article class="cmp-card" data-cmp-stay-card="wandering-walls" data-tiers="flagship_seaview"><div class="cmp-head"><span class="badge badge-amber">2026 米其林指南入選</span><span class="badge badge-stone">頂規海景</span></div><h3 class="cmp-title">灣臥（The Wandering Walls）</h3><p class="cmp-sub"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>恆春頭溝山海高地（距海生館 20–24 分／恆春 15–19 分）</span></p><div class="cmp-tags"><span>3 層有電梯</span><span>15:00–18:00（務必天黑前開入） / 11:00 退房（需押金 NT$3,000）</span><span>園區專用平車 7+ 格（雙車佳）</span></div><details class="cmp-details"><summary>房價參考、誠實提醒與入住規範</summary><div class="cmp-details-body"><p><strong>誠實提醒：</strong>最後 1.5 km 為狹窄無路燈林間道路，務必「天黑前（日落前）」開入！純粹棲居不含早餐（加購 NT$750/人）。</p><p>2人：3F 藍海/天晴微醺含早（~NT$10,000–14,000；純住低樓層 NT$5,074 起）</p><p>4人：藍海+天晴/征約 NT$18,000–25,000 或 1F 丹池加床約 NT$12,500–15,000</p><p>入住規範：天晴/藍海限 2 成人（含嬰幼兒不接待）</p></div></details><div class="venue-links"><a class="link-chip link-chip-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%8F%E6%9D%B1%E7%B8%A3%E6%81%86%E6%98%A5%E9%8E%AE%E9%A0%AD%E6%BA%9D%E9%87%8C%E5%B4%81%E9%A0%AD%E8%B7%AF270%E8%99%9F%20%E7%81%A3%E8%87%A5%20The%20Wandering%20Walls" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Google 地圖</span></a><a class="link-chip link-chip-tel" href="tel:088899270"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>08-889-9270</span></a><a class="link-chip link-chip-web" href="https://thewanderingwalls.com/zh-tw/booking.php" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>官網／訂房須知</span></a></div><div class="cmp-actions js-only"><button type="button" class="cmp-pick-btn" data-cmp-pick="stay" data-cmp-val="wandering-walls">我想住這家</button></div></article><article class="cmp-card" data-cmp-stay-card="casa-ostia" data-tiers="mid_premium"><div class="cmp-head"><span class="badge badge-stone">萬里桐海景浴缸</span><span class="badge badge-stone">中高質感</span></div><h3 class="cmp-title">聽著海聲迷路旅居（Casa Ostia）</h3><p class="cmp-sub"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>萬里桐（距海生館 18–22 分／恆春 18–22 分）</span></p><div class="cmp-tags"><span>無電梯（B 棟 4 房）</span><span>15:00–18:00 入住 / 11:30 退房（含早餐＋迎賓茶點）</span><span>街道免費停（2 車先 LINE 詢問）</span></div><details class="cmp-details"><summary>房價參考、誠實提醒與入住規範</summary><div class="cmp-details-body"><p><strong>誠實提醒：</strong>目前僅營運 B 棟；1F 南風之地在海龜咖啡後方下午易有人聲，必選 2F/3F 橄欖樹灣；尾款現金。</p><p>2人：橄欖樹灣 2F/3F 海景房（參考 NT$5,280 起）</p><p>4人：橄欖樹灣 2F+3F 雙海景房推估 NT$9,800–11,500</p><p>入住規範：帶 12 歲以下須包 4 房（散訂限成人）</p></div></details><div class="venue-links"><a class="link-chip link-chip-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%8F%E6%9D%B1%E7%B8%A3%E6%81%86%E6%98%A5%E9%8E%AE%E5%B1%B1%E6%B5%B7%E9%87%8C%E8%90%AC%E9%87%8C%E8%B7%AF18-3%E8%99%9F%20%E8%81%BD%E8%91%97%E6%B5%B7%E8%81%B2%E8%BF%B7%E8%B7%AF%E6%97%85%E5%B1%85%20Casa%20Ostia" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Google 地圖</span></a><a class="link-chip link-chip-tel" href="tel:088869707"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>08-886-9707</span></a><a class="link-chip link-chip-web" href="https://www.booking-owlnest.com/casaostia" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>官網／訂房須知</span></a></div><div class="cmp-actions js-only"><button type="button" class="cmp-pick-btn" data-cmp-pick="stay" data-cmp-val="casa-ostia">我想住這家</button></div></article><article class="cmp-card" data-cmp-stay-card="hayata-lagom" data-tiers="budget_boutique,mid_premium"><div class="cmp-head"><span class="badge badge-sage">3 日前免費取消</span><span class="badge badge-stone">質感經濟～中高質感</span></div><h3 class="cmp-title">泊思．紅柴居（HOTEL HAYATA LAGOM）</h3><p class="cmp-sub"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>紅柴坑（距海生館 20–25 分／恆春 11–13 分）</span></p><div class="cmp-tags"><span>飯店規格有電梯</span><span>15:00 起入住 / 12:00 退房（3 日前免費取消）</span><span>門口 8 格（含 1 EV）＋旁側草地</span></div><details class="cmp-details"><summary>房價參考、誠實提醒與入住規範</summary><div class="cmp-details-body"><p><strong>誠實提醒：</strong>1F/G 防風林四人房與山側淺灘區無海景，必指名「2F/3F 深海區」！另曾有住客反映螞蟻問題（告知櫃檯會處理）。</p><p>2人：3F/2F 深海區海景房（估 NT$3,200–4,800；無景促銷房 NT$1,678 起）</p><p>4人：訂 2 間深海區雙人房推估 NT$6,400–9,600（勿訂無景四人房）</p><p>入住規範：32 房・21:00 靜音禁寵・7 歲+加人 NT$1,000</p></div></details><div class="venue-links"><a class="link-chip link-chip-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%8F%E6%9D%B1%E7%B8%A3%E6%81%86%E6%98%A5%E9%8E%AE%E5%B1%B1%E6%B5%B7%E9%87%8C%E7%B4%85%E6%9F%B4%E8%B7%AF3%E8%99%9F%E4%B9%8B6%20%E6%B3%8A%E6%80%9D%E7%B4%85%E6%9F%B4%E5%B1%85%20HOTEL%20HAYATA%20LAGOM" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Google 地圖</span></a><a class="link-chip link-chip-tel" href="tel:088869888"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>08-886-9888</span></a><a class="link-chip link-chip-web" href="https://www.hayatahotel.com/news-detail/108/" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>官網／訂房須知</span></a></div><div class="cmp-actions js-only"><button type="button" class="cmp-pick-btn" data-cmp-pick="stay" data-cmp-val="hayata-lagom">我想住這家</button></div></article><article class="cmp-card" data-cmp-stay-card="bay-forest" data-tiers="budget_boutique,mid_premium"><div class="cmp-head"><span class="badge badge-stone">原木檜木・EV充電</span><span class="badge badge-stone">質感經濟～中高質感</span></div><h3 class="cmp-title">墾丁海灣森林精品民宿（Bay Forest）</h3><p class="cmp-sub"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>白砂灣（距海生館 32–39 分／恆春 18–22 分）</span></p><div class="cmp-tags"><span>主棟有電梯</span><span>15:00 起入住 / 12:00 退房（早餐 08:00–10:00）</span><span>大型免費樹蔭平車＋EV 充電（雙車無壓）</span></div><details class="cmp-details"><summary>房價參考、誠實提醒與入住規範</summary><div class="cmp-details-body"><p><strong>誠實提醒：</strong>訂房務必指定主棟「海灣館」高樓層；碎石車位可先於大廳迴車道卸行李；距海生館車程最遠。</p><p>2人：聽海月光/看雲經典（參考 NT$3,611 起，常態約 NT$4,200–6,500）</p><p>4人：2 間海灣館雙房約 NT$8,400–12,500 或星光海悅四人房約 NT$6,800–9,500</p><p>入住規範：17 房・22:00 靜音禁轟趴・寵物限獨立棟</p></div></details><div class="venue-links"><a class="link-chip link-chip-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%8F%E6%9D%B1%E7%B8%A3%E6%81%86%E6%98%A5%E9%8E%AE%E6%B0%B4%E6%B3%89%E9%87%8C%E6%A8%B9%E6%9E%97%E8%B7%AF1-5%E8%99%9F%20%E5%A2%BE%E4%B8%81%E6%B5%B7%E7%81%A3%E6%A3%AE%E6%9E%97%E7%B2%BE%E5%93%81%E6%B0%91%E5%AE%BF" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Google 地圖</span></a><a class="link-chip link-chip-tel" href="tel:088866558"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>08-886-6558</span></a><a class="link-chip link-chip-web" href="https://www.bayforesthotel.com/booking/" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>官網／訂房須知</span></a></div><div class="cmp-actions js-only"><button type="button" class="cmp-pick-btn" data-cmp-pick="stay" data-cmp-val="bay-forest">我想住這家</button></div></article></div>
+          <div class="cmp-grid-2" id="cmp-stay-grid"><article class="cmp-card rec-primary is-top3" data-cmp-stay-card="fahaus" data-top3="1" data-tiers="mid_premium"><div class="cmp-head"><span class="badge badge-teal">建築師清水模</span><span class="badge badge-stone">中高質感</span></div><h3 class="cmp-title">後灣發宅清水模海景民宿（FaHaus）</h3><p class="cmp-sub"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>後灣（距海生館 3–5 分／恆春 16–20 分）</span></p><div class="cmp-tags"><span>有電梯</span><span>15:00–18:00 入住 / 11:00 退房</span><span>專屬免費車位（2 車先告知）</span></div><details class="cmp-details"><summary>房價參考、誠實提醒與入住規範</summary><div class="cmp-details-body"><p><strong>誠實提醒：</strong>1F「101」無海景且庭院易被看到，訂房務必選 202 或 302；含手作早餐 08:30–10:00。</p><p>2人：302/202 海景房（參考 NT$4,770–6,256，2027 實價待確認）</p><p>4人：202+302 雙房隱私約 NT$9,500–12,500（或 301 四人房參考 NT$7,300–9,500）</p><p>入住規範：2F+ 禁 12 歲以下・禁派對</p></div></details><div class="venue-links"><a class="link-chip link-chip-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%8F%E6%9D%B1%E7%B8%A3%E8%BB%8A%E5%9F%8E%E9%84%89%E5%BE%8C%E7%81%A3%E8%B7%AF161%E8%99%9F%20%E5%BE%8C%E7%81%A3%E7%99%BC%E5%AE%85%20FaHaus" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Google 地圖</span></a><a class="link-chip link-chip-tel" href="tel:088825682"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>08-882-5682</span></a><a class="link-chip link-chip-web" href="https://www.fa-haus.com/?p=23825" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>官網／訂房須知</span></a></div><div class="cmp-actions js-only-flex"><button type="button" class="cmp-apply-btn" data-apply-stay="fahaus">套用至試算器</button><button type="button" class="cmp-pick-btn" data-cmp-pick="stay" data-cmp-val="fahaus">我想住這家</button></div></article><article class="cmp-card is-top3" data-cmp-stay-card="onehome" data-top3="1" data-tiers="budget_boutique,mid_premium"><div class="cmp-head"><span class="badge badge-teal">萬元內雙房</span><span class="badge badge-stone">質感經濟～中高質感</span></div><h3 class="cmp-title">一宅（OneHome）</h3><p class="cmp-sub"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>後灣（距海生館 3–5 分／恆春 16–20 分）</span></p><div class="cmp-tags"><span>有無障礙電梯</span><span>15:00–17:00 入住 / 11:00 退房</span><span>路邊白線停車（1 車佳 / 2 車尚可）</span></div><details class="cmp-details"><summary>房價參考、誠實提醒與入住規範</summary><div class="cmp-details-body"><p><strong>誠實提醒：</strong>乾濕分離無浴缸、無免治馬桶、無專屬車位；101 四人房僅限親子，4 成人請訂雙房。</p><p>2人：301/201 全海景房（參考 NT$3,900–4,300 起）</p><p>4人：201+301 雙全海景房約 NT$7,800–8,600（含早餐）</p><p>入住規範：6 房・禁菸禁寵・101 限親子</p></div></details><div class="venue-links"><a class="link-chip link-chip-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%8F%E6%9D%B1%E7%B8%A3%E8%BB%8A%E5%9F%8E%E9%84%89%E5%BE%8C%E7%81%A3%E6%9D%91%E5%BE%8C%E7%81%A3%E8%B7%AF58%E8%99%9F%20%E4%B8%80%E5%AE%85%20OneHome" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Google 地圖</span></a><a class="link-chip link-chip-tel" href="tel:0986658097"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>0986-658-097</span></a><a class="link-chip link-chip-web" href="https://www.booking-owlnest.com/onehome" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>官網／訂房須知</span></a></div><div class="cmp-actions js-only-flex"><button type="button" class="cmp-apply-btn" data-apply-stay="onehome">套用至試算器</button><button type="button" class="cmp-pick-btn" data-cmp-pick="stay" data-cmp-val="onehome">我想住這家</button></div></article><article class="cmp-card" data-cmp-stay-card="zhuzai" data-top3="0" data-tiers="budget_boutique,mid_premium"><div class="cmp-head"><span class="badge badge-sage">極致靜謐・18+</span><span class="badge badge-stone">質感經濟～中高質感</span></div><h3 class="cmp-title">住在 ZHUZAI 清水模海景民宿</h3><p class="cmp-sub"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>後灣（距海生館 3–5 分／恆春 16–20 分）</span></p><div class="cmp-tags"><span>3 層有電梯</span><span>櫃檯僅至 17:00 / 10:30–11:00 退房</span><span>門口空位與街道免費停（1–2 車佳）</span></div><details class="cmp-details"><summary>房價參考、誠實提醒與入住規範</summary><div class="cmp-details-body"><p><strong>誠實提醒：</strong>海景前方有電線略擋視線；櫃檯只到 17:00；部分平台僅現金付款，下單務必確認含早方案。</p><p>2人：OCEAN03/02 海景浴缸房（過往平日參考均價 NT$3,200–3,700+，2027 寒假依實價為準）</p><p>4人：OCEAN02+03 雙海景房推估 NT$7,600–10,400（寒假含早價待查）</p><p>入住規範：全館不接 12 歲以下 / 18+ 入住・21:00 靜音</p></div></details><div class="venue-links"><a class="link-chip link-chip-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%8F%E6%9D%B1%E7%B8%A3%E8%BB%8A%E5%9F%8E%E9%84%89%E5%BE%8C%E7%81%A3%E6%9D%91%E5%BE%8C%E7%81%A3%E8%B7%AF169%E8%99%9F%20%E4%BD%8F%E5%9C%A8%20ZHUZAI" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Google 地圖</span></a><a class="link-chip link-chip-tel" href="tel:0976565855"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>0976-565-855</span></a><a class="link-chip link-chip-web" href="https://www.booking-owlnest.com/d640a0c5-7b86-4381-b7f9-43ef12768320" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>官網／訂房須知</span></a></div><div class="cmp-actions js-only-flex"><button type="button" class="cmp-apply-btn" data-apply-stay="zhuzai">套用至試算器</button><button type="button" class="cmp-pick-btn" data-cmp-pick="stay" data-cmp-val="zhuzai">我想住這家</button></div></article><article class="cmp-card" data-cmp-stay-card="hooope-inn" data-top3="0" data-tiers="mid_premium,flagship_seaview"><div class="cmp-head"><span class="badge badge-sage">14:00 晚退房</span><span class="badge badge-stone">中高質感～頂規海景</span></div><h3 class="cmp-title">後面有灣（Hooope Inn）</h3><p class="cmp-sub"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>後灣（距海生館 2–4 分／恆春 16–20 分）</span></p><div class="cmp-tags"><span>無電梯（1F 泳池房免爬梯）</span><span>17:00 起入住（較晚進房） / 14:00 晚退房（早餐送房）</span><span>對面及周邊免費停車（1–2 車佳）</span></div><details class="cmp-details"><summary>房價參考、誠實提醒與入住規範</summary><div class="cmp-details-body"><p><strong>誠實提醒：</strong>17:00 才開始入住（適合先去恆春喝茶再進房）；Hooope 3 四人房為山景無海景；1F 泳池為冷水池冬季偏涼。</p><p>2人：Hooope 2 海景陽台（~NT$4,676–5,800）／Hooope 1 泳池（~NT$7,000–7,750）</p><p>4人：Hooope 1+2 雙房約 NT$11,000–13,550 或 3 房包棟約 NT$18,000–22,000</p><p>入住規範：僅 3 房・18+ 入住・20:00 靜音禁麻將</p></div></details><div class="venue-links"><a class="link-chip link-chip-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%8F%E6%9D%B1%E7%B8%A3%E8%BB%8A%E5%9F%8E%E9%84%89%E5%BE%8C%E7%81%A3%E8%B7%AF34%E8%99%9F%20%E5%BE%8C%E9%9D%A2%E6%9C%89%E7%81%A3%20Hooope%20Inn" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Google 地圖</span></a><a class="link-chip link-chip-tel" href="tel:0968165500"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>0968-165-500</span></a><a class="link-chip link-chip-web" href="https://www.booking-owlnest.com/hooopeinn" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>官網／訂房須知</span></a></div><div class="cmp-actions js-only-flex"><button type="button" class="cmp-apply-btn" data-apply-stay="hooope-inn">套用至試算器</button><button type="button" class="cmp-pick-btn" data-cmp-pick="stay" data-cmp-val="hooope-inn">我想住這家</button></div></article><article class="cmp-card" data-cmp-stay-card="wandering-walls" data-top3="0" data-tiers="flagship_seaview"><div class="cmp-head"><span class="badge badge-amber">2026 米其林指南入選</span><span class="badge badge-stone">頂規海景</span></div><h3 class="cmp-title">灣臥（The Wandering Walls）</h3><p class="cmp-sub"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>恆春頭溝山海高地（距海生館 20–24 分／恆春 15–19 分）</span></p><div class="cmp-tags"><span>3 層有電梯</span><span>15:00–18:00（務必天黑前開入） / 11:00 退房（需押金 NT$3,000）</span><span>園區專用平車 7+ 格（雙車佳）</span></div><details class="cmp-details"><summary>房價參考、誠實提醒與入住規範</summary><div class="cmp-details-body"><p><strong>誠實提醒：</strong>最後 1.5 km 為狹窄無路燈林間道路，務必「天黑前（日落前）」開入！純粹棲居不含早餐（加購 NT$750/人）。</p><p>2人：3F 藍海/天晴微醺含早（~NT$10,000–14,000；純住低樓層 NT$5,074 起）</p><p>4人：藍海+天晴/征約 NT$18,000–25,000 或 1F 丹池加床約 NT$12,500–15,000</p><p>入住規範：天晴/藍海限 2 成人（含嬰幼兒不接待）</p></div></details><div class="venue-links"><a class="link-chip link-chip-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%8F%E6%9D%B1%E7%B8%A3%E6%81%86%E6%98%A5%E9%8E%AE%E9%A0%AD%E6%BA%9D%E9%87%8C%E5%B4%81%E9%A0%AD%E8%B7%AF270%E8%99%9F%20%E7%81%A3%E8%87%A5%20The%20Wandering%20Walls" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Google 地圖</span></a><a class="link-chip link-chip-tel" href="tel:088899270"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>08-889-9270</span></a><a class="link-chip link-chip-web" href="https://thewanderingwalls.com/zh-tw/booking.php" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>官網／訂房須知</span></a></div><div class="cmp-actions js-only-flex"><button type="button" class="cmp-apply-btn" data-apply-stay="wandering-walls">套用至試算器</button><button type="button" class="cmp-pick-btn" data-cmp-pick="stay" data-cmp-val="wandering-walls">我想住這家</button></div></article><article class="cmp-card" data-cmp-stay-card="casa-ostia" data-top3="0" data-tiers="mid_premium"><div class="cmp-head"><span class="badge badge-stone">萬里桐海景浴缸</span><span class="badge badge-stone">中高質感</span></div><h3 class="cmp-title">聽著海聲迷路旅居（Casa Ostia）</h3><p class="cmp-sub"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>萬里桐（距海生館 18–22 分／恆春 18–22 分）</span></p><div class="cmp-tags"><span>無電梯（B 棟 4 房）</span><span>15:00–18:00 入住 / 11:30 退房（含早餐＋迎賓茶點）</span><span>街道免費停（2 車先 LINE 詢問）</span></div><details class="cmp-details"><summary>房價參考、誠實提醒與入住規範</summary><div class="cmp-details-body"><p><strong>誠實提醒：</strong>目前僅營運 B 棟；1F 南風之地在海龜咖啡後方下午易有人聲，必選 2F/3F 橄欖樹灣；尾款現金。</p><p>2人：橄欖樹灣 2F/3F 海景房（參考 NT$5,280 起）</p><p>4人：橄欖樹灣 2F+3F 雙海景房推估 NT$9,800–11,500</p><p>入住規範：帶 12 歲以下須包 4 房（散訂限成人）</p></div></details><div class="venue-links"><a class="link-chip link-chip-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%8F%E6%9D%B1%E7%B8%A3%E6%81%86%E6%98%A5%E9%8E%AE%E5%B1%B1%E6%B5%B7%E9%87%8C%E8%90%AC%E9%87%8C%E8%B7%AF18-3%E8%99%9F%20%E8%81%BD%E8%91%97%E6%B5%B7%E8%81%B2%E8%BF%B7%E8%B7%AF%E6%97%85%E5%B1%85%20Casa%20Ostia" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Google 地圖</span></a><a class="link-chip link-chip-tel" href="tel:088869707"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>08-886-9707</span></a><a class="link-chip link-chip-web" href="https://www.booking-owlnest.com/casaostia" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>官網／訂房須知</span></a></div><div class="cmp-actions js-only-flex"><button type="button" class="cmp-apply-btn" data-apply-stay="casa-ostia">套用至試算器</button><button type="button" class="cmp-pick-btn" data-cmp-pick="stay" data-cmp-val="casa-ostia">我想住這家</button></div></article><article class="cmp-card" data-cmp-stay-card="hayata-lagom" data-top3="0" data-tiers="budget_boutique,mid_premium"><div class="cmp-head"><span class="badge badge-sage">3 日前免費取消</span><span class="badge badge-stone">質感經濟～中高質感</span></div><h3 class="cmp-title">泊思．紅柴居（HOTEL HAYATA LAGOM）</h3><p class="cmp-sub"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>紅柴坑（距海生館 20–25 分／恆春 11–13 分）</span></p><div class="cmp-tags"><span>飯店規格有電梯</span><span>15:00 起入住 / 12:00 退房（3 日前免費取消）</span><span>門口 8 格（含 1 EV）＋旁側草地</span></div><details class="cmp-details"><summary>房價參考、誠實提醒與入住規範</summary><div class="cmp-details-body"><p><strong>誠實提醒：</strong>1F/G 防風林四人房與山側淺灘區無海景，必指名「2F/3F 深海區」！另曾有住客反映螞蟻問題（告知櫃檯會處理）。</p><p>2人：3F/2F 深海區海景房（估 NT$3,200–4,800；無景促銷房 NT$1,678 起）</p><p>4人：訂 2 間深海區雙人房推估 NT$6,400–9,600（勿訂無景四人房）</p><p>入住規範：32 房・21:00 靜音禁寵・7 歲+加人 NT$1,000</p></div></details><div class="venue-links"><a class="link-chip link-chip-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%8F%E6%9D%B1%E7%B8%A3%E6%81%86%E6%98%A5%E9%8E%AE%E5%B1%B1%E6%B5%B7%E9%87%8C%E7%B4%85%E6%9F%B4%E8%B7%AF3%E8%99%9F%E4%B9%8B6%20%E6%B3%8A%E6%80%9D%E7%B4%85%E6%9F%B4%E5%B1%85%20HOTEL%20HAYATA%20LAGOM" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Google 地圖</span></a><a class="link-chip link-chip-tel" href="tel:088869888"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>08-886-9888</span></a><a class="link-chip link-chip-web" href="https://www.hayatahotel.com/news-detail/108/" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>官網／訂房須知</span></a></div><div class="cmp-actions js-only-flex"><button type="button" class="cmp-apply-btn" data-apply-stay="hayata-lagom">套用至試算器</button><button type="button" class="cmp-pick-btn" data-cmp-pick="stay" data-cmp-val="hayata-lagom">我想住這家</button></div></article><article class="cmp-card is-top3" data-cmp-stay-card="bay-forest" data-top3="1" data-tiers="budget_boutique,mid_premium"><div class="cmp-head"><span class="badge badge-stone">原木檜木・EV充電</span><span class="badge badge-stone">質感經濟～中高質感</span></div><h3 class="cmp-title">墾丁海灣森林精品民宿（Bay Forest）</h3><p class="cmp-sub"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>白砂灣（距海生館 32–39 分／恆春 18–22 分）</span></p><div class="cmp-tags"><span>主棟有電梯</span><span>15:00 起入住 / 12:00 退房（早餐 08:00–10:00）</span><span>大型免費樹蔭平車＋EV 充電（雙車無壓）</span></div><details class="cmp-details"><summary>房價參考、誠實提醒與入住規範</summary><div class="cmp-details-body"><p><strong>誠實提醒：</strong>訂房務必指定主棟「海灣館」高樓層；碎石車位可先於大廳迴車道卸行李；距海生館車程最遠。</p><p>2人：聽海月光/看雲經典（參考 NT$3,611 起，常態約 NT$4,200–6,500）</p><p>4人：2 間海灣館雙房約 NT$8,400–12,500 或星光海悅四人房約 NT$6,800–9,500</p><p>入住規範：17 房・22:00 靜音禁轟趴・寵物限獨立棟</p></div></details><div class="venue-links"><a class="link-chip link-chip-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%8F%E6%9D%B1%E7%B8%A3%E6%81%86%E6%98%A5%E9%8E%AE%E6%B0%B4%E6%B3%89%E9%87%8C%E6%A8%B9%E6%9E%97%E8%B7%AF1-5%E8%99%9F%20%E5%A2%BE%E4%B8%81%E6%B5%B7%E7%81%A3%E6%A3%AE%E6%9E%97%E7%B2%BE%E5%93%81%E6%B0%91%E5%AE%BF" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Google 地圖</span></a><a class="link-chip link-chip-tel" href="tel:088866558"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>08-886-6558</span></a><a class="link-chip link-chip-web" href="https://www.bayforesthotel.com/booking/" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>官網／訂房須知</span></a></div><div class="cmp-actions js-only-flex"><button type="button" class="cmp-apply-btn" data-apply-stay="bay-forest">套用至試算器</button><button type="button" class="cmp-pick-btn" data-cmp-pick="stay" data-cmp-val="bay-forest">我想住這家</button></div></article></div>
         </div>
 
         <div class="section-card">
@@ -2090,8 +2325,12 @@
           <h2 class="section-title">Day 2 午後海景茶屋 4 選</h2>
           <p class="section-desc">涵蓋恆春避風老屋茶室、萬里桐看海咖啡與強風全室內玻璃屋。</p>
           <div class="cmp-grid-2" id="cmp-tea-grid"><article class="cmp-card" data-cmp-tea-card="jyojyo"><div class="cmp-head" data-cmp-tea-status="jyojyo"><span class="badge badge-teal">主選・南門老屋茶屋</span></div><h3 class="cmp-title">敍々茶空間 Jyo Jyo Tea Space</h3><p class="cmp-sub">12:30–18:00｜週四公休（行前查 IG 不定休）｜限 6 人以下｜NT$250–450/人</p><p class="cmp-body">南門咕咾石老屋完全隔絕落山風，手沖台灣單品茶與蕨餅極靜謐（Window A 週三、Window B 週二皆開）。</p><div class="venue-links"><a class="link-chip link-chip-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%8F%E6%9D%B1%E7%B8%A3%E6%81%86%E6%98%A5%E9%8E%AE%E5%8D%97%E9%96%80%E8%B7%AF%2058%20%E8%99%9F%20%E6%95%8D%E3%80%85%E8%8C%B6%E7%A9%BA%E9%96%93" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>敍々茶空間地圖</span></a></div><div class="cmp-actions js-only"><button type="button" class="cmp-pick-btn" data-cmp-pick="d2_tea" data-cmp-val="jyojyo">選這家茶屋</button></div></article><article class="cmp-card" data-cmp-tea-card="makushima"><div class="cmp-head" data-cmp-tea-status="makushima"><span class="badge badge-sage">室內首選・停車場對面</span></div><h3 class="cmp-title">蒔嶼 まくしま Café（百年郡役所官舍）</h3><p class="cmp-sub">12:00–18:30｜無固定公休｜低消 NT$150/人・僅收現金｜入內必穿襪子</p><p class="cmp-body">正對面就是恆春公有立體停車場（231 格免吹風），日式榻榻米放鬆；無論週二或週三皆零公休。</p><div class="venue-links"><a class="link-chip link-chip-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%8F%E6%9D%B1%E7%B8%A3%E6%81%86%E6%98%A5%E9%8E%AE%E6%96%87%E5%8C%96%E8%B7%AF%2037%20%E8%99%9F%20%E8%92%94%E5%B6%BC%20Caf%C3%A9" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>蒔嶼 Café 地圖</span></a></div><div class="cmp-actions js-only"><button type="button" class="cmp-pick-btn" data-cmp-pick="d2_tea" data-cmp-val="makushima">選這家茶屋</button></div></article><article class="cmp-card" data-cmp-tea-card="seaturtle_octsun"><div class="cmp-head" data-cmp-tea-status="seaturtle_octsun"><span class="badge badge-stone">萬里桐海景雙店</span></div><h3 class="cmp-title">海龜咖啡 SeaTurtle Cafe ／ Oct.Sun Coffee</h3><p class="cmp-sub">海龜 11:30–18:00（現場候位・不定休見 IG）｜Oct.Sun 每週三公休</p><p class="cmp-body">緊鄰萬里桐海堤；Window A（1/27 週三）Oct.Sun 公休勿選，僅可選海龜咖啡；Window B（2/2 週二）兩店皆開。</p><div class="venue-links"><a class="link-chip link-chip-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%8F%E6%9D%B1%E7%B8%A3%E6%81%86%E6%98%A5%E9%8E%AE%E5%B1%B1%E6%B5%B7%E9%87%8C%E8%90%AC%E9%87%8C%E8%B7%AF%2018-3%20%E8%99%9F%20%E6%B5%B7%E9%BE%9C%E5%92%96%E5%95%A1" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>海龜咖啡地圖</span></a><a class="link-chip link-chip-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%8F%E6%9D%B1%E7%B8%A3%E6%81%86%E6%98%A5%E9%8E%AE%E5%B1%B1%E6%B5%B7%E9%87%8C%E8%90%AC%E9%87%8C%E8%B7%AF%2014-1%20%E8%99%9F%20Oct.Sun%20Coffee" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Oct.Sun Coffee 地圖</span></a></div><div class="cmp-actions js-only"><button type="button" class="cmp-pick-btn" data-cmp-pick="d2_tea" data-cmp-val="seaturtle_octsun">選這家茶屋</button></div></article><article class="cmp-card" data-cmp-tea-card="shannan_fatchun_eslite"><div class="cmp-head" data-cmp-tea-status="shannan_fatchun_eslite"><span class="badge badge-amber">&gt;=8級強風全室內備案</span></div><h3 class="cmp-title">山男咖啡（紅柴路玻璃屋）／ 肥春號 ／ 恆春文化中心誠品</h3><p class="cmp-sub">山男 11:00–19:00（大停車場、僅現金）｜肥春號（僅現金）｜誠品 12:00–20:00（週一休館）</p><p class="cmp-body">陣風 ≥ 8 級時，優先切換恆春立體停車場 → 恆春文化中心誠品（週二/週三皆開，至 20:00），或山男咖啡全室內玻璃屋看夕陽。</p><div class="venue-links"><a class="link-chip link-chip-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%8F%E6%9D%B1%E7%B8%A3%E6%81%86%E6%98%A5%E9%8E%AE%E7%B4%85%E6%9F%B4%E8%B7%AF%202-9%20%E8%99%9F%20%E5%B1%B1%E7%94%B7%E5%92%96%E5%95%A1" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>山男咖啡地圖</span></a><a class="link-chip link-chip-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%8F%E6%9D%B1%E7%B8%A3%E6%81%86%E6%98%A5%E9%8E%AE%E7%B3%A0%E6%9E%97%E5%8D%97%E8%B7%AF%2015%20%E8%99%9F%20%E8%82%A5%E6%98%A5%E8%99%9F" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>肥春號地圖</span></a><a class="link-chip link-chip-tel" href="tel:088899855"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>肥春號 08-889-9855</span></a><a class="link-chip link-chip-map" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B1%8F%E6%9D%B1%E7%B8%A3%E6%81%86%E6%98%A5%E9%8E%AE%E6%9D%B1%E9%96%80%E8%B7%AF1%E5%B7%B718%E8%99%9F%20%E6%81%86%E6%98%A5%E6%96%87%E5%8C%96%E4%B8%AD%E5%BF%83%20%E8%AA%A0%E5%93%81%E6%9B%B8%E5%BA%97" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>恆春文化中心誠品地圖</span></a><a class="link-chip link-chip-web" href="https://meet.eslite.com/tw/tc/store/202511110001" target="_blank" rel="noopener noreferrer"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>誠品官網門市資訊</span></a></div><div class="cmp-actions js-only"><button type="button" class="cmp-pick-btn" data-cmp-pick="d2_tea" data-cmp-val="shannan_fatchun_eslite">選這家茶屋</button></div></article></div>
-          <div class="cta-row js-only-grid">
-            <button type="button" class="secondary-btn" data-go-tab="overview">← 回旅程亮點看路線</button>
+        </div>
+
+        <div class="next-step-bar js-only-flex">
+          <span class="next-step-text">看完展區、民宿與餐廳了？前往表態留下你的時間與偏好：</span>
+          <div class="next-step-actions">
+            <button type="button" class="secondary-btn" data-go-tab="overview">← 回真實地圖與試算</button>
             <button type="button" class="primary-btn" data-go-tab="vote">前往填寫我的參加意願 →</button>
           </div>
         </div>
@@ -2382,6 +2621,23 @@
         </div>
       </section>
     </main>
+
+    <footer class="site-footer js-only-flex">
+      <span>2027 屏東海生館海景慢旅提案・共用同步房間 <strong id="footer-room-code">kenting2027</strong>・全數地點依實查資料建置</span>
+      <div class="footer-links">
+        <button type="button" class="footer-link-btn" data-go-tab="overview">亮點試算</button>
+        <button type="button" class="footer-link-btn" data-go-tab="compare">宿食精選</button>
+        <button type="button" class="footer-link-btn" data-go-tab="vote">我要參加</button>
+        <button type="button" class="footer-link-btn" data-go-tab="results">大家共識</button>
+      </div>
+    </footer>
+
+    <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="手機版分頁導覽">
+      <button type="button" class="mobile-nav-btn is-active" data-tab-btn="overview" aria-selected="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg><span>亮點試算</span></button>
+      <button type="button" class="mobile-nav-btn" data-tab-btn="compare" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span>宿食精選</span></button>
+      <button type="button" class="mobile-nav-btn" data-tab-btn="vote" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>我要參加</span></button>
+      <button type="button" class="mobile-nav-btn" data-tab-btn="results" aria-selected="false"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg><span>大家共識</span><span class="mobile-nav-badge" id="mob-consensus-badge">0</span></button>
+    </nav>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -4728,9 +4984,10 @@
         selectedSwatchIdx: 0,
         windowFilter: 'recommended',
         stayFilterMode: 'all',
-        compareStayFilter: 'all',
+        compareStayFilter: 'top3',
         mapView: 'macro',
         mapBase: 'nlsc_emap',
+        weatherMode: 'sunny',
         mapDayFilter: 'all',
         selectedMapNode: '',
         timelineDayFilter: 'all',
@@ -5125,6 +5382,7 @@
               if (parsed.stayFilterMode === 'tier' || parsed.stayFilterMode === 'all') state.stayFilterMode = parsed.stayFilterMode;
               if (parsed.mapView === 'macro' || parsed.mapView === 'hengchun') state.mapView = parsed.mapView;
               if (['nlsc_emap', 'nlsc_photo', 'carto'].indexOf(parsed.mapBase) !== -1) state.mapBase = parsed.mapBase;
+              if (parsed.weatherMode === 'sunny' || parsed.weatherMode === 'windy') state.weatherMode = parsed.weatherMode;
               if (['all', 'd1', 'd2', 'd3'].indexOf(parsed.timelineDayFilter) !== -1) state.timelineDayFilter = parsed.timelineDayFilter;
               if (parsed.preview && typeof parsed.preview === 'object') {
                 ['stay', 'd2_dinner', 'd2_tea', 'd3_return'].forEach(function (pk) {
@@ -5676,6 +5934,7 @@
         if (!mapEl) return;
 
         var isHengchunView = state.mapView === 'hengchun';
+        var isWindy = state.weatherMode === 'windy';
         document.querySelectorAll('[data-map-view]').forEach(function (btn) {
           btn.classList.toggle('is-active', btn.getAttribute('data-map-view') === state.mapView);
         });
@@ -5685,16 +5944,25 @@
         document.querySelectorAll('[data-map-base]').forEach(function (btn) {
           btn.classList.toggle('is-active', btn.getAttribute('data-map-base') === state.mapBase);
         });
+        document.querySelectorAll('[data-weather-mode]').forEach(function (btn) {
+          btn.classList.toggle('is-active', btn.getAttribute('data-weather-mode') === state.weatherMode);
+        });
         if (dayFilterRow) dayFilterRow.classList.toggle('is-hidden', isHengchunView);
 
         if (subEl) {
+          var modeTag = isWindy ? '｜落山風／雨天全室內備案' : '';
           subEl.textContent = isHengchunView
-            ? ('Day 2 恆春半島真實地圖｜海生館 → 恆春午餐 → ' + route.teaMeta.short + ' → ' + route.stayMeta.short + ' → ' + (route.isWandering ? '17:30 前入園' : route.dinnerMeta.short))
-            : ('真實台灣地圖 × 國道省道實路線（可縮放／切換衛星實景），點擊圖上地標看車程與導航');
+            ? ('Day 2 恆春半島真實地圖' + modeTag + '｜海生館 → 恆春午餐 → ' + route.teaMeta.short + ' → ' + route.stayMeta.short)
+            : ('真實台灣地圖 × 國道省道實路線（可縮放／切換衛星實景' + modeTag + '），點擊圖上地標看車程與導航');
         }
         if (verdictEl) {
-          verdictEl.className = 'map-verdict-banner ' + route.verdictType;
-          verdictEl.innerHTML = route.verdictHtml;
+          if (isWindy) {
+            verdictEl.className = 'map-verdict-banner is-amber';
+            verdictEl.innerHTML = '<strong>落山風／雨天全室內模式：</strong>Day 1 龜山步道自動改「看海美術館（全室內展場）」，Day 2 午後優先選<strong>山男全室內玻璃屋</strong>、<strong>敍々咕咾石老屋</strong>或<strong>恆春文化中心誠品</strong>避風。';
+          } else {
+            verdictEl.className = 'map-verdict-banner ' + route.verdictType;
+            verdictEl.innerHTML = route.verdictHtml;
+          }
         }
 
         var nodeCatalog = {};
@@ -5723,10 +5991,10 @@
               mapQuery: lunchQuery
             },
             guishan: {
-              badge: route.isEarly ? '12:30 踏水巡田專車' : 'Day 1 午後散步',
-              title: route.isEarly ? '龍水社區踏水巡田' : '車城龜山步道（強風改看海美術館）',
-              meta: route.isEarly ? '12:30 報到後搭專車體驗踏水拔蘿蔔，多帶 1 套換洗衣與涼鞋。' : '輕鬆俯瞰後灣海岸線，距海生館僅 4 分鐘。',
-              mapQuery: route.isEarly ? VENUE_MAPS.nmmba : VENUE_MAPS.guishan
+              badge: route.isEarly ? '12:30 踏水巡田專車' : (isWindy ? '落山風全室內備案' : 'Day 1 午後散步'),
+              title: route.isEarly ? '龍水社區踏水巡田' : (isWindy ? '車城看海美術館（室內避風）' : '車城龜山步道（強風改看海美術館）'),
+              meta: route.isEarly ? '12:30 報到後搭專車體驗踏水拔蘿蔔，多帶 1 套換洗衣與涼鞋。' : (isWindy ? '落山風或雨天改逛看海美術館室內展館（週二休），門口好停且不吹冷風。' : '輕鬆俯瞰後灣海岸線，距海生館僅 4 分鐘。'),
+              mapQuery: route.isEarly ? VENUE_MAPS.nmmba : (isWindy ? VENUE_MAPS.seaview_museum : VENUE_MAPS.guishan)
             },
             nmmba: {
               badge: 'Night 1 ＋ Day 2 恆春生活圈',
@@ -5940,8 +6208,9 @@
         document.querySelectorAll('[data-tl-day]').forEach(function (btn) {
           btn.classList.toggle('is-active', btn.getAttribute('data-tl-day') === state.timelineDayFilter);
         });
+        var isWindyTl = state.weatherMode === 'windy';
         document.getElementById('ov-timeline-desc').textContent =
-          '目前顯示：' + winObj.short + ' × ' + zoneName + ' × ' + route.stayMeta.short + ' × ' + route.dinnerMeta.short + ' × ' + retLabel;
+          '目前顯示：' + winObj.short + ' × ' + zoneName + ' × ' + route.stayMeta.short + ' × ' + route.dinnerMeta.short + ' × ' + retLabel + (isWindyTl ? '｜落山風／雨天全室內模式' : '');
 
         var d1Date = d1Day ? ('Day 1｜' + winObj.d1Date + '（' + WEEKDAY_ZH[d1Day] + '）') : 'Day 1｜出發會合日';
         var d2Date = d2Day ? ('Day 2｜' + winObj.d2Date + '（' + WEEKDAY_ZH[d2Day] + '）') : 'Day 2｜恆春慢旅日';
@@ -5966,14 +6235,14 @@
         ] : [
           { time: '上午', kind: 'drive', title: '各地從容出發南下 → 東山服務區小憩會合', summary: '不趕早起，可於國 3 東山服務區喝咖啡伸展 20 分（多車共乘可約這站碰面，或直接約海生館）。', mapQuery: VENUE_MAPS.dongshan_sa, legAfter: '沿國 3 南下過水底寮' },
           { time: '11:30–13:15', kind: 'food', title: d1LunchIsYemen ? '枋寮椰們海景餐廳午餐' : '枋山珈琲朗看海熱食午餐', summary: d1LunchIsYemen ? '過水底寮後停枋寮椰們看海吃熱食（週二三珈琲朗休）。' : '過水底寮後於枋山珈琲朗吹冷氣看海吃熱食午餐（備案：椰們或車城福安宮熱食）。', mapQuery: d1LunchIsYemen ? VENUE_MAPS.yemen : VENUE_MAPS.coffee_lang, legAfter: '台 26 線南下至車城 · 約 35 分' },
-          { time: '13:50–15:35', kind: 'drive', title: '車城龜山步道散步看海', summary: '輕鬆俯瞰後灣海岸線；若遇落山風 ≥8 級改逛全室內《看海美術館》（週二休）或提前進海生館。', mapQuery: VENUE_MAPS.guishan, legAfter: '龜山 → 屏東海生館 · 僅 4 分鐘' },
+          { time: '13:50–15:35', kind: 'drive', title: isWindyTl ? '看海美術館（落山風全室內備案）' : '車城龜山步道散步看海', summary: isWindyTl ? '強陣風或雨天改逛海口《看海美術館》全室內展間（週二休），完全不淋雨吹風。' : '輕鬆俯瞰後灣海岸線；若遇落山風 ≥8 級改逛全室內《看海美術館》（週二休）或提前進海生館。', mapQuery: isWindyTl ? VENUE_MAPS.seaview_museum : VENUE_MAPS.guishan, legAfter: '車城沿岸 → 屏東海生館 · 約 4–8 分' },
           { time: '16:00–22:30', kind: 'aquarium', title: '屏東海生館 Night 1｜' + escapeHtml(zoneName) + '夜宿', summary: '1 泊 3 食、兩日門票與專屬「21:45 靜音看魚」體驗。', mapQuery: VENUE_MAPS.nmmba, subChips: nightSubChips }
         ];
 
         var d2Steps = [
           { time: '07:00–11:00', kind: 'aquarium', title: '海洋早餐 → 大洋池餵食＆潮間帶', summary: route.isHooope ? '11:00 離館（後面有灣 17:00 入住，可先憑兩日門票續逛海生館或進恆春吃午餐）。' : (route.isHouwanEarly ? '11:00 離館後可先順路將行李寄放於「' + escapeHtml(route.stayMeta.short) + '」（距館 3–5 分），輕裝進恆春。' : '11:00 離館前往恆春鎮內慢食。'), mapQuery: VENUE_MAPS.nmmba, legAfter: '往恆春鎮中心 · 約 ' + (route.d2DropLuggageMin + route.d2ToLunchMin) + ' 分' },
           { time: '11:15–13:15', kind: 'food', title: '恆春慢食午餐（停恆春立體場／西門俥亭）', summary: '可依梯次星期選：虎炊稻 2.0／恆。好蔬食（週三休）／波波廚房（週四休）／藍色海遇（週二休）。', mapQuery: VENUE_MAPS.hengchun_parking, legAfter: '往午後茶屋 · 約 ' + route.d2ToTeaMin + ' 分' },
-          { time: '13:15–15:00', kind: 'food', title: '午後茶屋｜' + escapeHtml(route.teaMeta.short), summary: escapeHtml(route.teaMeta.tip), mapQuery: route.teaMeta.mapQuery, warn: route.d2TeaClosed, legAfter: '前往「' + route.stayMeta.short + '」 · 約 ' + route.d2ToStayMin + ' 分' },
+          { time: '13:15–15:00', kind: 'food', title: (isWindyTl ? '室內避風茶屋｜' : '午後茶屋｜') + escapeHtml(route.teaMeta.short), summary: isWindyTl ? '落山風／雨天備案：推薦進恆春誠品文化中心（週一休）、敍々老屋茶室或山男全室內玻璃屋喝咖啡避風。' : escapeHtml(route.teaMeta.tip), mapQuery: isWindyTl ? TEA_META.shannan_fatchun_eslite.mapQuery : route.teaMeta.mapQuery, warn: route.d2TeaClosed, legAfter: '前往「' + route.stayMeta.short + '」 · 約 ' + route.d2ToStayMin + ' 分' },
           { time: route.isHooope ? '17:00–17:45' : '15:00–17:45', kind: 'sunset', title: '入住海景民宿｜' + escapeHtml(route.stayMeta.short) + ' ＋ 夕陽時段', summary: escapeHtml(route.stayMeta.checkin) + ' → 補眠休息，迎接 16:45–17:45 西海岸日落色溫。', mapQuery: route.stayMeta.mapQuery, warn: route.isWandering, legAfter: route.isWandering ? '灣臥建議日落前一次入園不外出' : ('往晚餐 · 約 ' + route.d2ToDinnerMin + ' 分') },
           { time: route.isPiccolo ? '18:00–20:30' : '18:30–20:30', kind: 'food', title: 'Day 2 晚餐｜' + escapeHtml(route.dinnerMeta.short), summary: route.isWandering ? '住灣臥建議訂館內晚餐或 16:00 先吃早晚餐，避免天黑後開山路。' : escapeHtml(route.dinnerMeta.parking), mapQuery: route.dinnerMeta.mapQuery, warn: route.d2DinnerClosed }
         ];
@@ -6094,14 +6363,21 @@
         document.getElementById('ov-group-sub').textContent = '伴手禮另計約 NT$400–800 / 人';
 
         var items = [
-          { k: '1. 海生館夜宿（' + b.partySize + ' 人）', v: fmtNTD(b.aquariumTotal), n: zoneObj.name + ' ' + fmtNTD(zoneObj.price) + '/人' },
-          { k: '2. Day 2 海景民宿（1 晚）', v: fmtRange(b.stayTotal), n: tierObj.title + '雙人房配置' },
-          { k: '3. 交通油資 / 過路費 / 停車', v: fmtRange(b.transportTotal), n: '多車共乘分攤更省' },
-          { k: '4. Day 1–3 餐飲＆補給', v: fmtRange(b.diningTotal), n: '每人約 NT$1,850–3,550' }
+          { k: '海生館夜宿（' + b.partySize + ' 人）', v: fmtNTD(b.aquariumTotal), n: zoneObj.name + '（' + fmtNTD(zoneObj.price) + '/人，含 1 泊 3 食＋兩日門票）' },
+          { k: 'Day 2 海景民宿（1 晚）', v: fmtRange(b.stayTotal), n: tierObj.title + '雙人房配置（全數零溫泉・依實證價位）' },
+          { k: '交通油資 / 過路費 / 停車', v: fmtRange(b.transportTotal), n: tc.shortTitle + '｜多車共乘分攤更省' },
+          { k: 'Day 1–3 餐飲＆海景下午茶', v: fmtRange(b.diningTotal), n: '每人約 NT$1,850–3,550（含午餐・晚餐・茶屋）' }
         ];
-        document.getElementById('ov-breakdown-grid').innerHTML = items.map(function (it) {
-          return '<div class="breakdown-item"><div class="breakdown-item-k">' + escapeHtml(it.k) + '</div><div class="breakdown-item-v">' + escapeHtml(it.v) + '</div><div class="breakdown-item-n">' + escapeHtml(it.n) + '</div></div>';
-        }).join('');
+        if (b.cont > 0) {
+          var reserveLow = Math.max(0, b.finalGroup[0] - b.baseGroup[0]);
+          var reserveHigh = Math.max(0, b.finalGroup[1] - b.baseGroup[1]);
+          items.push({ k: '彈性預備金（+' + b.cont + '%）', v: fmtRange([reserveLow, reserveHigh]), n: '伴手禮另計約 NT$400–800/人，多退少補' });
+        }
+        document.getElementById('ov-breakdown-grid').innerHTML =
+          '<table class="budget-table"><thead><tr><th>費用項目</th><th>明細說明</th><th>整團金額</th></tr></thead><tbody>' +
+          items.map(function (it) {
+            return '<tr><td class="budget-col-name">' + escapeHtml(it.k) + '</td><td class="budget-col-note">' + escapeHtml(it.n) + '</td><td>' + escapeHtml(it.v) + '</td></tr>';
+          }).join('') + '</tbody></table>';
 
         var dynAlert = document.getElementById('ov-dynamic-alert');
         if (dynAlert) {
@@ -6144,8 +6420,11 @@
           btn.classList.toggle('is-active', btn.getAttribute('data-cmp-stay-filter') === state.compareStayFilter);
         });
         document.querySelectorAll('[data-cmp-stay-card]').forEach(function (card) {
-          if (state.compareStayFilter === 'all') card.classList.remove('is-hidden');
-          else {
+          if (state.compareStayFilter === 'top3') {
+            card.classList.toggle('is-hidden', card.getAttribute('data-top3') !== '1');
+          } else if (state.compareStayFilter === 'all') {
+            card.classList.remove('is-hidden');
+          } else {
             var tiers = (card.getAttribute('data-tiers') || '').split(',');
             card.classList.toggle('is-hidden', tiers.indexOf(state.compareStayFilter) === -1);
           }
@@ -6217,6 +6496,8 @@
 
         document.getElementById('progress-readout').textContent = '目前 ' + activeList.length + ' 人表態';
         document.getElementById('nav-consensus-badge').textContent = activeList.length + '人';
+        var mobBadge = document.getElementById('mob-consensus-badge');
+        if (mobBadge) mobBadge.textContent = String(activeList.length);
         document.getElementById('active-voter-hint').textContent = actP
           ? ('正在編輯「' + actP.nickname + '」的選擇（點擊其他朋友膠囊可切換）')
           : '請先輸入你的暱稱並按「加入」，或直接點下方選項自動建立身分';
@@ -6584,15 +6865,38 @@
         wrap.innerHTML = svg || '<div class="alert-box is-amber">請複製上方網址分享到 LINE。</div>';
       }
 
+      var lastNavSyncStr = '';
       function syncCloudStatusUI(statusInfo) {
         var st = statusInfo || (syncManager ? syncManager.getState() : { mode: 'offline', endpoint: '', room: 'kenting2027' });
+        var roomCode = st.room || 'kenting2027';
         var badge = document.getElementById('sync-status-badge');
         if (badge) {
-          if (st.mode === 'synced') { badge.className = 'badge badge-agree'; badge.textContent = '雲端自動同步中（' + (st.room || 'kenting2027') + '）'; }
+          if (st.mode === 'synced') { badge.className = 'badge badge-agree'; badge.textContent = '雲端自動同步中（' + roomCode + '）'; }
           else if (st.mode === 'syncing') { badge.className = 'badge badge-teal'; badge.textContent = '雲端連線同步中…'; }
           else if (st.mode === 'error') { badge.className = 'badge badge-amber'; badge.textContent = '同步暫時失敗（請檢查網路）'; }
           else { badge.className = 'badge badge-stone'; badge.textContent = '單機離線模式'; }
         }
+        var navPill = document.getElementById('nav-sync-pill');
+        var navText = document.getElementById('nav-sync-text');
+        if (navPill && navText) {
+          if (st.mode === 'synced') {
+            if (st.lastSyncTime) lastNavSyncStr = new Date(st.lastSyncTime).toLocaleTimeString('zh-TW', { hour12: false });
+            else if (!lastNavSyncStr) lastNavSyncStr = new Date().toLocaleTimeString('zh-TW', { hour12: false });
+            navPill.className = 'nav-sync-pill';
+            navText.textContent = '已同步 ' + roomCode + ' (' + lastNavSyncStr + ')';
+          } else if (st.mode === 'syncing') {
+            navPill.className = 'nav-sync-pill is-syncing';
+            navText.textContent = '同步中…';
+          } else if (st.mode === 'error') {
+            navPill.className = 'nav-sync-pill is-error';
+            navText.textContent = '重試中…';
+          } else {
+            navPill.className = 'nav-sync-pill is-offline';
+            navText.textContent = '離線模式';
+          }
+        }
+        var footRoom = document.getElementById('footer-room-code');
+        if (footRoom) footRoom.textContent = roomCode;
         var epIn = document.getElementById('sync-endpoint-input');
         if (epIn && document.activeElement !== epIn && st.endpoint && !epIn.value) epIn.value = st.endpoint;
         var rmIn = document.getElementById('sync-room-input');
@@ -6910,6 +7214,11 @@
           state.mapBase = mapBaseBtn.getAttribute('data-map-base');
           saveState(); renderAll(); return;
         }
+        var weatherBtn = target.closest('[data-weather-mode]');
+        if (weatherBtn) {
+          state.weatherMode = weatherBtn.getAttribute('data-weather-mode') === 'windy' ? 'windy' : 'sunny';
+          saveState(); renderAll(); return;
+        }
         var mapFitBtn = target.closest('[data-map-fit]');
         if (mapFitBtn) {
           if (routeMap && lastFittedBounds) {
@@ -6933,6 +7242,22 @@
 
         var cmpFilter = target.closest('[data-cmp-stay-filter]');
         if (cmpFilter) { state.compareStayFilter = cmpFilter.getAttribute('data-cmp-stay-filter'); syncCompareTab(); return; }
+        var applyStayBtn = target.closest('[data-apply-stay]');
+        if (applyStayBtn) {
+          var stayId = applyStayBtn.getAttribute('data-apply-stay');
+          var stayObj = VERIFIED_STAYS.find(function (s) { return s.id === stayId; });
+          if (stayObj) {
+            state.preview.stay = stayId;
+            if (Array.isArray(stayObj.tiers) && stayObj.tiers.length) state.calcConfig.stayTier = stayObj.tiers[0];
+            state.activeTab = 'overview';
+            state.selectedMapNode = 'hub:' + (STAY_META[stayId] ? STAY_META[stayId].hub : 'houwan');
+            saveState(); renderAll();
+            var budEl = document.getElementById('budget-overview-card');
+            if (budEl && budEl.scrollIntoView) budEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            showToast('已套用「' + (STAY_META[stayId] ? STAY_META[stayId].short : stayObj.name) + '」至試算器與動線圖');
+          }
+          return;
+        }
         var cmpPick = target.closest('[data-cmp-pick]');
         if (cmpPick) {
           applyChoice(cmpPick.getAttribute('data-cmp-pick'), cmpPick.getAttribute('data-cmp-val'));
